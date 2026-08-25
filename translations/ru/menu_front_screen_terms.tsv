@@ -1,0 +1,39 @@
+scope	key_or_text	en-US	ru-draft	note
+top-menu	TopMenuForm.TitleLabel.Caption	MAIN MENU	ГЛАВНОЕ МЕНЮ	visible in main menu header
+top-menu	StoryModeButton.Caption	STORY MODE	СЮЖЕТ	visible main menu item
+top-menu	ArcadeModeButton.Caption	SCORE ATTACK	РЕЙТИНГ	visible main menu item; could be "АТАКА НА СЧЕТ" if literal
+top-menu	GalleryButton.Caption	GALLERY MODE	ГАЛЕРЕЯ	visible main menu item
+top-menu	OptionsButton.Caption	OPTIONS	НАСТРОЙКИ	visible main menu item
+top-menu	TopMenuForm.ExitButton.Caption	EXIT	ВЫХОД	visible main menu item
+top-menu	StoryModeButton.HintText	Begin story mode.	Начать сюжетный режим.	bottom hint
+top-menu	ArcadeModeButton.HintText	Begin score attack.	Начать режим рейтинга.	bottom hint
+top-menu	GalleryButton.HintText	Go to the gallery.	Открыть галерею.	bottom hint
+top-menu	OptionsButton.HintText	Configure options.	Изменить настройки.	bottom hint
+top-menu	TopMenuForm.ExitButton.HintText	Exit the game.	Выйти из игры.	bottom hint
+data-load	DataLoadForm.Title.Caption	DATA LOAD	ЗАГРУЗКА	visible data load header
+data-load	DataLoadForm.ListBox.HintText	Select save data to load.	Выберите сохранение для загрузки.	bottom hint
+data-load	DataLoadForm_ClearRate	Clear Rate	Прогресс	visible save slot label
+data-load	DataLoadForm_DivisionBudget	Division Budget	Бюджет отдела	visible save slot label
+data-load	DataLoadForm_PlayTime	[PLAY TIME]	[ВРЕМЯ ИГРЫ]	keep surrounding format string intact when patching
+data-load	DataLoadForm_TotalScore	[TOTAL SCORE]	[ОБЩИЙ СЧЕТ]	keep surrounding format string intact when patching
+data-load	DataLoadForm_Date	[DATE]	[ДАТА]	keep surrounding format string intact when patching
+options	OptionsForm.Title.Caption	OPTIONS	НАСТРОЙКИ	visible options header
+options	OptionsForm.Label1.Caption	DISPLAY	ЭКРАН	left options tab
+options	OptionsForm.Label2.Caption	GRAPHICS QUALITY	ГРАФИКА	left options tab
+options	OptionsForm.Label3.Caption	SCREEN	ИНТЕРФЕЙС	left options tab
+options	OptionsForm.SoundButton.Caption	SOUND	ЗВУК	left options tab
+options	OptionsForm.Label4.Caption	CONTROLS	УПРАВЛЕНИЕ	left options tab
+options	OptionsForm.Label5.Caption	CONTROLS (MENU)	МЕНЮ	left options tab
+options	OptionsForm.Label6.Caption	KEYBOARD	КЛАВИАТУРА	left options tab
+options	OptionsForm.Label1.HintText	Change display settings.	Изменить настройки экрана.	bottom hint
+options	OptionsForm.Label2.HintText	Adjust graphics settings.	Настроить графику.	bottom hint
+options	OptionsForm.Label3.HintText	Adjust sound options.	Настроить звук.	bottom hint candidate in recovered strings
+options	OptionsForm.OkLabel.HintText	Apply selected settings.	Применить выбранные настройки.	bottom hint
+options	ResolutionLabel.Caption	RESOLUTION	РАЗРЕШЕНИЕ	visible right panel label
+options	ScreenModeLabel.Caption	SCREEN MODE	РЕЖИМ ЭКРАНА	visible right panel label
+options	OptionsForm.VsyncLabel.Caption	V-SYNC	V-SYNC	visible right panel label
+options	AnisoFilterLabel.Caption	ANISO FILTER	АНИЗО-ФИЛЬТР	visible right panel label
+options	OptionsForm.OkLabel.Caption	APPLY	ПРИМЕНИТЬ	visible apply button
+options	ScreenModeValue	Fullscreen	Во весь экран	visible value
+options	BooleanOn	ON	ВКЛ	visible value
+options	BooleanOff	OFF	ВЫКЛ	visible value

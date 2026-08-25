@@ -1,0 +1,34 @@
+source	replacement	note
+MAIN MENU	MENU	front screen title
+STORY MODE	SYUZHET	front screen item
+SCORE ATTACK	REITING	front screen item
+GALLERY MODE	GALEREYA	front screen item
+OPTIONS	NASTROY	front screen item
+EXIT	QUIT	front screen item
+DATA LOAD	ZAGRUZKA	data load title
+Clear Rate	PROGRESS	data load stat
+Division Budget	BUDGET	data load stat
+DISPLAY	EKRAN	options tab
+GRAPHICS QUALITY	GRAFIKA	options tab
+SCREEN	HUD	options tab
+SOUND	ZVUK	options tab
+CONTROLS	UPRAVLEN	options tab
+CONTROLS (MENU)	UPRAVLEN MENU	options tab
+KEYBOARD	KLAVA	options tab
+RESOLUTION	RAZRESH	options row
+SCREEN MODE	EKRAN MODE	options row
+V-SYNC	V-SYNC	options row
+ANISO FILTER	ANISO	options row
+APPLY	APPLY	options action
+Fullscreen	FULLSCR	options value
+Begin story mode.	Start syuzhet.	bottom hint
+Begin score attack.	Start reiting.	bottom hint
+Go to the gallery.	Open gallery.	bottom hint
+Configure options.	Open nastroiki.	bottom hint
+Exit the game.	Quit game.	bottom hint
+Select save data to load.	Select save to load.	bottom hint
+Change display settings.	Change screen opts.	bottom hint
+Adjust graphics settings.	Change grafika.	bottom hint
+Select display resolution.	Select resolution.	bottom hint
+Adjust vertical sync.	Adjust V-SYNC.	bottom hint
+Apply selected settings.	Apply settings.	bottom hint

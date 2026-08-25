@@ -1,0 +1,19 @@
+source	replacement	note
+MENU	МЕНЮ	current ASCII title -> Cyrillic
+SYUZHET	СЮЖЕТ	current ASCII item -> Cyrillic
+REITING	РЕЙТ	current ASCII item -> Cyrillic short
+GALEREYA	ГАЛЕРЕЯ	current ASCII item -> Cyrillic
+NASTROY	ОПЦИИ	current ASCII item/title -> Cyrillic short
+QUIT	ВЫХ	current ASCII item -> Cyrillic short
+EKRAN	ЭКРАН	current ASCII options tab -> Cyrillic
+GRAFIKA	ГРАФИК	current ASCII options tab -> Cyrillic short
+HUD	ЭКР	current ASCII options tab -> Cyrillic short
+ZVUK	ЗВУК	current ASCII options tab -> Cyrillic
+UPRAVLEN	УПРАВЛ	current ASCII options tab -> Cyrillic short
+UPRAVLEN MENU	УПРАВЛ МЕНЮ	current ASCII options tab -> Cyrillic
+KLAVA	КЛАВА	current ASCII options tab -> Cyrillic
+RAZRESH	РАЗРЕШ	current ASCII options row -> Cyrillic short
+EKRAN MODE	РЕЖ ЭКР	current ASCII options row -> Cyrillic short
+FULLSCR	ПОЛН	current ASCII screen mode value -> Cyrillic short
+Start syuzhet.	Старт сюжет.	current ASCII bottom hint -> Cyrillic
+Change screen opts.	Опции экрана.	current ASCII bottom hint -> Cyrillic

@@ -1,0 +1,6 @@
+# Extracted game assets and RE artifacts: ~1.7 GB, all reproducible from the
+# game files with the tools in tools/. See README "State of play".
+build/
+extracted/
+__pycache__/
+*.pyc

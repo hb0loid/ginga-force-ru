@@ -1,0 +1,28 @@
+{
+  "patches": [
+    { "old": "MAIN MENU", "new": "ГЛАВНОЕ" },
+    { "old": "   STORY MODE", "new": "   СЮЖЕТ" },
+    { "old": "   SCORE ATTACK", "new": "   НА СЧЕТ" },
+    { "old": "   GALLERY MODE", "new": "   ГАЛЕРЕЯ" },
+    { "old": "OPTIONS", "new": "ОПЦИИ" },
+    { "old": "EXIT", "new": "ВЫХ." },
+    { "old": "DATA LOAD", "new": "ЗАГРУЗКА" },
+    { "old": "   DISPLAY", "new": "   ЭКРАН" },
+    { "old": "   GRAPHICS QUALITY", "new": "   КАЧЕСТВО ГРАФ" },
+    { "old": "   SCREEN MODE", "new": "   РЕЖИМ ЭКР" },
+    { "old": "   SCREEN", "new": "   ЭКРАН" },
+    { "old": "   SOUND", "new": "   ЗВУК" },
+    { "old": "   CONTROLLER(MENU)", "new": "   ГЕЙМПАД(МЕНЮ)" },
+    { "old": "   CONTROLLER", "new": "   ГЕЙМПАД" },
+    { "old": "   KEYBOARD", "new": "   КЛАВИШИ" },
+    { "old": "   RESOLUTION", "new": "   РАЗРЕШЕНИЕ" },
+    { "old": "   ANISO FILTER", "new": "   АНИЗО ФИЛЬТР" },
+    { "old": "   APPLY", "new": "   ПРИМ." },
+    { "old": "DISPLAY SETTINGS", "new": "НАСТР. ЭКРАНА" },
+    { "old": "SCREEN SETTINGS", "new": "НАСТР. ОКНА" },
+    { "old": "SOUND SETTINGS", "new": "НАСТР. ЗВУКА" },
+    { "old": "CONTROLLER SETTINGS", "new": "НАСТР. ГЕЙМПАДА" },
+    { "old": "GRAPHICS QUALITY SETTINGS", "new": "НАСТР. ГРАФИКИ" },
+    { "old": "CONTROLLER SETTINGS (MENU)", "new": "ГЕЙМПАД МЕНЮ" }
+  ]
+}
