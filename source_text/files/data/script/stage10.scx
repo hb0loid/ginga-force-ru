@@ -1,0 +1,9273 @@
+#fname stage10.scp
+
+//==============================================================================
+// メッシュ番号定義
+#define msh_bg_stage_pipe_hatch01 128
+#define msh_x_enemy01	msh_zako_arm_s_minigun
+#define msh_x_enemy02	msh_zako_arm_m_shotgun
+#define msh_x_enemy03	msh_zako003b
+#define msh_x_enemy04	msh_zako_arm_m_ring
+#define msh_x_enemy05	msh_zako_arm_s_shotgun
+#define msh_x_enemy06	msh_zako_arm_m_ionbeam
+#define msh_x_enemy07	msh_zako000r
+#define msh_x_enemy08	msh_zako_arm_m_railgun
+#define msh_x_enemy09	129
+#define msh_x_enemy10	msh_zako_arm_m_railgun
+#define msh_x_enemy11	msh_zako_arm_s_missile
+#define msh_x_enemy12	msh_zako_weapon_launch_m
+#define msh_x_enemy13	130
+#define msh_x_enemy14	131
+#define msh_x_enemy15	132
+
+#define msh_x_fenemy01	133
+#define msh_x_fenemy02	134
+
+//==============================================================================
+// 使用スクリプト
+
+#include "global.scp"
+#include "battlecommon.scp"
+#include "boost.scp"
+#include "item.scp"
+#include "homingmissile.scp"
+
+#include "stage10ptn.scp"
+
+#include "x_enemy_common.scp"
+#include "x_enemy01.scp"
+#include "x_enemy02.scp"
+#include "x_enemy03.scp"
+#include "x_enemy04.scp"
+#include "x_enemy05.scp"
+#include "x_enemy06.scp"
+#include "x_enemy07.scp"
+#include "x_enemy08.scp"
+#include "x_enemy09.scp"
+#include "x_enemy10.scp"
+#include "x_enemy11.scp"
+#include "x_enemy12.scp"
+#include "x_enemy13.scp"
+#include "x_enemy14.scp"
+#include "x_enemy15.scp"
+#include "x_enemybases.scp"
+#include "x_fenemy01.scp"
+#include "x_fenemy02.scp"
+
+#include "boss2_ringlaser.scp"
+
+//==============================================================================
+//　読み込み
+//==============================================================================
+loadcontent:
+	archive	"stage_x.sfax"
+	
+	call sub_loadallenemy
+
+	// メッシュ読み込み　（シークタイムを考えればASCIIコード順がベストか。余裕があればリソース化はしたいが）
+	loadsfmesh		"j4_bg_stage_pipe_hatch01", msh_bg_stage_pipe_hatch01
+	loadsfmesh		"j4_zako_guard02", msh_x_enemy09
+	loadsfmesh		"j4_zako_guard03", msh_x_enemy13
+	loadsfmesh		"j4_zako_guard01", msh_x_enemy15
+	loadsfmesh		"j4_zako_guard_interceptor", msh_x_enemy14
+	loadsfmesh		"j4_zako002d_j", msh_x_fenemy01
+	loadsfmesh		"j4_zako002a_j", msh_x_fenemy02
+
+	
+	// BGM読み込み
+	loadbgm	"wav\WaveBank_StageX.xwb","wav\StreamBank_StageX.xwb","wav\SoundBank_StageX.xsb"
+
+	del
+
+//==============================================================================
+//　スタート
+//==============================================================================
+start:
+	loadscenario	"scenario\stage_x.snrx"
+	mov	param.area,1
+	
+//	// 移動範囲
+	mov	stage.mmleft,  -310
+	mov	stage.mmright,  310
+	mov	stage.lvleft,  -350
+	mov	stage.lvright,  350
+	mov	stage.lvtop,   -240
+	mov	stage.lvbottom, 280
+	
+	// マップ
+//	bgscp	stagebg1, 0
+	
+	// カメラ
+	camscp	stagecam
+
+	// ライト
+	lightscp stagelit
+	
+	// フラグ操作
+	mov	param.flg[0],0		// パーツ破壊位置フラグ(ONはプログラム側でやってる)
+	mov	param.flg[1],0		// 出現した敵の数（出現位置管理用）
+	mov param.flg[2],0		// 時間切れで逃した敵（レベルごと）
+	mov param.flg[3],0		// 1up出現のためのレベルクリアカウント(5刻みで-5へ)
+	mov param.flg[4],0		// 回転体砲台のためのカウンタ
+
+	// ステージに必要なスクリプト群
+	fireobj	stageptn
+	
+//	fog	1,160,160,160, 100,1500		// <fog> 背景
+
+	stop
+
+//==============================================================================
+//　カメラ
+//==============================================================================
+stagecam:
+	mov	attr,EA_FAR
+
+	mov	hp,1
+
+	backcolor	48,32,0
+
+	mov		cam.div,16
+	mov		cam.mode,CAMMODE_X
+
+	//			look x,y,z,	at x,y,z	up x,y,z	frame
+	movcamhome(0)
+
+	stop
+
+//==============================================================================
+//　ライト
+//==============================================================================
+stagelit:
+	mov	hp,1
+
+	mov	light.far,800
+	mov	light.bglink,1
+
+	mov	light.fromx,-8
+	mov	light.fromy,-20	//15
+	mov	light.fromz,30	//20
+	mov	light.atz,	-30
+	
+	// 空中
+	mov	light.air_difr,0.7
+	mov	light.air_difg,0.7
+	mov	light.air_difb,0.7
+	mov	light.air_sper,1
+	mov	light.air_speg,1
+	mov	light.air_speb,1
+	mov	light.air_ambr,0.3 
+	mov	light.air_ambg,0.3
+	mov	light.air_ambb,0.3
+
+	// 地上
+	mov	light.land_difr,0.5
+	mov	light.land_difg,0.5
+	mov	light.land_difb,0.5
+	mov	light.land_sper,1
+	mov	light.land_speg,1
+	mov	light.land_speb,1
+	mov	light.land_ambr,0.25
+	mov	light.land_ambg,0.25
+	mov	light.land_ambb,0.25
+
+	mov	light.update,1
+
+	stop
+    #fname global.scp
+//******************************************************************************
+// グローバル定義
+//******************************************************************************
+
+#define RTRANS		7.2		// 今まで2Dでやってきて慣れているドット単位に近い移動量にしたかったので、そのための平行移動量係数
+#define TRANS		(1/RTRANS)
+
+#include "achievement.scp"
+
+// ゲームモード
+#define	GAMEMODE_STORY	0
+#define	GAMEMODE_SA		1
+
+
+// 共通属性フラグ
+#define EA_FAR			0x00200000		// フィールド範囲外活動可能
+#define EA_CHILD		0x00400000		// あるオブジェクトの子に属している
+#define EA_SEPARATE		0x00800000		// 座標を親から相対座標として扱わず絶対座標で扱う
+#define EA_HPLINK		0x01000000		// 親の耐久力に連結する
+#define	EA_WALL			0x02000000		// 障害物判定とする(ステージによって意味合いは異なる)
+#define	EA_BOUND		0x04000000		// bx1～bx2,by1～by2の範囲外で跳ね返りあり
+#define	EA_REEL			0x08000000		// 常時ふらつく（滞空イメージ）
+#define EA_SEPARATEFIRE	0x10000000		// 有効で表示位置に発射 無効で親の基準位置に発射
+#define EA_ANI			0x20000000		// アニメーション制御オブジェクト
+#define EA_MIRROR		0x40000000		// 右半分から出現したオブジェクトなら1(スクリプトコマンドmmov maddが左右反転処理になる)
+#define EA_DEL			0x80000000		// 次のフレームで消滅
+
+// 敵固有属性フラグ
+#define EA_JUDGESHOT	0x00000001		// 自機弾との判定を行う
+#define EA_JUDGESHIP	0x00000002		// 自機との判定を行う
+#define EA_ITEM			0x00000004		// アイテム判定を行う
+#define EA_ANTISHIELD	0x00000008		// シールドに対する耐性あり
+#define EA_NOTTHROWGH	0x00000010		// 貫通武器無効
+#define EA_ANTISLOW		0x00000020		// スロー無効
+#define EA_INV			0x00000040		// 弾をはじく無敵
+#define EA_HALFDMG		0x00000080		// ダメージ半減
+#define EA_BULLET		0x00000100		// 敵弾として扱う
+#define EA_LAND			0x00000200		// 地上物判定(画面の見たままにあわせる)
+#define EA_ANTIBOMB		0x00000400		// ボム無効（敵弾に。極太レーザーなどはこれを設定）
+#define EA_ANTIHOMING	0x00000800		// 自機武器が誘導しない
+#define	EA_JUDGEZZERO	0x00001000		// 自機との判定を画面の見たままに合わせる（自機弾は含まないので注意。自機弾との場合はEA_LANDを使う）
+//#define	EA_NOKE			0x00002000		// ダメージでのけぞる
+#define	EA_SHIELD		0x00002000		// シールドオブジェクト(効果音変更用)
+#define	EA_TGT			0x00004000		// 優先破壊ターゲット
+#define	EA_ZEROSCORE	0x00008000		// ペナルティ等によりスコアなし(時間切れを起こした場合もこれ)
+#define	EA_POSLOOP		0x00010000		// 一定範囲をループする背景マップ用
+#define EA_ANTICHARGEB	0x00020000		// チャージボム無効
+#define EA_JUDGEENEMY	0x00040000		// 敵同士の判定を行う(ソース)
+#define EA_ENEMY		0x00080000		// 敵である(残存数グループ管理を行う、逃し判定を行う)
+#define EA_SPD			0x00100000		// 事前軌道をあらわすための4倍速
+
+// wav
+#define wav_shot1		0x01
+#define wav_explode1	0x04
+#define wav_explode3	0x06
+#define wav_explode4	0x07
+#define wav_explode5	0x08
+#define wav_extend		0x14
+#define wav_shot3		0x16
+#define wav_shot4		0x17
+#define wav_shot2		0x20
+#define wav_explode7	0x22
+#define wav_explode8	0x23
+#define wav_bullet3		0x24
+#define wav_explode9	0x26
+
+// 頂点バッファ番号定義
+#define	vtx_star		1
+#define	vtx_expl1		2
+#define vtx_powup		36
+#define vtx_booster		72
+#define vtx_weaponitem	75
+#define vtx_fullpower	83
+#define vtx_seal		84
+#define vtx_bomb		119
+#define vtx_shield_blue	264
+
+// 固定テクスチャ
+#define	tex_font			1
+#define	tex_fontl			2
+#define	tex_common			5
+#define tex_expl1			7
+#define tex_shockw			9
+#define tex_shot1			11
+
+// メッシュ番号定義
+#define	msh_me			1
+#define	msh_test		2
+#define msh_extend		5
+#define msh_bkfire		6
+#define msh_boostfire	7
+#define msh_chip_f		8
+#define msh_chip_w		9
+#define msh_mainweapon	12
+#define msh_subweapon	13
+#define msh_spweapon	14
+#define msh_speedunit	15
+#define msh_missile2	16
+
+#define	msh_zako_arm_m_gatling_gun		32
+#define	msh_zako_arm_m_ionbeam			33
+#define	msh_zako_arm_m_missile_m		34
+#define	msh_zako_arm_m_missile_s		35
+#define	msh_zako_arm_m_railgun			36
+#define	msh_zako_arm_m_ring				37
+#define	msh_zako_arm_m_shotgun			38
+#define	msh_zako_arm_s_all_directions	39
+#define	msh_zako_arm_s_canon			40
+#define	msh_zako_arm_s_minigun			41
+#define	msh_zako_arm_s_missile			42
+#define	msh_zako_arm_s_shotgun			43
+#define	msh_zako_weapon_canon_rail		44
+#define	msh_zako_weapon_launch_m		45
+#define	msh_zako_weapon_launch_s		46
+
+
+#define msh_zako000		64
+#define msh_zako001		65
+#define msh_zako001a	66
+#define msh_zako001r	67
+#define msh_zako001b	68
+#define msh_zako002		69
+#define msh_zako002a	70
+#define msh_zako003		71
+#define msh_zako003a	72
+#define msh_zako003b	73
+#define msh_zako003c	74
+#define msh_zako006		75
+#define msh_zako007		76
+#define msh_enemy11_weapon	77
+#define msh_enemy12_weapon	78
+
+#define msh_enemy01		msh_zako001
+#define msh_enemy02		msh_zako002a
+#define msh_enemy03		msh_zako001a
+#define msh_enemy04		msh_zako001b
+#define msh_enemy05		msh_zako002
+#define msh_enemy06		msh_zako006
+#define msh_enemy07		msh_zako000
+#define msh_a_trailer		msh_zako003
+#define msh_enemy09		msh_zako001r
+#define msh_enemy10		msh_zako003a
+#define msh_enemy11		79
+#define msh_enemy12		80
+#define msh_enemy13		msh_zako001b
+#define msh_enemy14		msh_zako007
+#define msh_enemy15		msh_zako001r
+#define msh_enemy16		msh_zako003g
+#define msh_enemy17		msh_zako002a
+#define msh_enemy18		msh_zako001r
+#define msh_enemy19		msh_zako001a
+#define msh_zako003d	81
+#define msh_zako000r	82
+#define msh_missile01	83
+#define msh_missile02	84
+#define msh_missile03	85
+#define msh_missile04	86
+#define msh_zako003g	87
+
+#define	msh_stage		128
+
+// 描画属性(sattr)
+#define SA_BBD			0x0001			// ビルボード表示を行う
+#define SA_QTN			0x0002			// 回転にクォータニオンを使う
+#define SA_ROT			0x0004			// 衝突判定もオフセット回転に対応させる場合
+#define SA_FLAT			0x0008			// フラットシェーディングで描画する
+#define SA_LIGHTOFF		0x0010			// ライティングしない
+#define SA_PRI			0x0040			// 可変頂点
+#define SA_FIXCAM		0x0080			// 常に00のカメラ座標系
+#define SA_FOG			0x0100			// フォグをかける
+#define SA_SPHERE		0x0200			// スフィアマップをかける
+#define SA_TPRI			0x0400			// 2D可変頂点
+#define SA_SHADOWOFF	0x0800			// シャドウをかけない
+#define SA_BACKZ		0x1000			// 常に一番後ろに描画(天球へのブレンドなど)
+#define SA_SCENE		0x2000			// SnowFoxのシーン描画として使う
+#define SA_VIEWDIR		0x4000			// BBD時のみ、カメラの傾きに合わせる
+
+
+// アルファブレンド属性(alphaop)
+#define	BLEND_NORMAL	0
+#define	BLEND_ADD		1
+#define	BLEND_HALFADD	2
+#define	BLEND_ONE		3
+#define	BLEND_TEST		4
+
+#define FIELD_Y1		-240
+
+// 敵弾発射属性
+#define FA_FIX		0x01
+#define FA_SEAL		0x02
+#define FA_ZENABLE	0x04
+#define FA_NOTEASY	0x08		// EASYモード時にタイプを弱体化しない
+#define FA_ANTI		0x10		// ボム無効
+#define FA_BACK		0x20		
+#define FA_FAST		0x40		// 速球扱い。高難易度の際、弾の速度変化を乗算ではなく加算で行う
+#define FA_NOTWAY	0x80		// EASYモード時にWAYを広げない
+
+// レンダリングパス
+#define	PASS_SHADOW		0
+//#define	PASS_TEXSHADOW	1
+#define	PASS_REFRACT	1	// 屈折パス (modified by yuuki)
+#define	PASS_NORMAL		2	// ゲーム内不透明ポリゴン描画
+#define	PASS_SFBLEND	3	// ゲーム内snowfox半透明描画
+#define	PASS_FBLEND		4	// ゲーム内半透明ポリゴン描画第1位
+#define	PASS_TOPFBLEND	4	// ゲーム内敵弾ブルーム描画パスだが実質半透明ポリゴン描画第1.5位
+#define	PASS_NBBLEND	5	// ゲーム内半透明ポリゴン描画第2位
+#define	PASS_BLEND		6	// ゲーム内半透明ポリゴン描画第3位
+#define	PASS_FRAGMENT	7	// ゲーム内破片 半透明だがZソートをしない
+#define	PASS_TOPBLEND	8	// ゲーム内Z無し最前面描画第1位
+#define	PASS_TOP		9	// ゲーム内Z無し最前面描画第2位
+#define	PASS_COLLIDE	10
+#define	PASS_MES		11
+#define	PASS_INFO		12
+#define	PASS_TEXT		13
+#define	PASS_BG			14	// 背景メッシュ
+#define	PASS_MENU		15
+
+// 難易度
+#define	RANK_R1		1
+#define	RANK_R2		2
+#define	RANK_R3		3
+#define	RANK_R4		4
+
+// 
+#define	AREASTARTWAIT	120	//60
+
+#define MAX1UPDROPCOUNT		2000
+
+// カウントタイマー属性
+#define TA_CNTUP		0x01
+#define TA_CNTDOWN		0x02
+#define TA_ANTIPAUSE	0x80
+
+// フェードレイヤ
+#define	FADE_TOP		0
+#define	FADE_GAMETOP	1
+#define	FADE_PAUSE		2
+#define	FADE_MAIN		3
+#define	FADE_MAIN2		4
+
+
+#define STG3BOSSSCALE	0.75
+#define STG3COSCALE		1.4
+
+
+
+// カメラモード
+#define CAMMODE_FIX		0
+#define CAMMODE_X		1
+#define CAMMODE_DIRECT	2		// 演出中
+
+// カウントタイマー属性
+#define TMA_ENABLE		0x01
+#define TMA_UP			0x02
+#define TMA_DOWN		0x04
+#define TMA_ANTIPAUSE	0x80
+
+
+
+#define DEFCAMDIV	16
+
+// よく使用するのノードID
+#define NODE_BULLET			32766
+#define NODE_HIGHLIGHT		32765
+#define NODE_HIGHLIGHTOBJ	32764
+#define NODE_MOVE			32763
+
+// 難易度
+#define DIFFICULTY_EASY		0
+#define DIFFICULTY_NORMAL	1
+#define DIFFICULTY_HARD		2
+
+// 
+#define ENEGROUP_EXTEND		14
+#define ENEGROUP_ITEM		15
+
+#include "weapons.scp"
+
+//=========================================================
+// 全スクリプト共通削除
+//=========================================================
+delete:
+	del
+	stop
+
+//=========================================================
+// 全スクリプト共通停止
+//=========================================================
+stop:
+	stop
+	del
+	
+
+     #fname achievement.scp
+// 実績トロフィー (あっちのが更新されるたびに反映させること)
+#define ACHIEVEMENT_STAGE_A_CLEAR                   1
+#define ACHIEVEMENT_STAGE_B_CLEAR                   2
+#define ACHIEVEMENT_STAGE_C_CLEAR                   49
+#define ACHIEVEMENT_STAGE_D_CLEAR                   50
+#define ACHIEVEMENT_STAGE_E_CLEAR                   51
+#define ACHIEVEMENT_STAGE_F_CLEAR                   52
+#define ACHIEVEMENT_STAGE_G_CLEAR                   53
+#define ACHIEVEMENT_STAGE_H_CLEAR                   54
+#define ACHIEVEMENT_STAGE_I_CLEAR                   55
+#define ACHIEVEMENT_STAGE_Z_CLEAR                   58
+#define ACHIEVEMENT_STAGE_X_CLEAR                   59
+#define ACHIEVEMENT_STAGE_Y_CLEAR                   60
+#define ACHIEVEMENT_STORY_EASY_CLEAR                61
+#define ACHIEVEMENT_STORY_NORMAL_CLEAR              62
+#define ACHIEVEMENT_STORY_HARD_CLEAR                63
+#define ACHIEVEMENT_EQUIPMENT_CUSTOM                64
+#define ACHIEVEMENT_SHOP_SOLDOUT                    65
+#define ACHIEVEMENT_A_MISSON_SUCCESSFUL             66
+#define ACHIEVEMENT_B_MISSON_SUCCESSFUL             67
+#define ACHIEVEMENT_C_MISSON_SUCCESSFUL             68
+#define ACHIEVEMENT_D_MISSON_SUCCESSFUL             70
+#define ACHIEVEMENT_E_MISSON_SUCCESSFUL             71
+#define ACHIEVEMENT_F_MISSON_SUCCESSFUL             72
+#define ACHIEVEMENT_G_MISSON_SUCCESSFUL             73
+#define ACHIEVEMENT_H_MISSON_SUCCESSFUL             74
+#define ACHIEVEMENT_I_MISSON_SUCCESSFUL             75
+#define ACHIEVEMENT_STORY_ALLPLAY                   76
+#define ACHIEVEMENT_SCOREATTACK_ALLPLAY             77
+#define ACHIEVEMENT_I_SPECIAL                       78
+#define ACHIEVEMENT_LEADERBOARDS_UPLOAD             79
+#define ACHIEVEMENT_MAXSHIP_MAX                     80
+#define ACHIEVEMENT_A_SPECIAL                       81
+#define ACHIEVEMENT_B_SPECIAL                       82
+#define ACHIEVEMENT_NICE_RECOVERY                   83
+#define ACHIEVEMENT_SCORE_500MILLION                84
+#define ACHIEVEMENT_CLEARTIME_UNDER1HOUR            85
+#define ACHIEVEMENT_BACKTHRUST_ATTACK               86
+#define ACHIEVEMENT_CR_1MILLION                     87
+#define ACHIEVEMENT_REPLAY_PLAY                     88
+#define ACHIEVEMENT_PLAY_100                        89
+    #fname weapons.scp
+
+//*****************************************************************************
+//
+// 発射される弾
+//
+//*****************************************************************************
+
+//=============================================================================
+// 発射：メインミサイル 1
+//=============================================================================
+weapon_mainmissile:
+	wait	1
+	nse	"missile"
+	or	attr,EA_FAR
+	mov	scaley,1
+
+	mov	z,-10
+	movto(z,-20,10,vz)
+	do	10
+		add scaley,2/10
+		wait	1
+	loop
+	movto(z,0,30,vz)
+	wait	10
+	mov	vz,0
+	do	0
+		mov	firespd,16
+		smoke	1,8
+		wait	2
+	loop
+	stop
+
+//=============================================================================
+// 発射：メインミサイル 2
+//=============================================================================
+weapon_mainmissile2:
+	wait	1
+	nse	"missile"
+	or	attr,EA_FAR
+	mov	scaley,0.75
+	
+	mov	z,-10
+	movto(z,-20,10,vz)
+	do	10
+		add scaley,0.75/10
+		wait	1
+	loop
+	movto(z,0,30,vz)
+	wait	10
+	mov	vz,0
+	do	0
+		mov	firespd,16
+		smoke	1,8
+		wait	2
+	loop
+	stop
+
+
+//=============================================================================
+// 発射：メインミサイル 3
+//=============================================================================
+weapon_mainmissile3:
+	wait	1
+	nse	"missile"
+	or	attr,EA_FAR
+	mov	scaley,0.25
+	
+	mov	z,-10
+	movto(z,-20,10,vz)
+	do	10
+		add scaley,0.75/10
+		wait	1
+	loop
+//	wait	5
+	movto(z,0,30,vz)
+	wait	10
+	mov	vz,0
+	do	0
+		mov	firespd,16
+		smoke	1,8
+		wait	2
+	loop
+	stop
+
+
+//=============================================================================
+// 発射：メインショット
+//=============================================================================
+weapon_front:
+	childobj	weapon_front_bloom
+	stop
+
+//=============================================================================
+// 武器ブルーム：メインショット
+//=============================================================================
+weapon_front_bloom:
+
+	call	childinit
+	or	attr,EA_ANTISLOW
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	sattr,SA_ROT|SA_PRI|SA_QTN
+
+	mov	hp,1
+
+	// フラッシュ形状
+	mov	tex,tex_common
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	mov	col0,0x2f0000ff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	
+	mov	scalex,2.5
+	mov	scaley,2.5
+	mov	alphaop,BLEND_ADD
+	wait	2
+	
+	// 弾形状
+	mov	u1,192+1
+	mov	u2,192+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	mov	col0,0x1f0000ff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col2
+
+	mov	bx1,parent.x1
+	mov	bx2,parent.x2
+	mov	by1,parent.y1
+	mov	by2,parent.y2
+	sub	bx2,bx1
+	sub	by2,by1
+	mul	bx2,0.175
+	mul	by2,0.175
+	
+	mov	y,-80
+
+	mov	alphaop,BLEND_NORMAL
+	do	0
+		mov	protz,parent.protz
+		mov	scalex,parent.scalex
+		mov	scaley,parent.scaley
+		add	scaley,1	//2
+		add scalex,bx2
+		add scaley,by2
+		wait	1
+	loop
+
+//=============================================================================
+// 発射：レーザー
+//=============================================================================
+weapon_laser:
+weapon_laser_lv1:
+	wait	1
+	mov	bx1,0.25
+	mov	bx2,1.25
+	mov	by2,1.25
+	jp	weapon_laser_common
+
+//
+weapon_laser_lv2:
+	wait	1
+	mov	bx1,0.3
+	mov	bx2,1.35
+	mov	by2,1.35
+	jp	weapon_laser_common
+	
+//
+weapon_laser_lv3:
+	wait	1
+	mov	bx1,0.45
+	mov	bx2,1.5
+	mov	by2,1.5
+	jp	weapon_laser_common
+	
+//
+weapon_laser_lv4:
+	wait	1
+	mov	bx1,0.5
+	mov	bx2,2
+	mov	by2,2
+	jp	weapon_laser_common
+	
+// 
+weapon_laser_common:
+	or	attr,EA_ANTISLOW
+	mov	hp,2
+	cmp	param.shtcnt[1],1
+	jnz	weapon_laser_l2
+	
+	nse	"laser1"
+	
+weapon_laser_l2:
+	childobj	weapon_laser_bloom
+	bit stage.framecounter,1
+	jz	weapon_laser_s0
+	
+	desscp	weapon_laser_des
+
+	// 発射点のスケール
+	mov	scalex,bx2
+	mov	scaley,by2
+
+weapon_laser_s0:
+	wait	1
+	
+	or	sattr,SA_BBD|SA_VIEWDIR
+	mov	alphaop,BLEND_ADD
+
+	bit stage.framecounter,1
+	jz	weapon_laser_0
+	jp	weapon_laser_1
+
+weapon_laser_0:
+	mov	scalex,1
+	jp weapon_laser_l1
+	
+weapon_laser_1:
+	mov	scalex,bx1		// 0.75
+
+weapon_laser_l1:
+	mov	scaley,1.5
+	jp	weapon_laser_s0
+
+//
+weapon_laser_des:
+	boost	 0,0,0,0,0,1
+	stop
+
+//=============================================================================
+// 武器ブルーム：レーザー
+//=============================================================================
+weapon_laser_bloom:
+	call	childinit
+	or	attr,EA_ANTISLOW
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	or	sattr,SA_PRI|SA_BBD|SA_VIEWDIR
+	
+	mov	tex,tex_common
+	mov	alphaop,BLEND_NORMAL
+
+	// 溜め部分
+	mov	u1,128+1
+	mov	u2,128+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	mov	col0,0x3f0000ff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	mov	scalex,4
+	mov	scaley,4
+
+	mov	lwrk0,stage.framecounter
+	ltos	swrk2,lwrk0
+	stof dir,swrk2
+	mul	dir,600
+	yaw	dir
+
+	wait	2
+	
+	//
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	initqtn
+
+	do	0
+		mov	scalex,parent.scalex
+//		mov	scaley,parent.scaley
+		mov	scaley,parent.y2
+		mov	fwrk0,parent.y1
+		sub	scaley,fwrk0
+//		mul	scaley,1/32
+		div	scaley,7.2
+		add scalex,1
+		add scaley,1
+		wait	1
+	loop
+	stop
+
+//=============================================================================
+// 発射：ウェーブ
+//=============================================================================
+weapon_wave1:
+	wait	1
+	or	attr,0x00000002	//SHOTATTR_THROUGH
+	childobj	weapon_wave_bloom
+	mov	child.scaley,1+2
+	childobj	weapon_wave_co
+	jp	weapon_wave_common
+
+// ウェーブ2
+weapon_wave2:
+	wait	1
+	or	attr,0x00000002	//SHOTATTR_THROUGH
+	childobj	weapon_wave_bloom
+	mov	child.scaley,3+2
+	childobj	weapon_wave_co
+	mov	child.swrk0,1			// 線を出す
+	jp	weapon_wave_common
+
+// ウェーブ3
+weapon_wave3:
+	wait	1
+	or	attr,0x00000002	//SHOTATTR_THROUGH
+	childobj	weapon_wave_co
+	mov	child.swrk0,2			// 線を出す
+
+	childobj	weapon_wave3_co
+
+	jp	weapon_wave_common
+
+weapon_wave3_co:
+	call	childinit
+	mov	protz,512
+	or	sattr,SA_BBD|SA_PRI
+	do	0
+		wait	1
+		mov	vtx,parent.vtx
+	loop
+	stop
+
+
+weapon_wave_common:
+	nse	"shot6"
+	stof bx1,jdgnx
+	mul	bx1,0.67
+	ftos jdgnx,bx1
+	stof bx1,jdgny
+	mul	bx1,0.67
+	ftos jdgny,bx1
+	do	0
+		mov	alphaop,BLEND_NORMAL
+		or	sattr,SA_BBD|SA_VIEWDIR
+//		and	sattr,~SA_VIEWDIR
+		wait	1
+	loop
+	stop
+
+
+//=============================================================================
+// 武器ブルーム：
+//=============================================================================
+weapon_wave_bloom:
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	call	childinit
+	or	attr,EA_ANTISLOW
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	sattr,SA_ROT|SA_PRI|SA_BBD
+
+	mov	hp,1
+	mov	tex,tex_common
+	mov	col0,0x5fbf00ff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	
+	mov	scalex,2+3
+	mov	scaley,2+1
+	wait	1
+	mov	alphaop,BLEND_ADD	//NORMAL
+	
+	stop
+	
+//
+// 残像開始
+//
+// swrk0 = 1,2 で線を出す
+//
+weapon_wave_co:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOPBLEND
+	
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	tex,tex_common
+	mov	col0,0xffffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	
+	or	attr,EA_SEPARATEFIRE|EA_CHILD|EA_FAR|EA_ANTISLOW
+	or	sattr,SA_BBD|SA_PRI|SA_ROT|SA_QTN
+	
+	mov	lwrk0,stage.framecounter
+	ltos swrk2,lwrk0
+	stof dir,swrk2
+	mul	dir,-250
+	
+	wait	1
+	cmp	swrk0,1
+	jz	weapon_wave_co_lv2
+	cmp	swrk0,2
+	jz	weapon_wave_co_lv3
+	jp	weapon_wave_co_lv1
+
+// lv2のライン
+weapon_wave_co_lv2:
+	childobj	weapon_wave_line_lv2
+	jp	weapon_wave_co_lv1
+
+// lv3のライン
+weapon_wave_co_lv3:
+	childobj	weapon_wave_line_lv3
+	jp	weapon_wave_co_lv1
+
+weapon_wave_co_lv1:
+	yaw	dir
+	mov	vrotz,4096/16
+	do	0
+		// 回転移動
+		wait	1
+
+		mov	spd,64
+		vec
+		mov	gx,vx
+		mov	firez,vy
+		mov	spd,0
+		vec
+
+
+		fireobj	weapon_wave_co_zan
+
+		mov	child.gx,gx
+		mov	child.firez,firez
+		mov	child.x,px
+		mov	child.y,py
+		mov	child.z,pz
+
+	loop
+	stop
+
+//
+// 残像の残像(最強)
+//
+weapon_wave_line_lv2:
+	call	childinit
+	and	sattr,~SA_QTN
+	
+	childobj	@7		// ウェーブ用ライン
+	or	child.attr,EA_ANTISLOW
+	jp	weapon_wave_line_common
+
+weapon_wave_line_lv3:
+	call	childinit
+	and	sattr,~SA_QTN
+	
+	childobj	@8		// ウェーブ用ライン
+	or	child.attr,EA_ANTISLOW
+	mov	child.y,100
+	jp	weapon_wave_line_common
+	
+weapon_wave_line_common:
+	or	attr,EA_ANTISLOW
+	do	0
+		mov	px,parent.px
+		add px,parent.gx
+		mov	pz,parent.pz
+		add pz,parent.firez
+		wait	1
+	loop
+	
+	
+	stop
+	
+
+//
+//
+//
+weapon_wave_co_zan:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	tex,tex_common
+	mov	col0,0xbfbf00ff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	
+	
+	or	attr,EA_FAR|EA_SEPARATE|EA_ANTISLOW
+	or	sattr,SA_BBD|SA_PRI|SA_ROT|SA_QTN
+	
+	mov	vy,0	//2
+	do	7
+		wait	1
+		sub	col0,0x18000000
+		mov	col1,col0
+		mov	col2,col0
+		mov	col3,col0
+		
+	loop
+	del
+	
+//=============================================================================
+// 発射：キャノン
+//=============================================================================
+// 中央の大型 衝撃波と効果音発射
+weapon_canon_center_lv1:
+	childobj	weapon_canon_center_co
+	nse	"7027_cannon"
+	jp	weapon_canon_lv1
+	
+weapon_canon_center_lv2:
+	childobj	weapon_canon_center_co
+	nse	"7027_cannon"
+	jp	weapon_canon_lv2
+	
+weapon_canon_center_lv3:
+	childobj	weapon_canon_center_co
+	nse	"7027_cannon"
+	jp	weapon_canon_lv3
+
+weapon_canon_center_lv4:
+	childobj	weapon_canon_center_co
+	nse	"7027_cannon"
+	jp	weapon_canon_lv4
+
+//
+// 左右の小型
+//
+weapon_canon_lv1:
+	childobj	@10		// 残像用ライン
+	mov	child.swrk0,12		// ラインの長さ
+	mov	child.scalex,3.0		// ラインの太さ
+	or	child.attr,EA_ANTISLOW
+	jp	weapon_canon_common
+
+weapon_canon_lv2:
+	childobj	@10		// 残像用ライン
+	mov	child.swrk0,16		// ラインの長さ
+	mov	child.scalex,4.0		// ラインの太さ
+	or	child.attr,EA_ANTISLOW
+	jp	weapon_canon_common
+
+weapon_canon_lv3:
+	childobj	@10		// 残像用ライン
+	mov	child.swrk0,20		// ラインの長さ
+	mov	child.scalex,5.5		// ラインの太さ
+	or	child.attr,EA_ANTISLOW
+	jp	weapon_canon_common
+
+weapon_canon_lv4:
+	childobj	@10		// 残像用ライン
+	mov	child.swrk0,24		// ラインの長さ
+	mov	child.scalex,12.0		// ラインの太さ
+	mov	child.col0,0xffc080ff
+	or	child.attr,EA_ANTISLOW
+	jp	weapon_canon_common
+	
+weapon_canon_common:
+	desscp	weapon_canon_des
+	wait	1
+	
+	or	attr,EA_ANTISLOW
+
+	mov jdgoy,jdgny
+	stof	firespd,jdgny
+	div firespd,1.5
+	ftos	jdgny,firespd
+	sub	jdgoy,jdgny
+	neg	jdgoy
+
+	mov	hp,1
+	and	sattr,~SA_BBD
+	do	0
+		do	1
+			add	scalex,0.25
+			add	scaley,0.25
+			wait	1
+			fireobj	weapon_canon_mirage
+			mov	child.rotz,dir	//rotz
+	
+			sub	scalex,0.25
+			sub	scaley,0.25
+			wait	1
+			fireobj	weapon_canon_mirage
+			mov	child.rotz,dir	//rotz
+		loop
+		boost	 0,0,0,0,0,1
+	loop
+	stop
+
+//
+// キャノンヒット時
+//
+weapon_canon_des:
+	add	y,vy
+	add	y,vy
+	add	y,vy
+	mov	py,y
+	shockw	1
+	fireobj	weapon_canon_spread
+	stop
+	
+//
+// キャノン残像
+//
+weapon_canon_mirage:
+	mov	u1,192
+	mov	u2,320
+	mov	v1,0
+	mov	v2,128
+
+	or	attr,EA_ANTISLOW|EA_FAR
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	sattr,SA_ROT|SA_PRI|SA_VIEWDIR|SA_BBD
+//	mov	alphaop,BLEND_ADD
+
+	mov	hp,1
+//	mov	tex,tex_common
+	mov	tex,tex_shot1
+	mov	scalex,0.5		//3
+	mov	scaley,2	//9
+	mov	col0,0x187f7fff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	wait	1
+	mov	vy,0
+	
+	do	11
+		sub	col0,0x02000000
+		mov	col1,col0
+		mov	col2,col0
+		mov	col3,col0
+		wait	1
+	loop 
+	del
+	stop
+
+//
+// 中央の進行中の衝撃波発生器
+//
+weapon_canon_center_co:
+	call childinit
+	or	attr,EA_ANTISLOW
+	mov	y,200
+	wait	1
+
+	fireobj	weapon_canon_wave
+	mov	child.dir,1024
+	fireobj	weapon_canon_wave
+	mov	child.dir,-1024
+
+	do	0
+		wait	4
+		fireobj	weapon_canon_wave
+		mov	child.dir,1024
+		mov	child.scalex,3
+		fireobj	weapon_canon_wave
+		mov	child.dir,-1024
+		mov	child.scalex,3
+	loop
+
+//==============================================================================
+// 進行中の衝撃波
+//
+// scalex,scaley = 爆風の大きさ
+//==============================================================================
+weapon_canon_wave:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	attr,EA_FAR
+	or	attr,EA_ANTISLOW
+	mov	sattr,SA_ROT|SA_QTN
+	mov	tex,tex_shockw
+	mov	u1,128
+	mov	u2,128+128
+	mov	v1,128
+	mov	v2,128+128
+	mov	col0,0x5fffffff
+	mov	col1,0x5fffffff
+	mov	col2,0x5fffffff
+	mov	col3,0x5fffffff
+	mov	hp,1
+//	mov	alphaop,BLEND_ADD
+	
+	mov	scalex,6
+
+	wait	1
+	mov	scaley,scalex
+	movto(1,scalex,32,bx1)
+	movto(1,scaley,32,by1)
+	movto(bx1,0,32,bx2)
+	movto(by1,0,32,by2)
+	mov	scalex,0
+	mov	scaley,0
+	
+	pitch	dir
+	wait	1
+
+	mov	scalex,1
+	mov	scaley,1
+	or	sattr,SA_PRI
+	
+	do	31
+		wait	1
+		add	scalex,bx1
+		add	scaley,by1
+		add	bx1,bx2
+		add	by1,by2
+		sub	col0,0x03000000
+		mov	col1,col0
+		mov	col2,col0
+		mov	col3,col0
+	loop
+	del
+	
+//==============================================================================
+// ヒット時の爆風
+//
+// scalex,scaley = 爆風の大きさ
+//==============================================================================
+weapon_canon_spread:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	attr,EA_FAR
+	mov	sattr,SA_ROT|SA_PRI|SA_BBD
+	mov	tex,tex_shot1
+	mov	u1,768
+	mov	u2,1024
+	mov	v1,768
+	mov	v2,1024
+	mov	col0,0x7fffffff
+	mov	col1,0x7fffffff
+	mov	col2,0x7fffffff
+	mov	col3,0x7fffffff
+	mov	hp,1
+	
+	mov	scalex,2
+	mov	scaley,2
+	and	attr,~(EA_JUDGESHIP|EA_JUDGESHOT)
+	movto(0,scalex,32,bx1)
+	movto(0,scaley,32,by1)
+	movto(bx1,0,32,bx2)
+	movto(by1,0,32,by2)
+	mov	scalex,0
+	mov	scaley,0
+	mov	alphaop,BLEND_NORMAL
+	
+	do	31
+		wait	1
+		rnd	rotz,4096
+		add	scalex,bx1
+		add	scaley,by1
+		add	bx1,bx2
+		add	by1,by2
+		sub	col0,0x04000000
+		mov	col1,col0
+		mov	col2,col0
+		mov	col3,col0
+	loop
+	del
+	
+	
+
+//=============================================================================
+// 発射：ホーミングミサイル
+//=============================================================================
+weapon_homing_missile_lv1:
+	mov	gy,-10
+	wait	1
+	childobj booster_antislow
+	mov	child.y,-10
+//	mov	scalex,0.5
+	jp	weapon_homing_missile_common
+	
+weapon_homing_missile_lv2:
+	mov	gy,-20
+	wait	1
+	childobj booster_antislow
+	mov	child.y,-10
+	jp	weapon_homing_missile_common
+	
+weapon_homing_missile_lv3:
+	mov	gy,-25
+	wait	1
+	childobj booster_antislow
+	mov	child.y,-10
+	mov	scalex,0.5
+	mov	scaley,0.5
+	mov	scalez,0.5
+	jp	weapon_homing_missile_common
+	
+weapon_homing_missile_common:
+weapon_homing_missilel1:
+	wait	1
+	cmp	swrk0,100
+	jc	weapon_homing_missilel1
+	
+	delchild
+	stop
+
+
+//
+// ホーミングミサイル最終形態
+//
+weapon_homing_missile_lv4:
+	mov	gy,-25
+	wait	1
+	mov	scalex,0.5
+	mov	scaley,0.5
+	mov	scalez,0.5
+	childobj booster_antislow
+	mov	child.y,-10
+	
+	childobj	@9
+	mov	child.x,0
+	mov	child.y,-15
+	mov	child.z,0
+	or	child.attr,EA_ANTISLOW
+	mov	div,1
+	
+	jp	weapon_homing_missile_common
+
+	
+//=============================================================================
+// 発射：スコーピオ系
+//=============================================================================
+weapon_homing_beam:
+	childobj weapon_homing_beam_bloom
+	stop
+
+//=============================================================================
+// 武器ブルーム：スコーピオ弾
+//=============================================================================
+weapon_homing_beam_bloom:
+	mov	u1,128+1
+	mov	u2,128+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	call	childinit
+	or	attr,EA_ANTISLOW
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	sattr,SA_ROT|SA_PRI	//|SA_BBD
+	mov	alphaop,BLEND_NORMAL
+
+	mov	rrotz,512
+	mov	hp,1
+	mov	tex,tex_common
+	mov	scalex,1
+	mov	scaley,1
+	mov	col0,0x1f007fff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	mov	rrotz,512
+	
+	do	0
+		wait	1
+		mov	scalex,parent.scalex
+		mul	scalex,3
+		mov	scaley,scalex
+	loop
+
+	
+//=============================================================================
+// 武器ブルーム：ホーミングスプレッド
+//=============================================================================
+weapon_homing_expl_bloom:
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	call	childinit
+	or	attr,EA_ANTISLOW
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	sattr,SA_ROT|SA_PRI|SA_BBD
+	mov	alphaop,BLEND_NORMAL
+
+	mov	rrotz,512
+	mov	hp,1
+	mov	tex,tex_common
+	mov	scalex,1
+	mov	scaley,1
+	mov	col0,0x3f7f7fff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	
+	do	0
+		wait	1
+		mov	scalex,parent.scalex
+		mul	scalex,3
+		mov	scaley,scalex
+	loop
+	
+
+//=============================================================================
+// ショットガン
+//=============================================================================
+weapon_shotgun:
+	or	sattr,SA_BBD
+	nse	"shotgun"
+	childobj	weapon_shotgun_bloom
+	stop
+
+
+//=============================================================================
+// 武器ブルーム：ショットガン
+//=============================================================================
+weapon_shotgun_bloom:
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	call	childinit
+	or	attr,EA_ANTISLOW
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	sattr,SA_ROT|SA_PRI|SA_BBD
+	mov	alphaop,BLEND_NORMAL
+
+	mov	rrotz,512
+	mov	hp,1
+	mov	tex,tex_common
+	mov	scalex,1
+	mov	scaley,1
+	mov	col0,0x0fffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+
+	do	3
+		wait	1
+		mov	scalex,parent.scalex
+		mul	scalex,2
+		mov	scaley,scalex
+		add	col0,0x10000000
+		mov	col1,col0
+		mov	col2,col0
+		mov	col3,col0
+	loop
+	
+	do	0
+		wait	1
+		mov	scalex,parent.scalex
+		mul	scalex,2
+		mov	scaley,scalex
+	loop
+
+//=============================================================================
+// 発射：オプションビット本体
+//=============================================================================
+weapon_bit:
+	childobj	weapon_bit_bloom
+	wait	1
+	stop
+
+//=============================================================================
+// 武器ブルーム：オプションビット本体
+//=============================================================================
+weapon_bit_bloom:
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	call	childinit
+	or	attr,EA_ANTISLOW
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	sattr,SA_ROT|SA_PRI|SA_BBD
+	mov	alphaop,BLEND_NORMAL
+
+	mov	rrotz,512
+	mov	tex,tex_common
+	mov	scalex,1.5
+	mov	scaley,1.5
+	mov	col0,0x3fffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+
+	do	0
+		wait	1
+		mov	scalex,parent.scalex
+//		mul	scalex,2
+		mov	scaley,scalex
+	loop
+
+	
+//=============================================================================
+// オプションビットからのショット
+//=============================================================================
+weapon_bit_frontshot2:
+	childobj	weapon_bit_frontshot_bloom
+	nse	"wide"
+	wait	1
+	do	0
+//		mov	alphaop,BLEND_ADD
+		mov	alphaop,BLEND_NORMAL
+		wait	1
+	loop
+	stop
+
+//
+weapon_bit_frontshot2add:
+	childobj	weapon_bit_frontshot_bloom
+	nse	"wide"
+	wait	1
+	do	0
+		mov	alphaop,BLEND_ADD
+		wait	1
+	loop
+	stop
+
+//
+weapon_bit_frontshot4:
+	childobj	weapon_bit_frontshot_bloom
+	nse	"wide"
+	wait	1
+	stop
+
+//=============================================================================
+// 武器ブルーム：オプションビットからのショット
+//=============================================================================
+weapon_bit_frontshot_bloom:
+	mov	u1,128+1
+	mov	u2,128+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	call	childinit
+	or	attr,EA_ANTISLOW
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	sattr,SA_ROT|SA_PRI|SA_BBD
+	mov	alphaop,BLEND_NORMAL
+
+//	mov	gy,-12
+	mov	hp,1
+	mov	tex,tex_common
+	mov	scalex,1.5
+	mov	scaley,2.5
+	mov	col0,0x3f003fff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	
+	do	0
+		mov	protz,parent.protz
+		wait	1
+	loop
+	stop
+
+//=============================================================================
+// 武器ブルーム：オプションビットからのショット
+//=============================================================================
+weapon_shield:
+	childobj	weapon_shield_lightgen
+	do	0
+		wait	1
+//		addsc	11111
+	loop
+
+//==============================================================================
+// シールドからの放射状ライトのマネージャ
+//==============================================================================
+weapon_shield_lightgen:
+	call childinit
+	
+	do	0
+		childobj	weapon_shield_light
+		wait	5
+	loop
+	stop
+
+//==============================================================================
+// シールドからの放射状ライト本体
+//==============================================================================
+weapon_shield_light:
+	call childinit
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+
+	mov	col0,0x40ffffff
+	mov	col1,0x40ffffff
+	mov	col2,0x00ffffff
+	mov	col3,0x00ffffff
+	mov	bx1,150
+	rnd	by1,60
+	add by1,60
+	mov	alphaop,BLEND_ADD
+	wait	1
+	rnd		fwrk0,4096
+	yaw		fwrk0
+	rnd		fwrk0,4096
+	pitch		fwrk0
+	progrend	PASS_TOP,5
+
+	rndpm	vrotz,100
+	rndpm	vrotx,100
+	wait	40
+	del
+	
+
+
+
+//=============================================================================
+// 発射：アルファオメガ
+//=============================================================================
+weapon_alphaomega:
+	or	attr,EA_ANTISLOW
+	do	0
+		wait	1
+	loop
+	stop
+
+weapon_alphaomega10:
+	or	sattr,SA_BBD
+	or	attr,EA_ANTISLOW
+	childobj	weapon_alphaomega_bloom
+	do	0
+		or	sattr,SA_BBD
+//		mov	x,ship.x
+		wait	1
+	loop
+	stop
+
+//=============================================================================
+// 武器ブルーム：アルファオメガ
+//=============================================================================
+weapon_alphaomega_bloom:
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	call	childinit
+	or	attr,EA_ANTISLOW
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	sattr,SA_ROT|SA_PRI|SA_BBD
+
+	mov	hp,1
+	mov	tex,tex_common
+	mov	col0,0xffffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	
+	mov	scalex,2
+	mov	scaley,2
+	mov	alphaop,BLEND_ADD
+	wait	2
+
+	stop
+
+	mov	col0,0xffffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+
+	mov	alphaop,BLEND_NORMAL
+	do	0
+		mov	protz,parent.protz
+		mov	scalex,parent.scalex
+		mov	scaley,parent.scaley
+		add	scaley,2
+		wait	1
+	loop
+
+
+////
+//// カウンターの残像
+////
+//weapon_counter:
+//	childobj	@12		// シールドカウンター残像
+//	mov	child.v1,160
+//	mov	child.v2,192
+//	mov	child.scalex,2
+//	stop
+
+
+
+//=============================================================================
+// 発射：メインショット
+//=============================================================================
+weapon_eschatos_front:
+	childobj	weapon_eschatos_front_bloom
+	stop
+
+//=============================================================================
+// 武器ブルーム：メインショット
+//=============================================================================
+weapon_eschatos_front_bloom:
+
+	call	childinit
+	or	attr,EA_ANTISLOW
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	sattr,SA_ROT|SA_PRI|SA_QTN
+
+	mov	hp,1
+
+	// フラッシュ形状
+	mov	tex,tex_common
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	mov	col0,0x2fffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	
+	mov	scalex,2.5
+	mov	scaley,2.5
+	mov	alphaop,BLEND_ADD
+	wait	2
+	
+	// 弾形状
+	mov	u1,192+1
+	mov	u2,192+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	mov	col0,0x1fffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col2
+
+	mov	bx1,parent.x1
+	mov	bx2,parent.x2
+	mov	by1,parent.y1
+	mov	by2,parent.y2
+	sub	bx2,bx1
+	sub	by2,by1
+//	mul	bx2,0.175
+//	mul	by2,0.175
+	
+	mov	y,-80
+
+	mov	alphaop,BLEND_NORMAL
+	do	0
+		mov	y,parent.spd
+		neg	y
+		mov	protz,parent.protz
+		mov	scalex,parent.scalex
+		mov	scaley,parent.scaley
+//		add	scaley,1	//2
+		add scalex,1
+		add scaley,2
+		wait	1
+	loop
+
+//*****************************************************************************
+//
+// 装備外見
+//
+//*****************************************************************************
+//-----------------------------------------------------------------------------
+// 共通アニメーション
+//-----------------------------------------------------------------------------
+weapon_ani:
+	call	aniinit
+	mov	vmotiontime,1/60
+	stop
+	
+//=============================================================================
+// メインウェポン＿アニメーション無し
+//=============================================================================
+weapon_main_common:
+	setmesh	msh_mainweapon
+	childobj	weapon_ani
+	jp	weapon_common
+
+//=============================================================================
+// サブウェポン アニメーション無し
+//=============================================================================
+weapon_sub_common:
+	setmesh	msh_subweapon
+	childobj	weapon_ani
+	jp	weapon_common
+
+//=============================================================================
+// 特殊ウェポン アニメーション無し
+//=============================================================================
+weapon_sp_common:
+	setmesh	msh_spweapon
+	childobj	weapon_ani
+	jp	weapon_common
+
+//=============================================================================
+// エンジン
+//=============================================================================
+weapon_engine_common:
+	setmesh	msh_speedunit
+	childobj	weapon_engine_ani
+	jp	weapon_common
+
+//-----------------------------------------------------------------------------
+// エンジンアニメーション
+//-----------------------------------------------------------------------------
+weapon_engine_ani:
+	call	aniinit
+	getmotionclip	"buttle"
+	mov	vmotiontime,1/60
+	stop
+
+//-----------------------------------------------------------------------------
+// 自機装備共通
+//-----------------------------------------------------------------------------
+weapon_common:
+	call	childinit
+	or	attr,EA_ANTISLOW
+	desscp	weapon_des
+	do	0
+		wait	1
+		mov	hp,parent.hp
+	loop
+	stop
+
+
+//=============================================================================
+// メインウェポン＿アニメーションつきフロントショットB
+//=============================================================================
+weapon_main_frontshotb:
+	setmesh	msh_mainweapon
+	childobj weapon_frontshotb_ani
+	jp	weapon_common
+
+
+
+//=============================================================================
+// フロントショットBアニメーション
+//=============================================================================
+weapon_frontshotb_ani:
+	call 	aniinit
+	getmotionclip	"rolling"
+	mov	vmotiontime,0/60
+
+weapon_frontshotb_ani_l1:
+	wait	1
+	cmp	param.shtcnt[1],1
+	jc	weapon_frontshotb_ani_tostop
+
+	// 回転へ
+weapon_frontshotb_ani_toroll:
+	add	vmotiontime,1/60/20
+	cmp	vmotiontime,1/60
+	jc	weapon_frontshotb_ani_l1
+
+	mov	vmotiontime,1/60
+	jp	weapon_frontshotb_ani_l1
+
+	// 停止へ
+weapon_frontshotb_ani_tostop:
+	sub	vmotiontime,1/60/20
+	cmp	vmotiontime,0/60
+	jnc	weapon_frontshotb_ani_l1
+
+	mov	vmotiontime,0/60
+	jp	weapon_frontshotb_ani_l1
+	
+	
+	
+	
+//=============================================================================
+// メインウェポン＿アニメーションつきキャノン
+//=============================================================================
+weapon_main_canon:
+	setmesh	msh_mainweapon
+	childobj weapon_canon_ani
+	jp	weapon_common
+
+//=============================================================================
+// キャノンアニメーション
+//=============================================================================
+weapon_canon_ani:
+	call 	aniinit
+//	aniitem	"Null_canon_root"
+
+weapon_canon_ani_l1:
+	mov	swrk0,param.shtcnt[1]
+	wait	1
+	cmp	swrk0,param.shtcnt[1]
+	jnc	weapon_canon_ani_l1
+
+	getmotionclip	"one_shot"
+	movto(motionstarttime,motionendtime,19,vmotiontime)
+	wait	19
+	mov	vmotiontime,0
+	mov	motiontime,motionstarttime
+
+	jp	weapon_canon_ani_l1
+
+
+//-----------------------------------------------------------------------------
+// 自機装備分解時
+//-----------------------------------------------------------------------------
+weapon_des:
+	separate
+	rnd	vx,4
+	sub	vx,2
+	rnd	vz,4
+	sub	vz,2
+	rnd	vrotz,100
+	sub	vrotz,50
+	rnd	vroty,100
+	sub	vroty,50
+	mov	vvy,0.05
+	rnd	swrk0,30
+	add swrk0,30
+	wait	swrk0
+	mov	firespd,4
+	expl	0
+	
+//	fireobj	extenditem_force		// @@@ 相打ちチェック用
+	
+	del
+     #fname battlecommon.scp
+//
+// メインバトル共通スクリプト
+//
+
+//-----------------------------------------------------------------------------
+// 共通のザコモデルを読む (call)
+//-----------------------------------------------------------------------------
+sub_loadallenemy:
+	loadsfmesh	"j4_zako000_j", msh_zako000
+	loadsfmesh	"j4_zako001_j", msh_zako001
+	loadsfmesh	"j4_zako001r_j", msh_zako001r
+	loadsfmesh	"j4_zako001b_j", msh_zako001b
+	loadsfmesh	"j4_zako001a_j", msh_zako001a
+	loadsfmesh	"j4_zako002_j", msh_zako002
+	loadsfmesh	"j4_zako002a_j", msh_zako002a
+	loadsfmesh	"j4_zako003", msh_zako003
+	loadsfmesh	"j4_zako006", msh_zako006
+	loadsfmesh	"j4_zako003a_j", msh_zako003a
+	loadsfmesh	"j4_zako003b_j", msh_zako003b
+	loadsfmesh	"j4_zako003c_j", msh_zako003c
+	loadsfmesh	"j4_zako003g_j", msh_zako003g
+	loadsfmesh	"j4_zako_weapon_launch_s", msh_enemy11_weapon
+	loadsfmesh	"j4_zako_arm_m_railgun", msh_enemy12_weapon
+	loadsfmesh	"j4_chuu_arm_core", msh_enemy11
+	loadsfmesh	"j4_chuu_arm_core", msh_enemy12
+	loadsfmesh	"j4_zako003d_j", msh_zako003d
+	loadsfmesh	"j4_zako000r_j", msh_zako000r
+	loadsfmesh	"j4_missile_S", msh_missile01
+	loadsfmesh	"j4_missile_M", msh_missile02
+	loadsfmesh	"j4_missile_S", msh_missile03
+	loadsfmesh	"j4_missile_M", msh_missile04
+
+	loadsfmesh	"j4_zako_arm_m_gatling_gun", msh_zako_arm_m_gatling_gun
+	loadsfmesh	"j4_zako_arm_m_ionbeam", msh_zako_arm_m_ionbeam
+	loadsfmesh	"j4_zako_arm_m_missile_m", msh_zako_arm_m_missile_m
+	loadsfmesh	"j4_zako_arm_m_missile_s", msh_zako_arm_m_missile_s
+	loadsfmesh	"j4_zako_arm_m_railgun", msh_zako_arm_m_railgun
+	loadsfmesh	"j4_zako_arm_m_ring", msh_zako_arm_m_ring
+	loadsfmesh	"j4_zako_arm_m_shotgun", msh_zako_arm_m_shotgun
+	loadsfmesh	"j4_zako_arm_s_all_directions", msh_zako_arm_s_all_directions
+	loadsfmesh	"j4_zako_arm_s_canon", msh_zako_arm_s_canon
+	loadsfmesh	"j4_zako_arm_s_minigun", msh_zako_arm_s_minigun
+	loadsfmesh	"j4_zako_arm_s_missile", msh_zako_arm_s_missile
+	loadsfmesh	"j4_zako_arm_s_shotgun", msh_zako_arm_s_shotgun
+	loadsfmesh	"j4_zako_weapon_canon_rail", msh_zako_weapon_canon_rail
+	loadsfmesh	"j4_zako_weapon_launch_m", msh_zako_weapon_launch_m
+	loadsfmesh	"j4_zako_weapon_launch_s", msh_zako_weapon_launch_s
+	ret
+
+//=============================================================================
+// カメラ振動 (fireobj)
+//=============================================================================
+camquake:
+	mov	attr,EA_FAR|EA_ENEMY
+	mov fwrk1,75
+	mov bx2,cam.div
+	mov	cam.div,2
+	mov	firetype,cam.mode
+	mov	cam.mode,CAMMODE_FIX
+	//mov	group,11
+	
+	mov	bx1,cam.fromx
+	mov	by1,cam.fromy
+	mov	spd,0.75
+	do	100
+		vibration	spd
+		rnd	fwrk0,fwrk1
+		mov	cam.fromy,by1
+		add	cam.fromy,fwrk0
+		mov	cam.aty,fwrk0
+		rnd	fwrk0,fwrk1
+		mov	cam.fromx,bx1
+		add	cam.fromx,fwrk0
+		mov	cam.atx,fwrk0
+		wait	2
+		mul	fwrk1,0.95
+		sub	spd,0.75/100
+	loop
+
+	// ↓継続
+camquake_stop:
+	mov	cam.fromy,by1
+	mov	cam.aty,0
+	mov	cam.fromx,bx1
+	mov	cam.atx,0
+	mov	cam.div,bx2
+	mov	cam.mode,firetype
+	del
+
+//-----------------------------------------------------------------------------
+// モーションクリップの終点に到達するか調べる
+// 到達する場合はCフラグをOFF  ループしたい場合は jc ～ を使う
+//-----------------------------------------------------------------------------
+checkmotionend:
+	mov	fwrk0,motiontime			// 終端まで届くか調べる
+	add	fwrk0,vmotiontime
+	cmp	fwrk0,motionendtime
+	ret
+
+//-----------------------------------------------------------------------------
+// 子オブジェクト基本初期設定(call)
+//-----------------------------------------------------------------------------
+childinit:
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	mov	attr,EA_FAR|EA_CHILD
+	or	sattr,SA_ROT|SA_QTN
+	ret
+
+
+//-----------------------------------------------------------------------------
+// アニメーション管理オブジェクト基本初期設定(call)
+//-----------------------------------------------------------------------------
+aniinit:
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	mov	attr,EA_FAR|EA_CHILD|EA_ANI
+	or	sattr,SA_ROT
+	ret
+
+//-----------------------------------------------------------------------------
+// 板ポリオブジェクト基本初期設定(call)
+//-----------------------------------------------------------------------------
+priinit:
+	delrend	PASS_SHADOW
+	or	sattr,SA_PRI
+	mov	tex,tex_common
+	mov	u1,0
+	mov	u2,256
+	mov	v1,0
+	mov	v2,256
+	mov	col0,0xffffffff
+	mov	col1,0xffffffff
+	mov	col2,0xffffffff
+	mov	col3,0xffffffff
+	mov	alphaop,BLEND_NORMAL
+
+	ret
+
+#define NODEID_CUTSCENE_SHIP	31402
+
+//=============================================================================
+// カットシーン中の自機消去
+//=============================================================================
+cutscene_ship:
+	call	childinit
+	mov	nodeid,NODEID_CUTSCENE_SHIP
+	do	0
+		mov	ship.wait,32767
+		mov	ship.x,9999
+		mov	ship.y,9999
+		mov	ship.z,9999
+		mov	ship.px,ship.x
+		mov	ship.py,ship.y
+		mov	ship.pz,ship.z
+		wait	1
+	loop
+
+//-----------------------------------------------------------------------------
+// テスト用　カウントアップ
+//-----------------------------------------------------------------------------
+debug_countup:
+	call	childinit
+	mov	param.score,0
+	do	0
+		addsc	1
+		wait	1
+	loop
+
+//-----------------------------------------------------------------------------
+// カットシーン処理共通サブ (call)
+//-----------------------------------------------------------------------------
+sub_cutscene_init:
+	childobj	cutscene_ship
+	startcutscene	sub_cutscenes_end
+	mov	attr,EA_FAR
+
+	mov	follow,1
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	childobj	cutscene_ani
+	getscenewait	swrk0
+	sub	swrk0,100
+	wait	swrk0
+	bgmfadeout
+	wait	100
+
+	jp	sub_cutscenes_end
+
+//-----------------------------------------------------------------------------
+// カットシーン処理共通サブ  BGMフェードアウト無し(call)
+//-----------------------------------------------------------------------------
+sub_cutscene_start_notfade:
+	childobj	cutscene_ship
+	startcutscene	sub_cutscenes_end
+	mov	attr,EA_FAR
+
+	mov	follow,1
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	childobj	cutscene_ani
+	getscenewait	swrk0
+	wait	swrk0
+
+	jp	sub_cutscenes_end
+	
+	
+//-----------------------------------------------------------------------------
+// カットシーン処理共通サブ 複数
+//-----------------------------------------------------------------------------
+sub_cutscenes_start:
+	childobj	cutscene_ship
+	startcutscene	sub_cutscenes_end
+	mov	attr,EA_FAR
+	ret
+	
+//-----------------------------------------------------------------------------
+// カットシーン処理共通サブ
+//-----------------------------------------------------------------------------
+sub_cutscenes_scene:
+	mov	follow,1
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	childobj	cutscene_ani
+	getscenewait	swrk0
+	wait	swrk0
+	delchild
+	ret
+
+//-----------------------------------------------------------------------------
+// カットシーン処理終了共通サブ (call)
+//-----------------------------------------------------------------------------
+sub_cutscenes_end:
+	endcutscene
+	chgnodescp	NODEID_CUTSCENE_SHIP,delete,0
+	delchild
+
+	mov	ship.wait,0
+	mov	ship.z,0
+	mov	ship.x,stage.revivalpoint_x
+	mov	ship.y,180
+	mov	ship.z,0
+	mov	cam.pfromz,2000
+	fade	255,0,0,0,0,8,FADE_MAIN
+	ret
+
+//=============================================================================
+// カットシーンアニメーション
+//=============================================================================
+cutscene_ani:
+	progrend	PASS_TEXT,9			// @@@
+	mov	attr,EA_FAR|EA_CHILD|EA_ANI
+	mov	vmotiontime,1/60
+	stop
+
+
+//=============================================================================
+// 確認用モーションタイムの表示
+//=============================================================================
+debug_motiontime_disp:
+	call	childinit
+	do	0
+		prog	42
+		wait	1
+	loop
+
+//=============================================================================
+// ボスBGMへの切り替え
+//=============================================================================
+boss1bgmplay:
+	bgmfadeout
+	wait	60*5.5
+	bgm	"boss1"
+	ret
+	
+//=============================================================================
+// ボス2BGMへの切り替え
+//=============================================================================
+boss2bgmplay:
+	bgmfadeout
+	wait	60*5.5
+	bgm	"boss2"
+	ret
+
+
+//-----------------------------------------------------------------------------
+// ボス破壊時の演出 (call)
+//-----------------------------------------------------------------------------
+bossfinish:
+	nse	"flash"
+	scenario	""			// シナリオ停止
+	fade	192,0,255,255,255,4,FADE_MAIN		// 止めのフラッシュ
+	mov	ship.inv,9999
+	fireobj	boss_deswave
+	mov	stage.autoitem,1
+	ret
+
+//=============================================================================
+// 衝撃波
+//=============================================================================
+boss_deswave:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOPBLEND
+	
+	mov	attr,EA_FAR
+	mov	sattr,SA_ROT|SA_QTN|SA_PRI|SA_BBD
+	mov	u1,0+1
+	mov	u2,0+127
+	mov	v1,256+1
+	mov	v2,256+127
+	mov	tex,tex_shockw
+	mov	col0,0xcfffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+//	mov	alphaop,BLEND_ADD
+	
+	mov	scalex,0.5
+	mov	scaley,0.5
+	
+	wait	1
+	zzero
+	boost	 0,0,0,0,0,15
+	boost	 0,0,0,0,512,15
+	boost	 0,0,0,0,1024,15
+	boost	 0,0,0,0,1536,15
+	boost	 0,0,0,0,2048,15
+	boost	 0,0,0,0,2560,15
+	boost	 0,0,0,0,3072,15
+	boost	 0,0,0,0,3584,15
+
+	do	30
+		mul	scalex,1.15
+		mul	scaley,1.15
+		wait	1
+	loop
+	del
+
+//-----------------------------------------------------------------------------
+// ボス破壊後の最終チェック (call)
+//-----------------------------------------------------------------------------
+bossendcheck:
+	enewait	ENEGROUP_EXTEND
+	
+	cmp	ship.hp,0
+	jz	bossendcheck_l1
+	jc	bossendcheck_l1
+
+	// 自機の生存を確認したうえで初めてクリア扱いとする
+	mov	stage.successful,1
+	ret
+
+bossendcheck_l1:
+	wait	1
+	jp	bossendcheck
+
+
+//-----------------------------------------------------------------------------
+// 衝突判定位置確認デバッグ (call)
+//-----------------------------------------------------------------------------
+debug_judgepos:
+	mov	attr,EA_FAR
+	wait	10
+	mov	cam.mode,CAMMODE_FIX
+	mov	cam.xdiv,0
+	mov	cam.atxdiv,0
+	do	0
+		mov	cam.mode,CAMMODE_FIX
+		//			look x,y,z,	at x,y,z	up x,y,z	frame
+		movcam		0,0,500,	0,0,0,		0,-1,0,		60
+		wait	180
+		//			look x,y,z,	at x,y,z	up x,y,z	frame
+		movcam		0,500,0,	0,0,0,		0,0,1,		60
+		wait	180
+
+		mov	cam.mode,CAMMODE_FIX
+		//			look x,y,z,	at x,y,z	up x,y,z	frame
+		movcam		-500,0,0,	0,0,0,		0,0,1,		60
+		wait	180
+	loop
+
+
+//-----------------------------------------------------------------------------
+// 発射位置可視デバッグ (call)
+//-----------------------------------------------------------------------------
+debug_marker:
+	or	attr,EA_JUDGESHIP
+	jdg	0,0,0,10,10,10
+
+	ret
+
+//=============================================================================
+// ダメージフラッシュ専用オブジェクト
+// ジャンプ命令で呼ぶ
+//=============================================================================
+damageflash_common:
+	call	childinit
+	or	attr,EA_HPLINK
+	stop
+
+//=============================================================================
+// 往復運動Y 指定位置を中心とした運動
+// childobjで生成すること
+//
+// child.swrk0 = 往復ウェイト値
+// child.vx = 移動増分
+//=============================================================================
+lissajous_movex_c:
+	call	childinit
+	mov	nodeid,NODE_MOVE
+	wait	1
+
+	mov	bx1,vx
+	mov	vx,0
+	mov	bx2,bx1
+	stof firespd,swrk0
+	
+	neg	bx2
+	mov	parent.vx,bx2
+	div	bx1,firespd
+
+	do	0
+		mov	parent.vvx,bx1
+		wait	swrk0
+		wait	swrk0
+		neg	bx1
+		mov	parent.vvx,bx1
+		wait	swrk0
+		wait	swrk0
+		neg	bx1
+	loop
+
+//=============================================================================
+// 往復運動Y 指定位置を中心とした運動
+// childobjで生成すること
+//
+// child.swrk0 = 往復ウェイト値
+// child.vy = 移動増分
+//=============================================================================
+lissajous_movey_c:
+	call	childinit
+	mov	nodeid,NODE_MOVE
+	wait	1
+
+	mov	by1,vy
+	mov	vy,0
+	mov	by2,by1
+	stof firespd,swrk0
+	
+	neg	by2
+	mov	parent.vy,by2
+	div	by1,firespd
+
+	do	0
+		mov	parent.vvy,by1
+		wait	swrk0
+		wait	swrk0
+		neg	by1
+		mov	parent.vvy,by1
+		wait	swrk0
+		wait	swrk0
+		neg	by1
+	loop
+
+
+//=============================================================================
+// 往復運動X 指定位置を端とした運動
+// childobjで生成すること
+//
+// child.swrk0 = 往復ウェイト値
+// child.vx = 移動増分
+//=============================================================================
+lissajous_movex_p:
+	call	childinit
+	mov	nodeid,NODE_MOVE
+	wait	1
+
+	mov	bx1,vx
+	mov	vx,0
+	stof firespd,swrk0
+	
+	div	bx1,firespd
+
+	do	0
+		mov	parent.vvx,bx1
+		wait	swrk0
+		neg	bx1
+		mov	parent.vvx,bx1
+		wait	swrk0
+		wait	swrk0
+		neg	bx1
+		mov	parent.vvx,bx1
+		wait	swrk0
+	loop
+
+
+
+//=============================================================================
+// 往復運動Y 指定位置を端とした運動
+// childobjで生成すること
+//
+// child.swrk0 = 往復ウェイト値
+// child.vy = 移動増分
+//=============================================================================
+lissajous_movey_p:
+	call	childinit
+	mov	nodeid,NODE_MOVE
+	wait	1
+
+	mov	by1,vy
+	mov	vy,0
+	stof firespd,swrk0
+	
+	div	by1,firespd
+
+	do	0
+		mov	parent.vvy,by1
+		wait	swrk0
+		neg	by1
+		mov	parent.vvy,by1
+		wait	swrk0
+		wait	swrk0
+		neg	by1
+		mov	parent.vvy,by1
+		wait	swrk0
+	loop
+
+//==============================================================================
+// Z回転移動体
+//
+// spd = 距離
+// rotz = 開始回転角
+// swrk0 = 周期
+//==============================================================================
+yawer_move:
+	call	childinit
+	and	sattr,~SA_QTN
+	wait	1
+	
+	add	rotz,1024
+	stof fwrk1,swrk0	//
+
+	movto(0,4096,fwrk1,bx1)
+	do	0
+		add	rotz,bx1
+		mdir	0
+		mov	parent.vx,vx
+		mov	parent.vy,vy
+		wait	1
+	loop
+	
+
+//=============================================================================
+// ハイライト線
+//=============================================================================
+highlight:
+	mov	attr,EA_FAR|EA_SEPARATE
+	mov	sattr,SA_ROT|SA_QTN|SA_PRI
+	mov	nodeid,NODE_HIGHLIGHT
+	mov	x,0
+	mov	y,0
+	mov	z,0
+//	pitch	200
+	mov	vroty,20
+	mov	div,12
+	desscp	highlight_end
+	do	0
+		childobj	highlightobj
+		wait	2
+		mov	vroty,ship.x
+		mul	vroty,0.05
+	loop
+	del
+
+//-----------------------------------------------------------------------------
+//
+//-----------------------------------------------------------------------------
+highlight_end:
+	chgnodescp	NODE_HIGHLIGHTOBJ,highlightobj_end,0
+	wait	1
+	do	10
+		childobj	highlightobj
+		wait	5
+		mov	vroty,ship.x
+		mul	vroty,0.05
+	loop
+	del
+
+//=============================================================================
+// 
+//=============================================================================
+highlightobj:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_NBBLEND
+	mov	nodeid,NODE_HIGHLIGHTOBJ
+	mov	attr,EA_FAR|EA_CHILD
+	mov	sattr,SA_ROT|SA_QTN|SA_PRI
+	mov	tex,tex_common
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	col0,0x00ffffff
+	mov	col1,0x00ffffff
+	mov	col2,0xbfffffff
+	mov	col3,0xbfffffff
+	mov	tex,tex_common
+	mov alphaop,BLEND_NORMAL
+	rnd	gz,100
+	add gz,300
+	
+	rnd	dir,4096
+	roll	dir
+
+	mov	scalex,0.5
+	mov	scaley,30
+
+	mov	y,-2000
+	mov	vy,75
+	
+	wait	35	//50
+
+	del
+	
+//-----------------------------------------------------------------------------
+//
+//-----------------------------------------------------------------------------
+highlightobj_end:
+	separate
+	wait	35
+	stop
+
+
+
+//=============================================================================
+// 敵のシールド表示本体 粉無し
+// （あとでプログラムオブジェクトにするかも。大きさに合わせて判定代も変えないといけないし）
+//=============================================================================
+enemyshield_light:
+	mov	swrk0,1
+	
+enemyshield:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOP
+//	addrend	PASS_NBBLEND
+	mov	attr,EA_CHILD|EA_FAR|EA_INV|EA_ANTISHIELD|EA_LAND|EA_ANTIHOMING|EA_JUDGESHIP|EA_SHIELD
+	mov	sattr,SA_ROT|SA_PRI|SA_BBD
+	mov	alphaop,BLEND_NORMAL
+//	mov	alphaop,BLEND_ADD
+	mov	x,0
+	mov	y,25
+	mov	z,0
+	jdg	0,0,0,23,23,23
+	
+	childobj	enemyshieldz
+//	prog	12		// シールド判定生成
+	
+	getsprite vtx_shield_blue
+	mov	scalex,1
+	mov	scaley,1
+	
+	mov	vrotz,400
+	desscp	enemyshielddes
+	
+	cmp	swrk0,1
+	jz	enemyshield_notko
+
+	do	0
+		fireobj	enemyshield_ha
+		wait	4
+		do	3
+			prog	24
+			wait	4
+		loop
+	loop
+
+// 粉なし
+enemyshield_notko:
+	do	0
+		fireobj	enemyshield_ha
+		wait	4
+		do	3
+			wait	4
+		loop
+	loop
+
+//
+// 破壊
+//
+enemyshielddes:
+	mov	hp,1
+	do	15
+		sub	col0,0x10000000
+		mov	col1,col0
+		mov	col2,col0
+		mov	col3,col0
+		sub	scalex,1/16
+		mov	scaley,scalex
+		mov	scalez,scalex
+		wait	1
+	loop
+	del
+
+//
+// 敵シールド：自機ショットとの実際の衝突判定部
+//
+enemyshieldz:
+	delrend	PASS_SHADOW
+	call	childinit
+	or	attr,EA_JUDGESHOT|EA_INV|EA_ANTISHIELD|EA_ANTIHOMING|EA_SHIELD
+
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	jdg	0,0,0,43,30,30
+	jdg	0,0,0,30,43,30
+	jdg	0,0,0,30,30,43
+	do	0
+		mov	scalex,parent.scalex
+		mov	scaley,parent.scaley
+		wait	1
+	loop
+	stop
+
+//=============================================================================
+// シールド波動
+//=============================================================================
+enemyshield_ha:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	attr,EA_CHILD|EA_FAR
+	mov	sattr,SA_PRI|SA_BBD
+	mov	alphaop,BLEND_NORMAL
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	jdg	0,0,0,23,23,23
+
+	mov	hp,1
+	wait	1
+	mov	u1,parent.u1
+	mov	u2,parent.u2
+	mov	v1,parent.v1
+	mov	v2,parent.v2
+	mov	tex,tex_shot1
+	mov	scalex,parent.scalex
+	mov	scaley,parent.scaley
+	mov	scalez,parent.scalez
+	mov	col0,0xbfffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	mov	x1,parent.x1
+	mov	x2,parent.x2
+	mov	y1,parent.y1
+	mov	y2,parent.y2
+	
+	mov	vrotz,200
+	
+	do	15
+		sub	col0,0x0c000000
+		mov	col1,col0
+		mov	col2,col0
+		mov	col3,col0
+		add	scalex,1/10
+		mov	scaley,scalex
+		mov	scalez,scalex
+		wait	1
+	loop
+	del
+
+
+
+//=============================================================================
+// ホーミングレーザーため
+//
+// swrk0 = ため時間
+// stay = 発射後の表示時間
+//=============================================================================
+hominglaser_charge_start:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOP
+	childobj	hominglaser_co
+	
+//	desscp	hominglaser_charge_start_del
+	
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	mov	attr,EA_FAR|EA_CHILD
+	mov sattr,SA_BBD|SA_PRI
+	mov	u1,64
+	mov	u2,128
+	mov	v1,256
+	mov	v2,256+63
+	mov	tex,tex_common
+	mov	alphaop,BLEND_NORMAL	//BLEND_ADD
+	mov	scalex,1
+	mov	scaley,1
+	mov swrk0,32		// ため時間
+
+	mov	stay,32
+	mov col0,0xffff0000		// ブルーム側の色
+	mov col1,col0
+	mov col2,col0
+	mov col3,col0
+	
+	wait	1
+
+	// ブルーム側の色を引き渡す
+	mov child.col0,col0
+	mov child.col1,col0
+	mov child.col2,col0
+	mov child.col3,col0
+	mov	child.alphaop,alphaop	//BLEND_ADD
+
+	// 本体側の色の設定
+	mov col0,0xffffffff
+	mov col1,col0
+	mov col2,col0
+	mov col3,col0
+	mov	alphaop,BLEND_NORMAL	//BLEND_ADD
+
+	// 
+	mul	scalex,0.25
+	mul	scaley,0.25
+	mov	bx1,scalex
+	mov	bx2,scalex
+	add	bx2,0.5
+	
+	stof	fwrk1,swrk0
+	movto(scalex,bx2,fwrk1,by1)
+
+	add stay,swrk0
+	
+	div	swrk0,2
+	
+	do	swrk0
+		wait	1
+		add scalex,0.15
+		add	scalex,by1
+		mov	scaley,scalex
+		wait	1
+		sub scalex,0.15
+		add	scalex,by1
+		mov	scaley,scalex
+	loop
+
+	separate
+	
+	stof	fwrk1,stay
+	movto(scalex,bx1,fwrk1,fwrk0)
+	
+	do	0
+		wait	1
+		add	scalex,fwrk0
+		mov	scaley,scalex
+	loop
+	del
+
+//
+//
+//
+hominglaser_charge:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOP
+	childobj	hominglaser_co
+	
+	mov	attr,EA_FAR
+	mov sattr,SA_BBD|SA_PRI
+	mov	u1,64
+	mov	u2,128
+	mov	v1,256
+	mov	v2,256+63
+	mov	tex,tex_common
+	mov	alphaop,BLEND_NORMAL	//BLEND_ADD
+	mov	scalex,1
+	mov	scaley,1
+
+	mov	stay,32
+	mov col0,0xffff0000		// ブルーム側の色
+	mov col1,col0
+	mov col2,col0
+	mov col3,col0
+	
+	wait	1
+	
+	// ブルーム側の色を引き渡す
+	mov child.col0,col0
+	mov child.col1,col1
+	mov child.col2,col2
+	mov child.col3,col3
+	mov	child.alphaop,alphaop	//BLEND_ADD
+
+	// 本体側の色の設定
+	mov col0,0xffffffff
+	mov col1,col0
+	mov col2,col0
+	mov col3,col0
+	mov	alphaop,BLEND_NORMAL	//BLEND_ADD
+
+	add	z,1
+	stof	fwrk1,stay
+	movto(scalex,0.25,fwrk1,fwrk0)
+	
+	do	0
+//		rnd	rotz,4096
+		wait	1
+		add	scalex,fwrk0
+		mov	scaley,scalex
+	loop
+	del
+
+//=============================================================================
+// ホーミングレーザー停滞エフェクト
+// いったん曲がる前などに
+// stay = 表示時間
+//=============================================================================
+hominglaser_hold:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOP
+	childobj	hominglaser_co
+	
+	mov	attr,EA_FAR
+	mov sattr,SA_BBD|SA_PRI
+	mov	u1,64
+	mov	u2,127
+	mov	v1,256
+	mov	v2,256+63
+	mov	tex,tex_common
+	mov	alphaop,BLEND_NORMAL	//ADD
+	mov	scalex,0.25
+	mov	scaley,0.25
+	mov col0,0xffff0000		// ブルーム側の色
+	mov col1,col0
+	mov col2,col0
+	mov col3,col0
+	
+	wait	1
+
+	// ブルーム側の色を引き渡す
+	mov child.col0,col0
+	mov child.col1,col0
+	mov child.col2,col0
+	mov child.col3,col0
+	mov	child.alphaop,alphaop	//BLEND_ADD
+
+	// 本体側の色の設定
+	mov col0,0xffffffff
+	mov col1,col0
+	mov col2,col0
+	mov col3,col0
+	mov	alphaop,BLEND_NORMAL	//BLEND_ADD
+
+	add	z,1
+	movto(scalex,0.5,20,fwrk0)
+
+	mov	swrk2,stay
+	sub	swrk2,40
+	mul	swrk2,0.5
+	
+	do	20
+//		rnd	rotz,4096
+		wait	1
+		add	scalex,fwrk0
+		mov	scaley,scalex
+	loop
+	
+	cmp	swrk2,1
+	jc	hominglaser_holdl1
+	
+	do	swrk2
+//		rnd	rotz,4096
+		sub	scalex,0.2
+		mov	scaley,scalex
+		wait	1
+		rnd	rotz,4096
+		add	scalex,0.2
+		mov	scaley,scalex
+		wait	1
+	loop
+hominglaser_holdl1:
+	movto(scalex,0.25,20,fwrk0)
+	do	20
+//		rnd	rotz,4096
+		wait	1
+		add	scalex,fwrk0
+		mov	scaley,scalex
+	loop
+	del
+
+//=============================================================================
+// ホーミングレーザーブルーム
+// stay = 表示時間
+//=============================================================================
+hominglaser_co:
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOPFBLEND
+	mov	attr,EA_FAR|EA_CHILD
+	mov sattr,SA_BBD|SA_PRI
+
+	mov	tex,tex_common
+	mov	u1,128	//0
+	mov	u2,192	//63
+	mov	v1,256
+	mov	v2,256+63
+	mov col0,0xffff0000
+	mov col1,col0
+	mov col2,col0
+	mov col3,col0
+	mov	alphaop,BLEND_NORMAL	//ADD
+	mov	vrotz,-256
+
+	
+	do	0
+		mov	scalex,parent.scalex
+		mul	scalex,4
+		mov scaley,scalex
+		wait	1
+	loop
+
+//==============================================================================
+//　スプレッド
+// scalex,scaley = 大きさ
+// stay = 展開時間
+//==============================================================================
+spread:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOPBLEND
+	jdg	0,0,0,30,45,45
+	jdg	0,0,0,45,30,45
+	mov	attr,EA_JUDGESHOT|EA_FAR|EA_INV|EA_ANTISHIELD|EA_ANTICHARGEB
+	mov	sattr,SA_ROT|SA_BBD
+	mov	tex,tex_shot1
+	mov	alphaop,BLEND_NORMAL
+	mov	u1,768
+	mov	u2,1024
+	mov	v1,768
+	mov	v2,1024
+	mov	col0,0xffff007f
+	mov	col1,0xffffffff
+	mov	col2,0xffffffff
+	mov	col3,0xffff007f
+	mov	hp,1
+	
+	nse	"spread_bomb"
+	
+	childobj	spreadbloom
+	
+	mov	scalex,0.5
+	mov	scaley,0.5
+	mov	stay,45
+	
+	mov	gx,1
+	fireobj	spreadb
+	wait	1
+	
+	mov	swrk0,stay
+	mov	stay,0
+	shockw	0.5
+	shockw	0.5
+	shockw	0.5
+	or	sattr,SA_PRI
+
+	movto(0,scalex,20,bx1)
+	movto(0,scaley,20,by1)
+	mov	scalex,0
+	mov	scaley,0
+	do	20
+		add	scalex,bx1
+		add	scaley,by1
+		rnd	rotz,4096
+		wait	1
+	loop
+	or	attr,EA_JUDGESHIP
+
+	do	swrk0
+		// 		 x,y,z,pitch,yaw,nums
+		boost	 0,0,0,0,0,1
+		wait	1
+		rnd	rotz,4096
+	loop
+	
+	and	attr,~(EA_JUDGESHIP|EA_JUDGESHOT)
+	movto(scalex,0,10,bx1)
+	movto(scaley,0,10,by1)
+	do	10
+		mul	scalex,0.75
+		mul	scaley,0.75
+		wait	1
+	loop
+	del
+	
+//==============================================================================
+// スプレッドの爆風
+//
+// scalex,scaley = 爆風の大きさ
+//==============================================================================
+spreadb:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	alphaop,BLEND_ADD
+	mov	attr,EA_FAR
+	mov	sattr,SA_ROT|SA_PRI|SA_BBD
+	mov	tex,tex_shot1
+	mov	u1,768
+	mov	u2,1024
+	mov	v1,768
+	mov	v2,1024
+	mov	col0,0xffffffff
+	mov	col1,0xffffffff
+	mov	col2,0xffffffff
+	mov	col3,0xffffffff
+	mov	hp,1
+	
+	mov	scalex,2.5
+	mov	scaley,2.5
+	and	attr,~(EA_JUDGESHIP|EA_JUDGESHOT)
+	movto(0,scalex,32,bx1)
+	movto(0,scaley,32,by1)
+	movto(bx1,0,32,bx2)
+	movto(by1,0,32,by2)
+	mov	scalex,0
+	mov	scaley,0
+	do	31
+		wait	1
+		add	scalex,bx1
+		add	scaley,by1
+		add	bx1,bx2
+		add	by1,by2
+		sub	col0,0x08080808
+		mov	col1,col0
+		mov	col2,col0
+		mov	col3,col0
+	loop
+	del
+	
+//==============================================================================
+// スプレッドのブルーム
+//
+// scalex,scaley = 爆風の大きさ
+//==============================================================================
+spreadbloom:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	alphaop,BLEND_NORMAL
+	call	childinit
+	or	sattr,SA_PRI|SA_BBD
+	mov	tex,tex_common
+	mov	u1,0
+	mov	u2,64
+	mov	v1,256
+	mov	v2,256+63
+	mov	col0,0xffff007f
+	mov	col1,0xffffffff
+	mov	col2,0xffffffff
+	mov	col3,0xffff007f
+	mov	hp,1
+	mov	rotz,50
+	do	0
+		mov	scalex,parent.scalex
+		mov	scaley,parent.scaley
+		mul	scalex,3*4
+		mul	scaley,3*4
+		wait	1
+		mov	scalex,parent.scalex
+		mov	scaley,parent.scaley
+		mul	scalex,2.8*4
+		mul	scaley,2.8*4
+		wait	1
+	loop
+	del
+
+
+
+//=============================================================================
+// 弾発射予兆
+//	stay	残存時間
+//  scalex	サイズ
+//=============================================================================
+bullet_charge:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOP
+	
+	call childinit
+	mov	tex,tex_common
+	mov	u1,64+1
+	mov	u2,64+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	col0,0xffffffff
+	mov	col1,0xffffffff
+	mov	col2,0xffffffff
+	mov	col3,0xffffffff
+	mov	alphaop,BLEND_NORMAL
+	mov	scalex,0.5
+	wait	1
+	mov	scaley,scalex
+	or	sattr,SA_PRI|SA_BBD
+	childobj	bullet_charge_bloom
+	
+	do	0
+		mul	scalex,1/1.2
+		mov	scaley,scalex
+		wait	1
+		mul	scalex,1.2
+		mov	scaley,scalex
+		wait	1
+	loop
+
+
+//=============================================================================
+// 弾発射予兆のブルーム
+//=============================================================================
+bullet_charge_bloom:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+
+	call childinit
+	mov	tex,tex_common
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	col0,0x7fff0000
+	mov	col1,0x7fff0000
+	mov	col2,0x7fff0000
+	mov	col3,0x7fff0000
+	mov	alphaop,BLEND_NORMAL
+	or	sattr,SA_PRI|SA_BBD
+	
+	do	0
+		mov	scalex,parent.scalex
+		add scalex,2
+		mov	scaley,scalex
+		wait	1
+	loop
+
+//=============================================================================
+// レーザーの効果音減衰
+// バーナーレーザーのdesscpに指定する
+//=============================================================================
+burnerlaser_fadeout:
+	mov	hp,1
+	// 効果音減衰
+	mov	fwrk0,1
+	do	64
+		sevolume	fwrk0
+		sub	fwrk0,1/64
+		wait	1
+	loop
+	sestop
+	del
+
+      #fname boost.scp
+
+//-------------------------------------
+// 光ラインOFF
+boostlineoff:
+	mov	hp,1
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	mov	attr,EA_FAR|EA_CHILD
+	
+	do	64
+		add		stage.spaceboost,-2
+		wait	1
+	loop
+	del
+
+//-------------------------------------
+// 光ラインON
+boostlineon:
+	mov	hp,1
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	mov	attr,EA_FAR|EA_CHILD
+	
+	do	64
+		add		stage.spaceboost,2
+		wait	1
+	loop
+	del
+
+
+//==============================================================================
+// 自機速度変更
+// プログラムの自機速度切り替えから呼ばれる
+//==============================================================================
+speedtransmit:
+	shipobj	shipspeedthrust
+	add		child.x,-15
+	shipobj	shipspeedthrust
+	add		child.x,15
+	
+	shipobj	boostfirespped
+	mov	child.bwrk0,bwrk0
+	mov	child.x,12
+	mov	child.y,-20
+	mov	child.z,0
+	shipobj	boostfirespped
+	mov	child.bwrk0,bwrk0
+	mov	child.x,-12
+	mov	child.y,-20
+	mov	child.z,0
+
+	del
+
+//==============================================================================
+// 自機速度変更の粉生成
+//==============================================================================
+shipspeedthrust:
+	mov	attr,EA_FAR|EA_CHILD|EA_ANTISLOW
+	mov	sattr,SA_ROT|SA_QTN
+	mov	hp,1
+
+	mov	x,0
+	mov	y,-25
+	mov	z,0
+	
+	wait	1
+
+	// 		 x,y,z,pitch,yaw,nums
+	boost	 0,0,0,0,0,3
+	shockw	0.25
+	del
+
+//==============================================================================
+// 自機ブースター表示
+//==============================================================================
+boostfirespped:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_BLEND
+	call	childinit
+	or	attr,EA_ANTISLOW
+	or	sattr,SA_BBD|SA_PRI|SA_VIEWDIR
+
+	mov	tex,tex_common
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	col0,0xffffffff
+	mov	col1,0xffffffff
+	mov	col2,0xffffffff
+	mov	col3,0xffffffff
+	mov	alphaop,BLEND_NORMAL
+	
+	childobj	boostfirespped_bloom
+	
+	mov	scalex,2
+	mov	scaley,2
+	mov	scalez,2
+	wait	1
+	yaw	dir
+
+	mov	scalex,1
+	mov	scaley,1
+	mov	scalez,1
+
+	// 減衰
+	mov	spd,-20
+	vec
+	do	3
+		mul	scaley,1.5
+//		boost	 0,0,0,0,0,1
+		wait	1
+		sub	col0,0x1f000000
+		sub	col1,0x1f000000
+		sub	col2,0x1f000000
+		sub	col3,0x1f000000
+
+		sub	scalex,1/6
+		add	scaley,1.5/6
+
+		mul	scaley,1/2
+		boost	 0,0,0,0,0,1
+		wait	1
+		sub	col0,0x1f000000
+		sub	col1,0x1f000000
+		sub	col2,0x1f000000
+		sub	col3,0x1f000000
+
+		sub	scalex,1/6
+		add	scaley,1/6
+	loop
+
+	del
+
+//
+// ブルーム
+//
+boostfirespped_bloom:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	call	childinit
+	or	attr,EA_ANTISLOW
+	or	sattr,SA_BBD|SA_PRI|SA_VIEWDIR
+
+	mov	tex,tex_common
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	col0,0x7f0000ff
+	mov	col1,0x7f0000ff
+	mov	col2,0x7f0000ff
+	mov	col3,0x7f0000ff
+
+	mov	alphaop,BLEND_ADD	//NORMAL
+	
+	do	0
+		wait	1
+		mov	scalex,parent.scalex
+		mov	scaley,parent.scaley
+		mul scalex,2
+		mul scaley,2
+	loop
+
+//==============================================================================
+// 自機ブースター
+// 演出用
+//==============================================================================
+shipthrust:
+	mov	attr,EA_FAR|EA_CHILD
+	mov	sattr,SA_ROT|SA_QTN
+	mov	hp,1
+
+	mov	x,0
+	mov	y,-35
+	mov	z,0
+	
+	wait	1
+
+	// 		 x,y,z,pitch,yaw,nums
+	boost	 0,0,0,0,0,6
+	shockw	0.25
+	shockw	0.35
+	del
+
+
+//-------------------------------------
+// 自機ブースター共通初期設定部
+boostfireinit:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_BLEND
+
+	mov	hp,1
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	mov	attr,EA_FAR|EA_CHILD
+	mov	sattr,SA_ROT|SA_QTN|SA_LIGHTOFF
+	setmesh	msh_boostfire
+	mov	alphaop,BLEND_NORMAL
+	mov	scaley,4*3.3
+	mov	scalex,6*3.3
+	mov	scalez,6*3.3
+
+	mov	vroty,300
+	ret
+
+//-------------------------------------
+// AREA間自機ブースター共通部
+boostfirearea:
+	call	boostfireinit
+	
+	do	4
+		call	boostfiresub
+		sub	scaley,3/4
+		sub	scalex,5/4
+		sub	scalez,5/4
+	loop
+
+	mov	scalex,1
+	mov	scalez,1
+boostfireareal1:
+	mov	scaley,0.9
+
+	call	boostfiresub
+	add	scaley,0.1
+	call	boostfiresub
+	add	scaley,0.1
+	call	boostfiresub
+
+	cmp	param.area,bwrk0			// 一定のエリアに到達していない場合
+	jc	boostfireareal1				// ループ
+
+	// すぐには消さない
+	do	15
+		mov	scaley,0.9
+		call	boostfiresub
+		add	scaley,0.1
+		call	boostfiresub
+		add	scaley,0.1
+		call	boostfiresub
+	loop
+
+	// 減衰
+	mov	vy,-4.5
+	do	10
+		call	boostfiresub
+		
+		sub	scalex,1/15
+		sub	scaley,1/10
+		sub	scalez,1/15
+	loop
+	del
+
+//-------------------------------------
+// 自機ブースターメイン処理 自機HP監視のためのもの
+boostfiresub:
+	setmesh	msh_boostfire
+
+//	boost	 0,0,0,    0,    0, 1
+
+	cmp	ship.hp,0
+	jnz	boostfiresubret
+
+	setmesh	0
+
+boostfiresubret:
+	wait	1
+	ret
+
+
+
+
+//==============================================================================
+//　敵噴射 球タイプ
+//==============================================================================
+booster:
+	mov		attr, EA_CHILD|EA_FAR
+	mov		vtx, vtx_booster
+	mov		sattr,SA_BBD|SA_ROT		//|SA_FLAT
+	mov		alphaop,BLEND_ADD
+
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov		scalex, 0.5
+	mov		scaley, 0.5
+	mov		scalez, 0.5
+	mov		x, 0
+	mov		y, 0
+	mov		z, 0
+	wait 	1
+	mov	fwrk0,scalex
+	childobj	booster_co
+
+	do 0
+		mov		scalex, fwrk0
+		mov		scaley, scalex
+		wait	1
+		mul		scalex, 1.5
+		mov		scaley, scalex
+		wait	1
+	loop
+
+//==============================================================================
+// 敵噴射 球タイプ ブルーム
+//==============================================================================
+booster_co:
+	call childinit
+	mov		sattr,SA_BBD|SA_ROT|SA_PRI
+//	mov		alphaop,BLEND_NORMAL	//ADD
+	mov		alphaop,BLEND_ADD
+	mov	tex,tex_common
+	mov	u1,128+1
+	mov	u2,128+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	col0,0x7fffffff
+	mov	col1,0x7fffffff
+	mov	col2,0x7fffffff
+	mov	col3,0x7fffffff
+
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	rotz,512
+
+	do 0
+		mov		scalex,parent.scalex
+		mov		scaley,parent.scaley
+		mul		scalex,2
+		mul		scaley,2
+		wait 	1
+	loop
+
+
+//==============================================================================
+//　自機弾噴射 球タイプ
+//==============================================================================
+booster_antislow:
+	mov		attr, EA_CHILD|EA_FAR|EA_ANTISLOW
+	mov		vtx, vtx_booster
+	mov		sattr,SA_BBD|SA_ROT		//|SA_FLAT
+	mov		alphaop,BLEND_ADD
+
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov		scalex, 0.5
+	mov		scaley, 0.5
+	mov		scalez, 0.5
+	mov		x, 0
+	mov		y, 0
+	mov		z, 0
+	wait 	1
+	mov	fwrk0,scalex
+	childobj	booster_antislow_co
+
+	do 0
+		mov		scalex, fwrk0
+		mov		scaley, scalex
+		wait	1
+		mul		scalex, 1.5
+		mov		scaley, scalex
+		wait	1
+	loop
+
+//==============================================================================
+// 自機弾噴射 球タイプ ブルーム
+//==============================================================================
+booster_antislow_co:
+	call childinit
+	or	attr,EA_ANTISLOW
+	mov		sattr,SA_BBD|SA_ROT|SA_PRI
+	mov		alphaop,BLEND_ADD
+	mov	tex,tex_common
+	mov	u1,128+1
+	mov	u2,128+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	col0,0x7fffffff
+	mov	col1,0x7fffffff
+	mov	col2,0x7fffffff
+	mov	col3,0x7fffffff
+
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	rotz,512
+
+	do 0
+		mov		scalex,parent.scalex
+		mov		scaley,parent.scaley
+		mul		scalex,2
+		mul		scaley,2
+		wait 	1
+	loop
+
+      #fname item.scp
+//*****************************************************************************
+// パワーチップ
+//*****************************************************************************
+
+
+//=============================================================================
+// パワーチップアイテム 通常
+//=============================================================================
+chip_f:
+	mov	swrk0,0			// 
+	mov	vtx,281
+	jp	chip_common
+
+//=============================================================================
+// パワーチップアイテム 2倍
+//=============================================================================
+chip_w:
+	mov	swrk0,1			// 
+	mov	vtx,280
+	jp	chip_common
+
+//-----------------------------------------------------------------------------
+// 武器アイテム初期設定共通
+//-----------------------------------------------------------------------------
+sub_chip_init:
+	delrend	PASS_NORMAL
+	addrend	PASS_BLEND
+	mov	group,ENEGROUP_ITEM
+	desscp	chip_fd
+	or	sattr,SA_ROT|SA_BBD
+	ret
+
+//-----------------------------------------------------------------------------
+// 武器アイテム移動共通動作サブ
+//-----------------------------------------------------------------------------
+chip_common:
+	call sub_chip_init
+
+	jdg	0,0,0,27,27,50
+	or	attr,EA_FAR|EA_ANTISLOW
+	mov	hp,1
+	mov vx, 0
+
+	mov	spd,4			// 外から変更可能
+	mov	dir,2048		// 外から変更可能
+	
+	wait	1			// wait
+	mov	div,6
+	vec					// 速度決定
+	movto(z,0,60,vz)
+	movto(vx,0,60,vvx)
+	movto(vy,0,60,vvy)
+
+	// x-判定
+	cmp	x,stage.mmleft
+	jnc	weapon_f_l2
+	mov	x,stage.mmleft
+	jp	weapon_f_l1
+
+weapon_f_l2:
+	// x+判定
+	cmp	x,stage.mmright
+	jc	weapon_f_l1
+	mov	x,stage.mmright
+	
+weapon_f_l1:
+	// y+判定
+	mov fwrk1,stage.lvbottom
+	sub	fwrk1,10
+	cmp	y,fwrk1
+	jc	weapon_f_l3
+	mov	y,fwrk1
+
+weapon_f_l3:
+	// y-判定
+	mov fwrk1,stage.lvtop
+	add	fwrk1,10
+	cmp	y,fwrk1
+	jnc	weapon_f_l4
+	mov	y,fwrk1
+
+weapon_f_l4:
+	mirex
+
+	mov	vrotz,-50
+	mov	fwrk1,stage.lvtop
+	add	fwrk1,30
+
+	wait	20
+	or	attr,EA_JUDGESHIP|EA_ITEM|EA_ANTISLOW
+	
+	mov	fireway,40
+weapon_f_l12:
+	wait	1
+	prog	41
+	jc	item_autocapture	// 高速回収中ならすぐさま回収へ
+
+	sub	fireway,1
+	cmp	fireway,1
+	jnc	weapon_f_l12		// 待ち
+
+	mov	vvy, 0.075
+	mov	vvx,0
+	mov	vvz,0
+
+	mov	vx,0
+	mov	vy,0
+	mov	vz,0
+	mov	z,0
+
+	// アイテム落下中の移動
+	div	vrotx,4
+	div	vroty,4
+	do	0
+		// 画面外判定
+		cmp	py,stage.lvbottom
+		jnc	delete
+
+		prog	23					// 自動回収判定 c=ON なら自動回収へ
+		jc	item_autocapture
+chip_l1:
+		wait	1
+	loop
+
+//-----------------------------------------------------------------------------
+// パワーチップアイテム共通自動回収
+//-----------------------------------------------------------------------------
+item_autocapture:
+	mov	spd,0
+	mov	vvy,0
+	mov	swrk1,60
+item_autocapture_l1:
+	cmp	ship.hp,1				// ただし自機ヤラレ中は自動回収しない
+	jc	item_autocapture_l2
+
+	mdir	2048
+
+	initqtn
+	mov	protz,2048
+	wait	1
+	add	spd,0.25
+
+	prog	41		// カットシーン移行前の高速回収
+	jnc	item_autocapture_l11
+
+	add	spd,0.5
+item_autocapture_l11:
+
+	sub	swrk1,1
+	cmp	swrk1,0
+	jnc	item_autocapture_l1
+
+	mov	hp,0
+	stop
+
+//-----------------------------------------------------------------------------
+// 自機やられ中の特殊動作
+//-----------------------------------------------------------------------------
+item_autocapture_l2:
+	mov	vx,0
+	mov	vy,0
+	mov	vz,0
+	mov	vvy,0.1
+item_autocapture_l3:
+	initqtn
+	mov	protz,2048
+	wait	1
+	cmp	ship.hp,1
+	jc	item_autocapture_l3
+	jp	item_autocapture
+
+//-----------------------------------------------------------------------------
+// 取得
+//-----------------------------------------------------------------------------
+chip_fd:
+	mov	attr,EA_FAR|EA_ANTISLOW
+	prog	1			// パワーアップ処理
+	
+	nse	"powerchip"
+	
+	mov	fwrk0,scalex
+	div	fwrk0,16
+	mov	fwrk1,div
+	div	fwrk1,16
+	do	16
+		sub	scalex,fwrk0
+		mov	scaley,scalex
+		mov	scalez,scalex
+		mov	x,ship.x
+		mov	y,ship.y
+		mov	z,ship.z
+		sub	div,fwrk1
+		wait	1
+	loop
+	del
+
+//=============================================================================
+// ブルーム
+//=============================================================================
+chip_chip_bloom:
+	call childinit
+	or	sattr,SA_PRI|SA_BBD
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	col0,0x3fffffff
+	mov	col1,0x3fffffff
+	mov	col2,0x3fffffff
+	mov	col3,0x3fffffff
+	mov	tex,tex_common
+	
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	
+	do	0
+		mov	scalex,parent.scalex
+		mul	scalex,1.5
+		mov	scaley,scalex
+		wait	1
+		mov	scalex,parent.scalex
+		mul	scalex,1.33
+		mov	scaley,scalex
+		wait	1
+		mov	scalex,parent.scalex
+		mul	scalex,1.25
+		mov	scaley,scalex
+		wait	1
+	loop
+
+
+//=============================================================================
+// アイテムチップ出現パターン
+//=============================================================================
+//
+chip_f3:
+	call childinit
+	do	3
+		fireobj	chip_f
+		mov	child.spd,2
+		mov	child.dir,dir
+		add dir,4096/3
+	loop
+	del
+
+//
+chip_f4:
+	call childinit
+	do	4
+		fireobj	chip_f
+		mov	child.spd,2
+		mov	child.dir,dir
+		add dir,4096/4
+	loop
+	del
+
+//
+chip_f6:
+	call childinit
+	do	6
+		fireobj	chip_f
+		mov	child.dir,dir
+		add	dir,4096/6
+	loop
+	del
+
+//
+chip_f5:
+	call childinit
+	do	5
+		fireobj	chip_f
+		mov	child.dir,dir
+		mov	child.spd,2
+		add	dir,4096/5
+	loop
+	del
+
+// アイテム発射縦に10個
+chip_f10:
+	mov	attr,EA_FAR
+	mov	vy,-8
+	mov	fwrk0,0
+	do	5
+		fireobj	chip_f
+		wait	4
+	loop
+	do	5
+		fireobj	chip_w
+		wait	4
+	loop
+	del
+
+//
+// バンパー破壊時のアイテム出現
+//
+chip_f25:
+	mov	attr,EA_FAR|EA_SEPARATEFIRE
+	wait	40
+	
+	add y,100
+	do	5
+		fireobj	chip_w
+		add	child.y,15
+		fireobj	chip_f
+		add	child.x,25
+		fireobj	chip_f
+		add	child.x,-25
+	
+		fireobj	chip_f
+		add	child.x,50
+		add	child.y,-15
+		fireobj	chip_f
+		add	child.x,-50
+		add	child.y,-15
+		wait	5
+		add y,-50
+	loop
+	del
+
+//
+chip_w6:
+	call childinit
+	do	6
+		fireobj	chip_w
+		mov	child.dir,dir
+		add	dir,4096/6
+	loop
+	del
+
+
+
+
+//*****************************************************************************
+// 1UPアイテム
+//*****************************************************************************
+//=============================================================================
+// 1up強制出現(敵の一定破壊数ごとの出現)
+//=============================================================================
+extenditem_force:
+	jp	extenditem_common
+	
+//=============================================================================
+// スコアアタックモードのみの1up出現
+//=============================================================================
+extenditem:
+	cmp	param.gamemode,GAMEMODE_STORY
+	jz	delete								// ストーリーモードでは出さない
+
+// 共通
+extenditem_common:
+	mov	group,ENEGROUP_EXTEND
+	desscp	extenditemd
+	mov	attr,EA_FAR|EA_ANTISLOW
+	jdg	0,0,0,27,27,50
+	mov	sattr,0
+	mov	hp,1
+	mov	rotz,2048
+
+	wait	1
+	mov	div,8
+	setmesh	msh_extend
+	childobj	extenditem_bloom
+	
+	mov	fwrk0,stage.mmleft
+	add	fwrk0,8
+
+	cmp	x,fwrk0
+	jnc	extenditem_l2
+	mov	x,fwrk0
+	jp	extenditem_l1
+
+extenditem_l2:
+	mov	fwrk0,stage.mmright
+	sub	fwrk0,8
+
+	cmp	x,fwrk0
+	jc	extenditem_l1
+	mov	x,fwrk0
+	
+extenditem_l1:
+	cmp	y,220
+	jc	extenditem_l3
+	mov	y,220
+
+extenditem_l3:
+	mov			vy, -10
+	mov			vvy, 10/40
+	
+	mov		fwrk0,-240	//stage.lvtop
+
+	// Z合わせ
+	movto(z,0,40,vz)
+	do	 20
+		cmp		y,fwrk0
+		jnc		extenditem_lbl1
+		mov		y,fwrk0
+extenditem_lbl1:
+		wait		1
+	loop
+
+	// Z合わせ
+	do	 20
+		cmp		y,fwrk0
+		jnc		extenditem_lbl12
+		mov		y,fwrk0
+extenditem_lbl12:
+		prog	41		// 高速回収
+		jc	externditem_autost
+		wait		1
+	loop
+	
+	or	attr,EA_JUDGESHIP|EA_ITEM|EA_ANTISLOW
+	mov	vvy,0
+	mov	vy,1
+	mov	vz,0
+	mov	z,0
+	mov	vrotx,0
+	mov	vroty,0
+	mov	vrotz,0
+	mov	rotx,0
+	mov	roty,0
+	mov	rotz,2048
+
+	childobj	item_lissajous_movex_p
+	mirex
+	mmov	fwrk0,-15
+	mov	child.vx,fwrk0
+	mov	child.swrk0,15
+
+	//--------------------------------------
+	// アイテム落下中の移動
+	//--------------------------------------
+extenditem_lbl2:
+	wait	1
+
+	prog	37		// 全滅からゲームオーバー待ち中かどうか返す(該当すればz=1)
+	jz	extenditem_destroyedauto
+
+	// 画面外判定
+	cmp	py,stage.lvbottom
+	jnc	delete
+
+	prog	23					// 自動回収判定
+	jnc	extenditem_lbl2
+
+	// 自動回収開始
+externditem_autost:
+	or	attr,EA_JUDGESHIP|EA_ITEM|EA_ANTISLOW
+	chgnodescp	NODE_MOVE,delete,0
+	movstop()
+
+	// 自動回収ルーチン
+	mov	spd,0
+	mov	vvy,0
+	mov	swrk1,99
+externditem_autost_l1:
+	cmp	ship.hp,1				// ただし自機ヤラレ中は自動回収しない
+	jc	externditem_autost_l2
+
+	mdir	2048
+
+	initqtn
+	mov	protz,2048
+	wait	1
+	add	spd,0.25
+
+	prog	41		// カットシーン移行前の高速回収
+	jnc	externditem_autost_l11
+
+	add	spd,0.5
+externditem_autost_l11:
+
+	sub	swrk1,1
+	cmp	swrk1,0
+	jnc	externditem_autost_l1
+
+	mov	hp,0
+	stop
+
+
+//-----------------------------------------------------------------------------
+// 自機のやられ中の特殊動作
+//-----------------------------------------------------------------------------
+externditem_autost_l2:
+	// 自機やられたときの動作初期設定
+	movstop()
+	mov	vy,1
+	
+	childobj	item_lissajous_movex_p
+	mirex
+	mmov	fwrk0,-15
+	mov	child.vx,fwrk0
+	mov	child.swrk0,15
+	
+	// 自機やられ完了待ち
+externditem_autost_l3:
+	initqtn
+	mov	protz,2048
+	wait	1
+	
+	prog	37		// 全滅からゲームオーバー待ち中かどうか返す(該当すればz=1)
+	jz	extenditem_destroyedauto
+
+	cmp	py,stage.lvbottom
+	jnc	delete
+
+	cmp	ship.hp,1
+	jc	externditem_autost_l3		// やられの間待ち
+
+	jp	externditem_autost
+
+//-----------------------------------------------------------------------------
+// 自機全滅後の自動回収開始
+//-----------------------------------------------------------------------------
+extenditem_destroyedauto:
+	chgnodescp	NODE_MOVE,delete,0
+	movstop()
+	initqtn
+	mov	rotz,2048
+	mov	protz,2048
+	wait	120
+	mov	div,24
+	mov	x,stage.revivalpoint_x
+	mov	y,240
+	wait	90
+	
+	achievement	ACHIEVEMENT_NICE_RECOVERY
+	jp	extenditemd
+
+//-----------------------------------------------------------------------------
+// 取得
+//-----------------------------------------------------------------------------
+extenditemd:
+	prog	2			// 1up
+	mov	x,0				// 効果音を中央で鳴らすため
+	prog	42			//msg	"EXTEND!"
+	se	wav_extend
+	del
+
+//=============================================================================
+// 1upブルーム表示オブジェクト
+//=============================================================================
+extenditem_bloom:
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	mov		attr,EA_CHILD|EA_FAR|EA_ANTISLOW
+	mov		hp,1
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	wait	1
+	childobj	extenditem_str
+
+	mov		sattr,SA_BBD|SA_PRI
+
+	mov	tex,tex_common
+	mov	u1,128+1
+	mov	u2,128+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	scalex,1.5
+	mov	scaley,1.5
+	mov	scalez,1.5
+	mov	col0,0xffffffff
+	mov	col1,0xffffffff
+	mov	col2,0xffffffff
+	mov	col3,0xffffffff
+
+	mov vrotz,50
+	do	0
+		mov	scalex,2
+		mov	scaley,scalex
+		wait	1
+		mov	scalex,2.5
+		mov	scaley,scalex
+		wait	1
+		mov	scalex,3
+		mov	scaley,scalex
+		wait	1
+		mov	scalex,2.5
+		mov	scaley,scalex
+		wait	1
+	loop
+
+//=============================================================================
+// 1up文字表示オブジェクト
+//=============================================================================
+extenditem_str:
+	mov		attr,EA_CHILD|EA_FAR|EA_ANTISLOW
+	mov		hp,1
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOP
+
+	mov		x,0
+	mov		y,20
+	mov		z,0
+	wait	1
+	mov		sattr,SA_BBD|SA_FLAT|SA_PRI
+
+	mov	u1,161
+	mov	v1,97
+	mov	u2,191
+	mov	v2,110
+	mov	scalex,1.5
+	mov	scaley,1.5
+	mov	scalez,1.5
+	mov	col0,0xffffffff
+	mov	col1,0xffffffff
+	mov	col2,0xffffffff
+	mov	col3,0xffffffff
+	mov	tex,tex_common
+
+	do	0
+		mov		py, parent.py
+		add		py, 18
+		wait	1
+	loop
+
+	stop
+
+//=============================================================================
+// エクステンドアイテム用 往復運動X 指定位置を端とした運動
+// childobjで生成すること
+//
+// child.swrk0 = 往復ウェイト値
+// child.vx = 移動増分
+//=============================================================================
+item_lissajous_movex_p:
+	call	childinit
+	or	attr,EA_ANTISLOW
+	mov	nodeid,NODE_MOVE
+	wait	1
+
+	mov	bx1,vx
+	mov	vx,0
+	stof firespd,swrk0
+	
+	div	bx1,firespd
+
+	do	0
+		mov	parent.vvx,bx1
+		wait	swrk0
+		neg	bx1
+		mov	parent.vvx,bx1
+		wait	swrk0
+		wait	swrk0
+		neg	bx1
+		mov	parent.vvx,bx1
+		wait	swrk0
+	loop
+
+
+
+//*****************************************************************************
+// お金
+//*****************************************************************************
+
+//=============================================================================
+// ストーリーモードの場合にランダムでお金を出す
+// お金のランダム発射ステージごとのでやすさはデータ化する
+//=============================================================================
+//=============================================================================
+// 1/2倍
+//=============================================================================
+money_r0:
+	or	attr,EA_FAR
+	prog	3		// お金の出やすさの参照 ->bx1
+	mul	bx1,0.5
+	jp	money_r_common
+
+//=============================================================================
+// 10倍
+//=============================================================================
+money_r2:
+	or	attr,EA_FAR
+	prog	3		// お金の出やすさの参照 ->bx1
+	mul	bx1,10
+	jp	money_r_common
+
+//=============================================================================
+// 1倍
+//=============================================================================
+money_r:
+	or	attr,EA_FAR
+	prog	3		// お金の出やすさの参照 ->bx1
+	jp	money_r_common
+
+//-----------------------------------------------------------------------------
+// 
+//-----------------------------------------------------------------------------
+money_r_common:
+	cmp	bx1,0.001
+	jc	delete
+	
+	cmp	param.gamemode,GAMEMODE_STORY
+	jnz	money_r_sa
+	
+	rnd	fwrk0,1000
+	div fwrk0,bx1
+	
+	cmp	fwrk0,1
+	jc	money_p
+	cmp	fwrk0,10
+	jc	money_g
+	cmp	fwrk0,100
+	jc	money_s
+	jp	money_c
+
+
+money_tamakesi:
+	jp	money_c
+
+//-----------------------------------------------------------------------------
+// スコアアタックモードのお金出現管理
+//-----------------------------------------------------------------------------
+money_r_sa:
+	mov	swrk0,stage.enemies[15]		// ENEGROUP_ITEM
+	stof	bx2,swrk0
+//	prog	3		// お金の出やすさの参照 ->bx1
+	mul	bx2,bx1
+	
+	cmp	bx2,25
+	jc	money_c
+	cmp	bx2,100
+	jc	money_s
+	cmp	bx2,300
+	jc	money_g
+	jp	money_p
+
+//=============================================================================
+// お金 銅
+//=============================================================================
+money_c:
+	desscp	money_get_c
+	mov	vtx,282
+	call sub_money_init
+	jp	money_common
+
+//=============================================================================
+// お金 銀
+//=============================================================================
+money_s:
+	desscp	money_get_s
+	mov	vtx,283
+	call sub_money_init
+	childobj	money_bloom
+	mov	child.col0,0x2fbfbfbf
+	mov	child.fwrk0,0.75
+	jp	money_common
+
+//=============================================================================
+// お金 金
+//=============================================================================
+money_g:
+	desscp	money_get_g
+	mov	vtx,284
+	call sub_money_init
+	childobj	money_bloom
+	mov	child.col0,0x2fffdf20
+	mov	child.fwrk0,1
+	jp	money_common
+
+//=============================================================================
+// お金 プラチナ
+//=============================================================================
+money_p:
+	desscp	money_get_p
+	mov	vtx,285
+	call sub_money_init
+	childobj	money_bloom
+	mov	child.col0,0x4fc0ffff
+	mov	child.fwrk0,2
+	jp	money_common
+
+//-----------------------------------------------------------------------------
+// お金アイテム初期設定共通
+//-----------------------------------------------------------------------------
+sub_money_init:
+	mov	fwrk0,0
+	mov	fwrk1,0
+	mov	group,ENEGROUP_ITEM
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_BLEND
+	or	sattr,SA_ROT|SA_BBD
+	ret
+
+//-----------------------------------------------------------------------------
+// お金アイテム移動共通
+//-----------------------------------------------------------------------------
+money_common:
+	jdg	0,0,0,27,27,50
+	or	attr,EA_FAR|EA_ANTISLOW
+	mov	hp,1
+	mov vx, 0
+
+	mov	spd,4			// 外から変更可能
+	mov	dir,2048		// 外から変更可能
+	
+	wait	1			// wait
+	mov	div,2
+	vec					// 速度決定
+	movto(z,0,40,vz)
+
+	cmp	x,stage.mmleft
+	jnc	money_f_l2
+	mov	x,stage.mmleft
+	jp	money_f_l1
+
+money_f_l2:
+	cmp	x,stage.mmright
+	jc	money_f_l1
+	mov	x,stage.mmright
+	
+money_f_l1:
+	mov fwrk1,stage.lvbottom
+	sub	fwrk1,10
+	cmp	y,fwrk1
+	jc	money_f_l3
+	mov	y,fwrk1
+
+money_f_l3:
+	mirex
+
+	mov	fwrk1,stage.lvtop
+	add	fwrk1,30
+
+	mov	vvy,0.15
+	do	20
+		call sub_money_ani
+//		prog	41					// 自動回収判定
+//		jc	money_autost
+
+		wait	1
+	loop
+	or	attr,EA_JUDGESHIP|EA_ITEM
+	do	20
+		call sub_money_ani
+		prog	41					// 自動回収判定
+		jc	money_autost
+
+		wait	1
+	loop
+
+	mov	z,0
+	mov	vx,0
+	mov	vz,0
+	mov	vvz,0
+   
+	// アイテム落下中の移動
+	do	0
+		// 画面外判定
+		cmp	py,stage.lvbottom
+		jnc	delete
+
+		//sphere	100
+		prog	35					// 自動回収判定
+		jc	money_autost
+		
+		call sub_money_ani
+		wait	1
+		
+		cmp	vy,4
+		jc	money_common_l1
+
+		mov	vvy,0
+money_common_l1:
+	loop
+
+	stop
+
+//-----------------------------------------------------------------------------
+// アニメーションサブ
+//-----------------------------------------------------------------------------
+sub_money_ani:
+	add firedir,4096/60
+	cos	scalex,firedir
+	cmp	scalex,0
+	jnc	sub_money_ani_l9
+	
+	neg	scalex
+sub_money_ani_l9:
+	ret
+
+//-----------------------------------------------------------------------------
+// 自動回収ルーチン
+//-----------------------------------------------------------------------------
+money_autost:
+	or	attr,EA_JUDGESHIP|EA_ITEM
+	mov	vvy,0
+	mov	swrk2,60
+	mov spd,0
+money_autost_l1:
+	initqtn
+	cmp	ship.hp,1				// ただし自機ヤラレ中は自動回収しない
+	jc	money_autost_l2
+
+	mdir	2048
+	initqtn
+	call sub_money_ani
+
+	prog	41		// カットシーン移行前の高速回収
+	jnc	money_autost_l11
+	add	spd,0.25
+	mov	z,0
+	mov	vz,0
+	mov	div,6
+	mov	scalex,scaley
+money_autost_l11:
+
+	wait	1
+	initqtn
+	add	spd,0.25
+
+	sub	swrk2,1
+	cmp	swrk2,0
+	jnc	money_autost_l1
+
+	mov	hp,0
+	stop
+
+
+//-----------------------------------------------------------------------------
+// 自機やられ中特殊動作
+//-----------------------------------------------------------------------------
+money_autost_l2:
+	mov	vx,0
+	mov	vy,0
+	mov	vz,0
+	mov	vvy,0.1
+money_autost_l3:
+	initqtn
+	call sub_money_ani
+	wait	1
+	cmp	ship.hp,1
+	jc	money_autost_l3
+	jp	money_autost
+
+//-----------------------------------------------------------------------------
+// 取得
+//-----------------------------------------------------------------------------
+money_get_c:
+	nse	"getitem1"
+	cmp	param.gamemode,GAMEMODE_STORY
+	jnz	money_get_c_sa
+	
+	addgold	1
+	del
+
+//-----------------------------------------------------------------------------
+money_get_c_sa:
+	addgold	1
+	del
+
+//-----------------------------------------------------------------------------
+//
+//-----------------------------------------------------------------------------
+money_get_s:
+	nse	"getitem1"
+
+	cmp	param.gamemode,GAMEMODE_STORY
+	jnz	money_get_s_sa
+	addgold	10
+	del
+
+//-----------------------------------------------------------------------------
+money_get_s_sa:
+	addgold	5	//5
+	del
+
+//-----------------------------------------------------------------------------
+//
+//-----------------------------------------------------------------------------
+money_get_g:
+	nse	"getitem1"
+
+	cmp	param.gamemode,GAMEMODE_STORY
+	jnz	money_get_g_sa
+	addgold	100
+
+//-----------------------------------------------------------------------------
+money_get_g_sa:
+	addgold	20	//20
+	del
+
+//-----------------------------------------------------------------------------
+//
+//-----------------------------------------------------------------------------
+money_get_p:
+	nse	"getitem1"
+
+	cmp	param.gamemode,GAMEMODE_STORY
+	jnz	money_get_p_sa
+
+	addgold	1000
+	del
+
+//-----------------------------------------------------------------------------
+money_get_p_sa:
+	addgold	50	//100
+	del
+
+
+//=============================================================================
+// ブルーム
+//=============================================================================
+money_bloom:
+	call childinit
+	or	sattr,SA_PRI|SA_BBD
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	col0,0x5fc0ffff
+	mov	col1,0x5fc0ffff
+	mov	col2,0x5fc0ffff
+	mov	col3,0x5fc0ffff
+	mov	tex,tex_common
+	
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOPBLEND
+	mov	alphaop,BLEND_ADD
+	mov	vrotz,200
+	mov	fwrk0,0
+	wait	1
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	
+	do	0
+		mov	scalex,parent.scalex
+		mov	scaley,parent.scaley
+		add	scalex,fwrk0
+		add	scaley,fwrk0
+		wait	1
+	loop
+
+       #fname homingmissile.scp
+
+//--------------------------------------
+// 煙発射
+//--------------------------------------
+missilesmoke:
+	mov	x,0
+	mov	y,-20
+	mov	z,0
+	mov	attr,EA_CHILD|EA_FAR
+	mov	sattr,SA_ROT|SA_QTN
+	mov	hp,1
+
+	fireobj	booster
+	mov	child.scalex,0.5
+
+	do	0
+		mov	vy,1
+		smoke	1.0,8
+		mov	vy,0
+		wait	2
+	loop
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+missile01d:
+	nse	"explode8"
+	expl	0
+	del
+
+      #fname stage10ptn.scp
+
+#define NODE_STAGE_HP	100
+#define NODE_ENEMY_BASE	200
+#define NODE_MSL_ROLLER 300
+#define NODE_MSL_ROLLER1 301
+#define NODE_MSL_ROLLER2 302
+#define NODE_MSL_ROLLER3 303
+#define NODE_MSL_ROLLER4 304
+#define NODE_MSL_ROLLER5 305
+#define NODE_BASE		400
+#define NODE_FENEMY_GEN	500
+
+
+//=============================================================================
+// パターンマップ
+//=============================================================================
+stageptn:
+	mov	attr,EA_FAR
+	mov	sattr,SA_ROT|SA_QTN
+	mov	px,0
+	mov	x,0
+
+	bgm	"bgm18_stgX_A"
+
+	enabletime	0,0
+	mov	param.waitks,0.3
+	cmp	param.defalc,1.1
+	jnc	stageptn_l1				// HARD
+
+	mov	param.waitks,0.4
+	cmp	param.defalc,0.8
+	jnc	stageptn_l1				// NORMAL
+
+	mov	param.waitks,1
+
+stageptn_l1:
+	mov	param.spdks,4
+	mov	param.movks,2
+//	jp	test
+
+	//-------------------------------------
+	mov	param.area,1
+
+	
+	wait	1
+	mov	stage.shotdisable,1
+	wait	1
+	bgscp	bg_hatch,0
+	wait	59
+	
+stageptn_loop:
+//	call	ptntest		// テスト用
+
+//	call	ptn20		// プラズマ3 テスト用
+//	call	ptn29		// 4つ縦並び
+
+	call	ptn01		// 撒1
+	call	ptn03		// 全1
+	call	ptn02		// 針2
+	call	ptn05		// 5way2
+	call	ptn07		// 5way1 撒2
+
+	call	ptn06		// 中レ1 針2
+	call	ptn04		// 極1 針1
+	call	ptn09		// 直レ2 曲2
+	call	ptn10		// 直レ7
+	call	ptn12		// ワイドレーザー3 移動あり		// BGM変更もこの中
+
+	call	ptn17		// 曲5 
+	call	ptn20		// プラズマ3
+	call	ptn27		// 波1				// <<< 13
+	call	ptn19		// ホ5
+	call	ptn14		// 回1 針2 撒2
+
+	call	ptn11		// 全1 針4
+	call	ptn08		// 火1 針2 5way2
+	call	ptn31		// 
+	call	ptn23		// 極太2 プラズマ1
+	call	ptn32		// ホ2 中レ2					// BGM変更もこの中
+
+	call	ptn16		// 乱1 回2 ミ2
+	call	ptn15		// 乱3 撒2
+	call	ptn24		// プ2 5way3
+	call	ptn18		// ミ5
+	call	ptn25		// ワイドレーザー3 移動無し
+
+	call	ptn30		// プ2 5way3
+	call	ptn13		// 波1 針4			<< 27
+	call	ptn21		// 全1 火4
+	call	ptn22		// 針10
+	call	ptn26		// 全3
+
+	call	ptn29		// 4つ縦並び
+	call	ptn28		// saigo 
+
+	// ALL
+	mov	param.flg[0],1	
+	wait	60
+	
+	fade	0,255,255,255,255,2,FADE_MAIN
+	wait	160
+
+	add param.multiply,1
+	add param.defalc,1
+	
+	mov	stage.successful,1
+	clear
+	stop
+
+//=============================================================================
+// BGM切り替え_B
+//=============================================================================
+x_bgm_b:
+	call	childinit
+	bgmfadeout
+	wait	180
+	bgm	"bgm18_stgX_B"
+	del
+
+//=============================================================================
+// BGM切り替え_C
+//=============================================================================
+x_bgm_c:
+	call	childinit
+	bgmfadeout
+	wait	180
+	bgm	"bgm18_stgX_C"
+	del
+
+
+//=============================================================================
+// セクション開始時の処理
+//=============================================================================
+sub_x_section_start:
+	wait	30
+	mov param.flg[4],0		// 回転体砲台のためのカウンタ
+	mov	param.alc,0
+	childobj	x_section_start
+	childobj	x_section_hp
+	
+	// ハッチオープン
+	mov	bwrk0,param.area
+	sub	bwrk0,1
+	mod	bwrk0,4
+	
+	cmp	bwrk0,0
+	jz	sub_x_section_start_h0
+	cmp	bwrk0,1
+	jz	sub_x_section_start_h1
+	cmp	bwrk0,2
+	jz	sub_x_section_start_h2
+	cmp	bwrk0,3
+	jz	sub_x_section_start_h3
+
+sub_x_section_start_h0:
+	mov	param.flg[0],1
+	jp	sub_x_section_startl1
+
+sub_x_section_start_h1:
+	mov	param.flg[0],2
+	jp	sub_x_section_startl1
+
+sub_x_section_start_h2:
+	mov	param.flg[0],3
+	jp	sub_x_section_startl1
+
+sub_x_section_start_h3:
+	mov	param.flg[0],4
+	jp	sub_x_section_startl1
+
+sub_x_section_startl1:
+	childobj	x_fenemy_gen
+	
+	ret
+	
+//=============================================================================
+// 敵の残存数に応じて難易度を変える
+//=============================================================================
+x_section_hp:
+	call	childinit
+	mov	nodeid,NODE_STAGE_HP
+	wait	200
+	
+	mov	swrk0,stage.enemies[2]	// 開始時の敵数を保持
+
+x_section_hp_l1:
+	wait	1
+	cmp	stage.enemies[2],swrk0
+	jnc	x_section_hp_l1
+	
+	sub	swrk0,1
+	cmp	swrk0,1
+	jc	x_section_hp_delete
+
+	cmp	param.flg[2],1
+	jnc	x_section_hp_delete
+
+	// 難易度上昇
+	mov	firespd,0.5
+
+x_section_hp_l2:
+//	megacrash	1
+	mov	bx1,firespd	//0.5	//75
+	stof	bx2,swrk0
+	div	bx1,bx2
+
+	add	param.alc,bx1
+	
+	jp	x_section_hp_l1
+	
+x_section_hp_delete:
+	del
+
+//=============================================================================
+// セクション開始時の処理 時間待ち用
+//=============================================================================
+x_section_start:
+//	fireobj	@6
+	prog	39		// ステージX Yのレベル表示～カウントダウン
+	mov	stage.shotdisable,1
+	call	childinit
+	do	140
+		call	sub_x_section_shieldrepair
+	loop
+	mov	param.flg[2],0
+	mov	param.time,30*60
+//	msg	"3"
+	nse	"7062_countdown_3"
+	do	60
+		call	sub_x_section_shieldrepair
+	loop
+//	msg	"2"
+	nse	"7062_countdown_2"
+	do	60
+		call	sub_x_section_shieldrepair
+	loop
+//	msg	"1"
+	nse	"7062_countdown_1"
+	do	60
+		call	sub_x_section_shieldrepair
+	loop
+//	msg	"GO!"
+	nse	"7063_countdown_go"
+	
+	fireobj	x_timeupcheckobj
+	
+	enabletime 1,TMA_DOWN
+	mov	stage.shotdisable,0
+	
+	del
+
+//
+sub_x_section_shieldrepair:
+	wait	1
+	add	ship.shield,0.5
+	cmp	ship.shield,100
+	jc	sub_x_section_shieldrepair_l1
+	
+	mov	ship.shield,100
+	
+sub_x_section_shieldrepair_l1:
+	ret
+
+//=============================================================================
+// セクションクリア時の処理
+//=============================================================================
+sub_x_section_clear:
+	chgnodescp	NODE_BASE,delete,0
+	chgnodescp	NODE_FENEMY_GEN,delete,0
+	chggrpscp	1,zako_del,0				// ザコなど全滅
+	
+	nse	"flash"
+	nse	"explode4"
+	
+	timerstop()
+	
+sub_x_section_clear_l2:
+	cmp	param.rest,1
+	jnc	sub_x_section_clear_l3
+	
+	wait	1
+	jp	sub_x_section_clear_l2
+	
+sub_x_section_clear_l3:
+	add param.area,1
+	add	stage.norm[0],1
+	presence					// プレゼンス更新
+	cmp	param.flg[2],1
+	jnc	sub_x_section_clear_l1
+	
+	megacrash	60
+	fade	0,128,255,255,255,16,FADE_MAIN
+	wait	8
+	fade	-1,0,255,255,255,8,FADE_MAIN
+
+sub_x_section_clear_l1:
+	fireobj	@5
+	wait	120
+	
+	ret
+
+//
+// ザコ敵消滅共通
+//
+zako_del:
+	mov	hp,0
+	stop
+
+//=============================================================================
+// カウントアップ監視のためのオブジェクト
+//=============================================================================
+x_timeupcheckobj:
+//	call	childinit
+	or	attr,EA_FAR|EA_ENEMY
+	mov	group,1
+	timeupscp	x_timeupcheckobj_timeup
+	
+	stop
+
+//-----------------------------------------------------------------------------
+// 時間切れ カウントアップ
+//-----------------------------------------------------------------------------
+x_timeupcheckobj_timeup:
+	add stage.norm[1],1		// 時間切れ
+	del
+
+
+#define NODE_BG_ANI 10
+#define NODE_BG_HATCH_ANI 20
+
+//=============================================================================
+// 背景ハッチ
+//=============================================================================
+bg_hatch:
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	mov	hp,1
+	mov	attr,EA_FAR
+
+	mov	follow,2
+	setmesh	msh_bg_stage_pipe_hatch01
+	
+	childobj	bg_ani
+	childobj	bg_ani_hatch
+	
+bg_hatchl1:
+	wait	1
+	cmp	param.flg[0],0
+	jz	bg_hatchl1				// ハッチ指定に変化がない間待つ
+
+	mov	lwrk0,param.flg[0]
+	mov	param.flg[0],0
+	cmp	lwrk0,1
+	jz	bg_hatch_1
+	cmp	lwrk0,2
+	jz	bg_hatch_2
+	cmp	lwrk0,3
+	jz	bg_hatch_3
+	cmp	lwrk0,4
+	jz	bg_hatch_4
+
+
+bg_hatch_1:
+	chgnodescp	NODE_BG_ANI,bg_ani_foward_tt,0
+	wait	1
+	chgnodescp	NODE_BG_HATCH_ANI,bg_ani_hatch_open_tt,0
+	jp	bg_hatch_next
+
+bg_hatch_2:
+	chgnodescp	NODE_BG_ANI,bg_ani_foward_ty,0
+	wait	1
+	chgnodescp	NODE_BG_HATCH_ANI,bg_ani_hatch_open_ty,0
+	jp	bg_hatch_next
+	
+bg_hatch_3:
+	chgnodescp	NODE_BG_ANI,bg_ani_foward_yy,0
+	wait	1
+	chgnodescp	NODE_BG_HATCH_ANI,bg_ani_hatch_open_yy,0
+	jp	bg_hatch_next
+	
+bg_hatch_4:
+	chgnodescp	NODE_BG_ANI,bg_ani_foward_yt,0
+	wait	1
+	chgnodescp	NODE_BG_HATCH_ANI,bg_ani_hatch_open_yt,0
+	jp	bg_hatch_next
+	
+bg_hatch_next:
+	nse	"7064_x_hatch_open"
+	jp	bg_hatchl1
+
+//=============================================================================
+// BGスクロールアニメーション
+//=============================================================================
+bg_ani:
+	call aniinit
+	getmotionclip	"tate_to_tate"
+	mov	nodeid,NODE_BG_ANI
+	wait	1
+	add	motiontime,2		// 2秒後地点をスタートにする
+	mov vmotiontime,0
+	
+	stop
+
+//-------------------------------------
+// 前進開始
+//-------------------------------------
+bg_ani_foward_tt:
+	getmotionclip	"tate_to_tate"
+	mov	bwrk7,0
+	jp	bg_ani_foward_common
+
+bg_ani_foward_ty:
+	getmotionclip	"tate_to_yoko"
+	mov	bwrk7,1
+	jp	bg_ani_foward_common
+
+bg_ani_foward_yt:
+	getmotionclip	"yoko_to_tate"
+	mov	bwrk7,0
+	jp	bg_ani_foward_common
+
+bg_ani_foward_yy:
+	getmotionclip	"yoko_to_yoko"
+	mov	bwrk7,1
+	jp	bg_ani_foward_common
+
+//
+bg_ani_foward_common:
+	mov	motiontime,motionstarttime
+	add	motiontime,2
+	wait	90
+
+	do	60
+		add vmotiontime,0.0554/60
+		wait	1
+	loop
+	
+	do	26
+		sub vmotiontime,0.0554/120
+		wait	1
+	loop
+	
+	cmp	bwrk7,1
+	jz	bg_ani_foward_setyoko
+
+bg_ani_foward_settate:
+	getmotionclip	"tate_to_tate"		// 次のを入れる
+	jp	bg_ani_foward_commonl1
+
+bg_ani_foward_setyoko:
+	getmotionclip	"yoko_to_yoko"		// 次のを入れる
+	
+bg_ani_foward_commonl1:
+	do	120-26
+		sub vmotiontime,0.0558/120
+		wait	1
+	loop
+	mov	vmotiontime,0
+
+	mov	motiontime,motionstarttime
+	add	motiontime,2
+
+	stop
+	jp	bg_ani_foward_common
+	
+//=============================================================================
+// ハッチアニメーション
+//=============================================================================
+bg_ani_hatch:
+	mov	nodeid,NODE_BG_HATCH_ANI
+	call aniinit
+	aniitem	"Null_bg_pipe"
+	stop
+
+//	
+bg_ani_hatch_open_tt:
+	getmotionclip	"tate_to_tate"
+	jp	bg_ani_hatch_open_common
+
+//	
+bg_ani_hatch_open_ty:
+	getmotionclip	"tate_to_yoko"
+	jp	bg_ani_hatch_open_common
+
+//	
+bg_ani_hatch_open_yt:
+	getmotionclip	"yoko_to_tate"
+	jp	bg_ani_hatch_open_common
+
+//	
+bg_ani_hatch_open_yy:
+	getmotionclip	"yoko_to_yoko"
+	jp	bg_ani_hatch_open_common
+
+//
+bg_ani_hatch_open_common:
+	mov	fwrk0,motionstarttime
+	mov	vmotiontime,1/60
+	wait	3
+	mov	vmotiontime,-1/60
+	wait	1
+	mov	vmotiontime,0
+	wait	50
+	do	20
+		add	vmotiontime,0.05/60
+		wait	1
+	loop
+	wait	100
+	mov	vmotiontime,0
+	mov	motiontime,fwrk0
+	stop
+	
+
+
+//=============================================================================
+// 空中物生成
+//=============================================================================
+x_fenemy_gen:
+	call	childinit
+	mov	nodeid,NODE_FENEMY_GEN
+	mov	y,0
+//	progrend	PASS_INFO,3		//ID表示モード
+	
+	mov	swrk1,0
+x_fenemy_gen_l1:
+	wait	1
+	cmp	stage.shotdisable,1
+	jz	x_fenemy_gen_l1
+	
+x_fenemy_gen_l2:
+	prog	36		// 価値を得る
+	add	swrk0,2
+	mul	swrk0,100
+	mov	swrk3,swrk0
+	await	1
+	
+	add swrk1,1
+	cmp	swrk1,swrk0
+	jc	x_fenemy_gen_l2
+	
+	// 出現
+	mov	swrk1,0
+
+	rnd	swrk0,2
+	cmp	swrk0,0
+	jz	x_fenemy_gen_e1
+	cmp	swrk0,1
+	jz	x_fenemy_gen_e2
+	
+x_fenemy_gen_e1:
+	fireobj	x_fenemy01v1
+	jp	x_fenemy_gen_e_l1
+	
+x_fenemy_gen_e2:
+	fireobj	x_fenemy02v1
+	jp	x_fenemy_gen_e_l1
+
+x_fenemy_gen_e_l1:
+	rndpm	x,300
+	mov	child.x,x
+
+	jp	x_fenemy_gen_l2
+
+
+
+
+//=============================================================================
+// 各レベルのパターン
+//=============================================================================
+ptn01:
+	call	sub_x_section_start
+	childobj	x_enemy05v1
+	mov	child.x,0
+	mov	child.y,-100
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn02:
+	call	sub_x_section_start
+	childobj	x_enemy01v1
+	mov	child.x,-200
+	mov	child.y,-100
+	childobj	x_enemy01v1
+	mov	child.x,200
+	mov	child.y,-100
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn03:
+	call	sub_x_section_start
+	childobj	x_enemy04v2
+	mov	child.x,0
+	mov	child.y,-100
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn04:
+	call	sub_x_section_start
+	childobj	x_enemy01v1
+	mov	child.x,0
+	mov	child.y,-120
+	childobj	x_enemy08v1
+	mov	child.x,0
+	mov	child.y,-200
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn05:
+	call	sub_x_section_start
+	childobj	x_enemy02v2
+	mov	child.x,-100
+	mov	child.y,-200
+	childobj	x_enemy02v2
+	mov	child.x,100
+	mov	child.y,-120
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn06:
+	call	sub_x_section_start
+	childobj	x_enemy03v2
+	mov	child.x,-0
+	mov	child.y,-200
+	childobj	x_enemy01v2
+	mov	child.x,-200
+	mov	child.y,-150
+	childobj	x_enemy01v2
+	mov	child.x,200
+	mov	child.y,-150
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn07:
+	call	sub_x_section_start
+	childobj	x_enemy02v1
+	mov	child.x, 0
+	mov	child.y,-200
+	childobj	x_enemy05v2
+	mov	child.x,-200
+	mov	child.y,-100
+	childobj	x_enemy05v2
+	mov	child.x,200
+	mov	child.y,-100
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn08:
+	call	sub_x_section_start
+	childobj	x_enemy07v1
+	mov	child.x,0
+	mov	child.y,-150
+	childobj	x_enemy01v1
+	mov	child.x,-200
+	mov	child.y,-100
+	childobj	x_enemy02v1
+	mov	child.x,-200
+	mov	child.y,-200
+	childobj	x_enemy01v1
+	mov	child.x,200
+	mov	child.y,-100
+	childobj	x_enemy02v1
+	mov	child.x,200
+	mov	child.y,-200
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn09:
+	call	sub_x_section_start
+	childobj	x_enemy03v1
+	mov	child.x,40
+	mov	child.y,-200
+	childobj	x_enemy03v1
+	mov	child.x,-40
+	mov	child.y,-200
+	childobj	x_enemy06v1
+	mov	child.x,-200
+	mov	child.y,-150
+	childobj	x_enemy06v1
+	mov	child.x,200
+	mov	child.y,-150
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn10:
+	call	sub_x_section_start
+	mov	bx1,-80*3
+	do	7
+		childobj	x_enemy03v1
+		mov	child.x,bx1
+		mov	child.y,-150
+		add bx1,80
+	loop
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn11:
+	call	sub_x_section_start
+
+	childobj	x_enemy04v1
+	mov	child.x,0
+	mov	child.y,-150
+	childobj	x_enemy01v1
+	mov	child.x,-200
+	mov	child.y,-100
+	childobj	x_enemy01v1
+	mov	child.x,-200
+	mov	child.y,-200
+	childobj	x_enemy01v1
+	mov	child.x,200
+	mov	child.y,-100
+	childobj	x_enemy01v1
+	mov	child.x,200
+	mov	child.y,-200
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn12:
+	call	sub_x_section_start
+	childobj	base_phase20
+	enewait	2
+	childobj x_bgm_b	// BGM変更
+
+	call	sub_x_section_clear
+	ret
+
+ptn13:
+	call	sub_x_section_start
+	childobj	base_phase10
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn14:
+	call	sub_x_section_start
+	childobj	x_enemy13v1
+	mov	child.x,0
+	mov	child.y,-140
+	childobj	x_enemy05v1
+	mov	child.x,-200
+	mov	child.y,-150
+	childobj	x_enemy05v1
+	mov	child.x,200
+	mov	child.y,-150
+	childobj	x_enemy01v1
+	mov	child.x,-100
+	mov	child.y,-0
+	childobj	x_enemy01v1
+	mov	child.x,100
+	mov	child.y,-0
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+// 乱射
+ptn15:
+	call	sub_x_section_start
+	childobj	x_enemy14v1
+	mov	child.x,0
+	mov	child.y,-200
+	childobj	x_enemy14v1
+	mov	child.x,150
+	mov	child.y,-150
+	childobj	x_enemy14v1
+	mov	child.x,-150
+	mov	child.y,-150
+	childobj	x_enemy05v1
+	mov	child.x,250
+	mov	child.y,-150
+	childobj	x_enemy05v1
+	mov	child.x,-250
+	mov	child.y,-150
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+// 
+ptn16:
+	call	sub_x_section_start
+	childobj	x_enemy14v1
+	mov	child.x,0
+	mov	child.y,-200
+//	childobj	x_enemy14v1
+//	mov	child.x,0
+//	mov	child.y,-150
+	childobj	x_enemy13v2
+	mov	child.x,100
+	mov	child.y,-200
+	childobj	x_enemy13v2
+	mov	child.x,-100
+	mov	child.y,-200
+	childobj	x_enemy12v2
+	mov	child.x,-200
+	mov	child.y,-200
+	childobj	x_enemy12v2
+	mov	child.x,200
+	mov	child.y,-200
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn17:
+	call	sub_x_section_start
+	mov	bx1,-120*2
+	mov swrk2,0
+
+	childobj	x_enemy06v1
+	mov	child.x,-240
+	mov	child.y,-150
+	childobj	x_enemy06v1
+	mov	child.x,-120
+	mov	child.y,-150
+	childobj	x_enemy06v1
+	mov	child.x,0
+	mov	child.y,-220
+	childobj	x_enemy06v1
+	mov	child.x,120
+	mov	child.y,-150
+	childobj	x_enemy06v1
+	mov	child.x,240
+	mov	child.y,-150
+
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn18:
+	call	sub_x_section_start
+	childobj	x_enemy12v2
+	mov	child.x,0
+	mov	child.y,-200
+	childobj	x_enemy12v2
+	mov	child.x,100
+	mov	child.y,-200
+	childobj	x_enemy12v1
+	mov	child.x,200
+	mov	child.y,-200
+	childobj	x_enemy12v2
+	mov	child.x,-100
+	mov	child.y,-200
+	childobj	x_enemy12v1
+	mov	child.x,-200
+	mov	child.y,-200
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn19:
+	call	sub_x_section_start
+	childobj	x_enemy11v1
+	mov	child.x,0
+	mov	child.y,-200
+	childobj	x_enemy11v1
+	mov	child.x,100
+	mov	child.y,-100
+	childobj	x_enemy11v1
+	mov	child.x,200
+	mov	child.y,-0
+	childobj	x_enemy11v1
+	mov	child.x,-100
+	mov	child.y,-100
+	childobj	x_enemy11v1
+	mov	child.x,-200
+	mov	child.y,-0
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn20:
+	call	sub_x_section_start
+	childobj	x_enemy10v1
+	mov	child.x,0
+	mov	child.y,-200
+	childobj	x_enemy10v1
+	mov	child.x,-250
+	mov	child.y,-100
+	childobj	x_enemy10v1
+	mov	child.x,250
+	mov	child.y,-100
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+ptn21:
+	call	sub_x_section_start
+	childobj	x_enemy04v1
+	mov	child.x,0
+	mov	child.y,-150
+	
+	childobj	x_enemy07v2
+	mov	child.x,-200
+	mov	child.y,-100
+	childobj	x_enemy07v1
+	mov	child.x,-250
+	mov	child.y,-200
+
+	childobj	x_enemy07v2
+	mov	child.x,200
+	mov	child.y,-100
+	childobj	x_enemy07v1
+	mov	child.x,250
+	mov	child.y,-200
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+
+// 
+ptn22:
+	call	sub_x_section_start
+	childobj	x_enemy01v1
+	mov	child.x,0
+	mov	child.y,-200
+	childobj	x_enemy01v1
+	mov	child.x,-150
+	mov	child.y,-200
+	childobj	x_enemy01v1
+	mov	child.x,-300
+	mov	child.y,-200
+	childobj	x_enemy01v1
+	mov	child.x,150
+	mov	child.y,-200
+	childobj	x_enemy01v1
+	mov	child.x,300
+	mov	child.y,-200
+
+	childobj	x_enemy01v1
+	mov	child.x,0
+	mov	child.y,-50
+	childobj	x_enemy01v1
+	mov	child.x,-150
+	mov	child.y,-50
+	childobj	x_enemy01v1
+	mov	child.x,-300
+	mov	child.y,-50
+	childobj	x_enemy01v1
+	mov	child.x,150
+	mov	child.y,-50
+	childobj	x_enemy01v1
+	mov	child.x,300
+	mov	child.y,-50
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+
+// 
+ptn23:
+	call	sub_x_section_start
+	childobj	x_enemy08v1
+	mov	child.x,-230
+	mov	child.y,-220
+	childobj	x_enemy08v1
+	mov	child.x,230
+	mov	child.y,-220
+	childobj	x_enemy10v1
+	mov	child.x,0
+	mov	child.y,-120
+	childobj	x_enemy05v1
+	mov	child.x,0
+	mov	child.y,-200
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+// 
+ptn24:
+	call	sub_x_section_start
+	childobj	x_enemy05v2
+	mov	child.x,0
+	mov	child.y,-200
+	childobj	x_enemy10v1
+	mov	child.x,150
+	mov	child.y,-100
+	childobj	x_enemy10v1
+	mov	child.x,-150
+	mov	child.y,-100
+	childobj	x_enemy06v1
+	mov	child.x,250
+	mov	child.y,-150
+	childobj	x_enemy06v1
+	mov	child.x,-250
+	mov	child.y,-150
+	enewait	2
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+
+// 
+ptn25:
+	call	sub_x_section_start
+	childobj	x_enemy09v1
+	mov	child.x,0
+	mov	child.y,-150
+	childobj	x_enemy09v1
+	mov	child.x,-250
+	mov	child.y,100
+	childobj	x_enemy09v1
+	mov	child.x,250
+	mov	child.y,100
+	childobj	x_enemy09v1
+	mov	child.x,-250
+	mov	child.y,-200
+	childobj	x_enemy09v1
+	mov	child.x,250
+	mov	child.y,-200
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+//
+ptn26:
+	call	sub_x_section_start
+	childobj	x_enemy04v1
+	mov	child.x,0
+	mov	child.y,-150
+	childobj	x_enemy04v1
+	mov	child.x,-250
+	mov	child.y,-100
+	childobj	x_enemy04v1
+	mov	child.x,250
+	mov	child.y,-100
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+
+ptn27:
+	call	sub_x_section_start
+	childobj	base_phase27
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+// 
+ptn28:
+	call	sub_x_section_start
+	childobj	x_enemy13v1
+	mov	child.x,0
+	mov	child.y,-200
+	childobj	x_enemy14v1
+	mov	child.x,0
+	mov	child.y,-140
+	childobj	x_enemy10v1
+	mov	child.x,0
+	mov	child.y,-70
+	childobj	x_enemy07v1
+	mov	child.x,150
+	mov	child.y,-150
+	childobj	x_enemy07v1
+	mov	child.x,-150
+	mov	child.y,-150
+
+
+	childobj	x_enemy14v1
+	mov	child.x,250
+	mov	child.y,-150
+	childobj	x_enemy14v1
+	mov	child.x,-250
+	mov	child.y,-150
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+// 4つ縦並び
+ptn29:
+	call	sub_x_section_start
+	childobj	base_phase31
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+// 
+ptn30:
+	call	sub_x_section_start
+	childobj	x_enemy02v4
+	mov	child.x,-100-50
+	mov	child.y,-200
+	childobj	x_enemy02v4
+	mov	child.x,100+50
+	mov	child.y,-200
+	childobj	x_enemy02v4
+	mov	child.x,-100
+	mov	child.y,-100
+	childobj	x_enemy02v4
+	mov	child.x,100
+	mov	child.y,-100
+	childobj	x_enemy02v4
+	mov	child.x,-100+50
+	mov	child.y,0
+	childobj	x_enemy02v4
+	mov	child.x,100-50
+	mov	child.y,0
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+
+// 
+ptn31:
+	call	sub_x_section_start
+	childobj	x_enemy03v1
+	mov	child.x,-100
+	mov	child.y,-200
+	childobj	x_enemy03v1
+	mov	child.x,100
+	mov	child.y,-200
+
+	childobj	x_enemy05v1
+	mov	child.x,-300
+	mov	child.y,50
+	childobj	x_enemy05v1
+	mov	child.x,300
+	mov	child.y,50
+	enewait	2
+	call	sub_x_section_clear
+	ret
+
+
+// 
+ptn32:
+	call	sub_x_section_start
+	childobj	x_enemy11v1
+	mov	child.x,-200
+	mov	child.y,0
+	childobj	x_enemy11v1
+	mov	child.x,200
+	mov	child.y,0
+	childobj	x_enemy03v2
+	mov	child.x,-100
+	mov	child.y,-150
+	childobj	x_enemy03v2
+	mov	child.x,100
+	mov	child.y,-150
+	enewait	2
+
+	childobj x_bgm_c		// BGM変更
+
+	call	sub_x_section_clear
+	ret
+
+// 
+ptntest:
+	call	sub_x_section_start
+	childobj	x_enemy13v1
+	mov	child.x,-200
+	mov	child.y,0
+	childobj	x_enemy13v1
+	mov	child.x,200
+	mov	child.y,0
+	childobj	x_enemy13v1
+	mov	child.x,-100
+	mov	child.y,-150
+	childobj	x_enemy13v1
+	mov	child.x,100
+	mov	child.y,-150
+	enewait	2
+
+	childobj x_bgm_c		// BGM変更
+
+	call	sub_x_section_clear
+	ret
+
+    #fname x_enemy_common.scp
+
+
+//--------------------------------------
+// 全砲台の共通登場動作
+//--------------------------------------
+x_enemy_common:
+	childobj	x_enemy_base
+	mov	bx2,x
+	mov	by2,y
+	
+	mov	x,-5000
+	mov	z,-10000
+	
+	mov	lwrk0,param.flg[1]
+	bit	lwrk0,0x00000001
+	jz	x_enemy01_initl1
+
+	neg	x
+x_enemy01_initl1:
+	mov	px,x
+	mov	py,y
+	mov	pz,z
+	
+	add 	param.flg[1],1
+
+	//
+	rnd	y,500
+	sub	y,250
+	
+	wait	120
+	rnd	swrk0,60
+	wait	swrk0
+	mov	div,12
+
+	mov	swrk1,60
+	sub	swrk1,swrk0		// 攻撃開始までの待ち時間
+	
+	mov bx1,x
+	mul	bx1,0.05
+	neg	bx1
+	
+	movto(x,bx1,50,vx)
+	movto(z,-1000,50,vz)
+	wait	50
+	movstop()
+
+	movto(x,bx2,60,vx)
+	movto(y,by2,60,vy)
+	movto(z,0,60,vz)
+	wait	60
+
+	movstop()
+	do	20
+		sub	div,8/20
+		wait	1
+	loop
+
+	movto(z,-30,10,vz)
+	wait	10
+	movstop()
+	
+	wait	swrk1
+	
+	chgnodescp	NODE_ENEMY_BASE,x_enemy_base_start,0
+	timeupscp	x_enemy_timeup
+	
+	// 以後の共通動作
+	or	attr,EA_JUDGESHIP|EA_JUDGESHOT
+	wait	30
+
+	ret
+
+//=============================================================================
+// 本体のボディ部分の判定
+//=============================================================================
+x_enemy_base:
+	call childinit
+	mov	nodeid,NODE_ENEMY_BASE
+	setmesh	msh_zako002a
+	mov	z,-30
+	
+	or	attr,EA_HPLINK|EA_LAND
+	jdg	-20,0,0,20,20,20
+	jdg	20,0,0,20,20,20
+	
+	stop
+
+//-----------------------------------------------------------------------------
+// 開始
+//-----------------------------------------------------------------------------
+x_enemy_base_start:
+	or	attr,EA_HPLINK|EA_LAND|EA_JUDGESHOT
+	stop
+	
+
+//-----------------------------------------------------------------------------
+// 時間切れ 全砲台の共通登場動作
+//-----------------------------------------------------------------------------
+x_enemy_timeup:
+	add param.flg[2],1		// 時間切れ
+	chgnodescp	NODE_BULLET,delete,0
+	chgnodescp	NODE_ENEMY_BASE,x_enemy_base_inv,0
+	
+	or attr,EA_INV
+	and	attr,~(EA_JUDGESHOT)
+	mov	vvz,1
+	wait	10
+	mov	vvz,0
+	mov	vz,0.5
+	wait	30
+	mov	vvz,0.5
+	wait	40
+	del
+
+//-----------------------------------------------------------------------------
+// 時間切れ ボディ部分の無敵化
+//-----------------------------------------------------------------------------
+x_enemy_base_inv:
+	and	attr,~(EA_JUDGESHOT)
+	stop
+
+//-----------------------------------------------------------------------------
+// 倒したとき共通
+//-----------------------------------------------------------------------------
+sub_x_enemy_des:
+	beat
+	nse	"explode3"
+	expl	2
+
+	decgroup
+	
+	// 敵残存数判定
+	cmp	stage.enemies[2],0
+	jnz	sub_x_enemy_des_l1
+	
+	fireobj	x_enemy_deswave
+	mov	child.x,px
+	mov	child.y,py
+	mov	child.z,pz
+	
+	// 1up出現判定
+	add param.flg[3],1		// 1up出現のためのレベルクリアカウント(5刻みで-5へ)
+	cmp	param.flg[3],5
+	jc	sub_x_enemy_des_l1
+	
+	add	param.flg[3],-5
+	shockw	1
+	fireobj	extenditem_force	// X,Yなのでモード関係なく強制的に出す
+
+sub_x_enemy_des_l1:
+	ret
+
+//=============================================================================
+// 衝撃波
+//=============================================================================
+x_enemy_deswave:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	
+	mov	attr,EA_FAR
+	mov	sattr,SA_ROT|SA_QTN|SA_PRI|SA_BBD
+	mov	u1,0+1
+	mov	u2,0+127
+	mov	v1,256+1
+	mov	v2,256+127
+	mov	tex,tex_shockw
+	mov	col0,0xcfffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+//	mov	alphaop,BLEND_ADD
+	
+	mov	scalex,0.5
+	mov	scaley,0.5
+	
+	do	30
+		mul	scalex,1.15
+		mul	scaley,1.15
+		wait	1
+	loop
+	del
+
+       #fname x_enemy01.scp
+
+//==============================================================================
+//　小型砲台 狙って針弾
+//==============================================================================
+//-------------------------------------
+// 直下
+x_enemy01v1:
+	call x_enemy01_init
+	call x_enemy_common
+
+	childobj	x_enemy01v1f
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+
+//-------------------------------------
+// 上下移動
+x_enemy01v2:
+	call x_enemy01_init
+	call x_enemy_common
+
+	childobj	x_enemy01v1f
+
+	or	attr,EA_BOUND
+	mov	bx1,-200
+	mov	bx2, 200
+	mov	by1,-200
+	mov	by2,-100
+	
+	mirex
+	mov	vy,1
+	cmp	swrk0,0
+	jz	x_enemy01v2l1
+	
+	neg	vy
+x_enemy01v2l1:
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy01_init:
+	mov	swrk3,0			// 価値(残存させた分だけ空中物激化)
+	call	childinit
+	desscp	x_enemy01d
+
+	jdg	0,0,0,15,15,15
+	or	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	group,2
+	mov	hp,350
+
+	wait	1
+	setmesh	 msh_x_enemy01
+	ret
+
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy01v1f:
+	call childinit
+	mov	x,0
+	mov	y,30
+	mov	z,10
+//	mov	attr,EA_CHILD|EA_FAR
+	mov	hp,1
+
+	//		type,   x,   y, spd, dir,way,vdir,acc, attr
+	fireset	   9,   0,   0,   4,   0,  1,   0,  0, 0	//FA_FIX	//FA_SEAL
+	wait	2
+	do	0
+		fire
+		nse	"shot2"
+		rnd	swrk0,5
+		add swrk0,20
+		rnd	firedir,64
+		add firedir,-32
+		await	swrk0
+	loop
+		
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy01d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	2000
+	call	sub_x_enemy_des
+	del
+     #fname x_enemy02.scp
+//==============================================================================
+//　5WAY砲台
+//==============================================================================
+//-------------------------------------
+// 直下
+x_enemy02v1:
+	call x_enemy02_init
+	call x_enemy_common
+
+	childobj	x_enemy02v1f
+	do	0
+		mrot	20
+		wait	1
+	loop
+	
+	stop
+
+// 左右移動
+x_enemy02v2:
+	call x_enemy02_init
+	call x_enemy_common
+
+	childobj	x_enemy02v1f
+	or	attr,EA_BOUND
+	mov	bx1,-200
+	mov	bx2, 200
+	mov	by1,-300
+	mov	by2, 300
+	
+//	mov	vy,1
+	mirex
+	mmov	vx,2
+	
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+// 上下移動
+x_enemy02v3:
+	call x_enemy02_init
+	call x_enemy_common
+
+	childobj	x_enemy02v1f
+
+	or	attr,EA_BOUND
+	mov	bx1,-200
+	mov	bx2, 200
+	mov	by1,-200
+	mov	by2,-100
+	
+	mirex
+	mov	vy,0.5
+	cmp	swrk0,0
+	jz	x_enemy02v3l1
+	
+	neg	vy
+x_enemy02v3l1:
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+
+
+// 左右移動(片側移動)
+x_enemy02v4:
+	call x_enemy02_init
+	call x_enemy_common
+
+	childobj	x_enemy02v4f
+	or	attr,EA_BOUND
+	
+	mirex
+	bit	attr,EA_MIRROR
+	jz	x_enemy02v4_l2
+
+x_enemy02v4_l1:
+	mov	bx1, 40
+	mov	bx2,300
+	jp	x_enemy02v4_l3
+
+x_enemy02v4_l2:
+	mov	bx1,-300
+	mov	bx2, -40
+
+x_enemy02v4_l3:
+	mov	by1,-300
+	mov	by2, 300
+	
+//	mov	vy,1
+	mmov	vx,3
+	
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy02_init:
+	mov	swrk3,3			// 価値(残存させた分だけ空中物激化)
+	desscp	x_enemy02d
+
+	jdg	0,0,0,15,15,15
+	mov	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,400
+
+	wait	1
+	setmesh	 msh_x_enemy02
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy02v1f:
+	call childinit
+	mov	x,0
+	mov	y,30
+	mov	z,20
+//	mov	attr,EA_CHILD|EA_FAR
+	mov	hp,1
+
+	//		type,   x,   y, spd, dir,way,vdir,acc, attr
+	fireset	   1,   0,   0,   3, 0,  5, 150, 8, 0	//	FA_FIX
+	wait	1
+	do	0
+		mov	fireway,3
+		do	5
+			fire
+			nse	"shot2"
+			await	70
+			add fireway,1
+		loop
+		do	5
+			fire
+			nse	"shot2"
+			await	70
+			add fireway,-1
+		loop
+	loop
+		
+
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy02v4f:
+	call childinit
+	mov	x,0
+	mov	y,30
+	mov	z,20
+//	mov	attr,EA_CHILD|EA_FAR
+	mov	hp,1
+
+	//		type,   x,   y, spd, dir,way,vdir,acc, attr
+	fireset	   1,   0,   0,   3, 0,  5, 200, 0, 0	//	FA_FIX
+	wait	1
+	do	0
+		mov	fireway,3
+		do	5
+			fire
+			nse	"shot2"
+			await	70
+			add fireway,1
+		loop
+		do	5
+			fire
+			nse	"shot2"
+			await	70
+			add fireway,-1
+		loop
+	loop
+		
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy02d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	3000
+	call	sub_x_enemy_des
+	del
+     #fname x_enemy03.scp
+//==============================================================================
+//　直線型レーザー砲台
+//==============================================================================
+//==============================================================================
+// 直下
+//==============================================================================
+x_enemy03v1:
+	call x_enemy03_init
+	call x_enemy_common
+
+	childobj	x_enemy03v1f
+	do	0
+		do	120
+			mrot	20
+			wait	1
+		loop
+		rnd	vrotz,50
+		sub	vrotz,25
+	loop
+	
+	stop
+
+
+//==============================================================================
+// 中央で一度曲がる
+//==============================================================================
+x_enemy03v2:
+	call x_enemy03_init
+	call x_enemy_common
+
+	childobj	x_enemy03v2f
+	do	0
+		mrot	20
+		wait	1
+	loop
+	
+	stop
+
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy03_init:
+	desscp	x_enemy03d
+	mov	swrk3,1			// 価値(残存させた分だけ空中物激化)
+
+	jdg	0,0,0,15,15,15
+	mov	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,400
+
+	wait	1
+	setmesh	 msh_x_enemy03
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy03v1f:
+	call	childinit
+	mov	x,0
+	mov	y,0
+	mov	z,20
+	mov	nodeid,NODE_BULLET
+	
+	wait	1
+	do	0
+		fireobj	x_enemy03v1_lasc
+		await	120
+		
+	loop
+			
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy03v2f:
+	call	childinit
+	mov	x,0
+	mov	y,0
+	mov	z,20
+	mov	nodeid,NODE_BULLET
+	
+	wait	1
+	do	0
+		fireobj	x_enemy03v2_lasc
+		await	100
+		
+	loop
+		
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy03d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	3000
+	call	sub_x_enemy_des
+	del
+
+
+
+//=============================================================================
+// レーザー
+//=============================================================================
+x_enemy03v1_lasc:
+	call childinit
+	mov	y,30
+
+	childobj	hominglaser_charge_start
+	mov	child.col0,0xff0000ff
+	mov	child.col1,0xff0000ff
+	mov	child.col2,0xff0000ff
+	mov	child.col3,0xff0000ff
+	mov	child.scalex,0.33
+	mov	child.swrk0,60
+	mov	child.stay,32
+	wait	60
+	laser	x_enemy03v1_las,0,32,28
+	nse	"hominglaser_start"
+	mov	stay,32
+	stop
+
+//=============================================================================
+x_enemy03v1_las:
+	zzero
+	or	attr,EA_FAR
+	mov	col0,0xff0000ff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	amov	spd,1
+	mov	scalex,0.33
+	mov	alphaop,BLEND_ADD
+
+	mov	qx,parent.pqx
+	mov	qy,parent.pqy
+	mov	qz,parent.pqz
+	mov	qw,parent.pqw
+	wait	1
+	do	60
+		aadd	spd,15/60
+		vec
+		wait	1
+	loop
+	and	attr,~EA_FAR
+	stop
+
+//=============================================================================
+//
+//=============================================================================
+x_enemy03v2_lasc:
+	call childinit
+	mov	y,20
+
+	childobj	hominglaser_charge_start
+	mov	child.col0,0xff0000ff
+	mov	child.col1,0xff0000ff
+	mov	child.col2,0xff0000ff
+	mov	child.col3,0xff0000ff
+	mov	child.scalex,0.33
+	mov	child.swrk0,60
+	mov	child.stay,32
+	wait	60
+	laser	x_enemy03v2_las,0,32,28
+	nse	"hominglaser_start"
+	mov	stay,32
+	stop
+//	del
+
+//=============================================================================
+x_enemy03v2_las:
+	zzero
+	or	attr,EA_FAR
+	mov	col0,0xff0000ff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	mov	spd,1
+	mov	scalex,0.33
+	mov	alphaop,BLEND_ADD
+	do	2
+		mdir	4096
+		wait	1
+	loop
+	do	30
+		add	spd,8/30
+		mdir	0	//20
+		wait	1
+	loop
+	and	attr,~EA_FAR
+	mov	spd,4
+	do	30
+		mdir	40
+		wait	1
+	loop
+	do	30
+		add	spd,4/30
+		mdir	0	//20
+		wait	1
+	loop
+	stop
+    #fname x_enemy04.scp
+//==============================================================================
+//　全方位砲台
+//==============================================================================
+//-------------------------------------
+// 直下
+x_enemy04v1:
+	call x_enemy04_init
+	call x_enemy_common
+
+	childobj	x_enemy04v1f
+	do	0
+		rnd	vrotz,100
+		sub	vrotz,50
+		do	60
+			mrot	20
+			wait	1
+		loop
+	loop
+	
+	stop
+
+//-------------------------------------
+// かく乱移動
+x_enemy04v2:
+	call x_enemy04_init
+	call x_enemy_common
+
+	childobj	lissajous_movex_c
+	mov	child.vx,3
+	mov	child.swrk0,60
+	childobj	lissajous_movey_c
+	mov	child.vy,1
+	mov	child.swrk0,50
+
+	childobj	x_enemy04v1f
+	do	0
+		rnd	vrotz,100
+		sub	vrotz,50
+		do	60
+			mrot	20
+			wait	1
+		loop
+	loop
+	
+	stop
+
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy04_init:
+	mov	swrk3,3			// 価値(残存させた分だけ空中物激化)
+	desscp	x_enemy04d
+
+	jdg	0,0,0,15,15,15
+	mov	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,500
+
+	wait	1
+	setmesh	 msh_x_enemy04
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy04v1f:
+	call childinit
+	mov	z,20
+
+	//		type,   x,   y, spd, dir,way,vdir,acc, attr
+	fireset	   8,   0,   0,   3,   0, 16,4096/16, 0,FA_FIX 
+	wait	1
+	do	0
+		mov	firespd,3
+		do	4
+			fire
+			nse	"shot3"
+			add firespd,0.25
+			wait	2
+		loop
+		await	50
+		
+	loop
+		
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy04d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	3000
+	call	sub_x_enemy_des
+	del
+      #fname x_enemy05.scp
+//==============================================================================
+//　1WAYランダム球砲台
+//==============================================================================
+//-------------------------------------
+// 直下
+x_enemy05v1:
+	call x_enemy05_init
+	call x_enemy_common
+
+	childobj	x_enemy05v1f
+	do	0
+		mrot	20
+		wait	1
+	loop
+	
+	stop
+
+//-------------------------------------
+// 上下移動
+x_enemy05v2:
+	call x_enemy05_init
+	call x_enemy_common
+
+	childobj	x_enemy05v1f
+
+	or	attr,EA_BOUND
+	mov	bx1,-200
+	mov	bx2, 200
+	mov	by1,-200
+	mov	by2,-100
+	
+//	mov	vy,1
+	mirex
+	mov	vy,0.5
+	cmp	swrk0,0
+	jz	x_enemy05v2l1
+	
+	neg	vy
+x_enemy05v2l1:
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy05_init:
+	mov	swrk3,1			// 価値(残存させた分だけ空中物激化)
+	call	childinit
+	desscp	x_enemy05d
+
+	jdg	0,0,0,15,15,15
+	or	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	or	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,350
+
+	wait	1
+	setmesh	 msh_x_enemy05
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy05v1f:
+	mov	x,0
+	mov	y,0
+	mov	z,20
+	mov	attr,EA_CHILD|EA_FAR
+	mov	hp,1
+
+	//		type,   x,   y, spd, dir,way,vdir,acc, attr
+	fireset	   0,   0,   0,   4,   0,  1,   0,  0, 0	//FA_SEAL
+	wait	1
+	do	0
+		fire
+		nse	"shot3"
+
+		rnd	swrk0,20
+		add swrk0,5
+		rnd	firespd,2
+		add firespd,2
+		rnd	firedir,256
+		add firedir,-128
+		await	swrk0
+	loop
+		
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy05d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	2000
+	call	sub_x_enemy_des
+	del
+    #fname x_enemy06.scp
+//==============================================================================
+//　直角追尾レーザー砲台
+//==============================================================================
+//-------------------------------------
+// 直下
+x_enemy06v1:
+	call x_enemy06_init
+	wait	swrk2
+	call x_enemy_common
+	
+	childobj	x_enemy06v1f
+	
+	stop
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy06_init:
+	mov	swrk3,2			// 価値(残存させた分だけ空中物激化)
+	desscp	x_enemy06d
+
+	jdg	0,0,0,15,15,15
+	mov	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,400
+
+	wait	1
+	setmesh	 msh_x_enemy06
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy06v1f:
+	call	childinit
+	mov	x,0
+	mov	y,0
+	mov	z,20
+	mov	nodeid,NODE_BULLET
+	
+	wait	1
+	do	0
+		rnd	swrk0,100
+		await	swrk0
+		await	130
+		
+		fireobj	x_enemy06v1_lasc
+	loop
+	del
+	
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy06d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	3000
+	call	sub_x_enemy_des
+	del
+
+
+
+//=============================================================================
+// レーザー
+//=============================================================================
+x_enemy06v1_lasc:
+	call childinit
+	mov	y,30
+
+	childobj	hominglaser_charge_start
+	mov	child.col0,0xffbf00ff
+	mov	child.col1,0xffbf00ff
+	mov	child.col2,0xffbf00ff
+	mov	child.col3,0xffbf00ff
+	mov	child.scalex,0.33
+	mov	child.swrk0,20
+	mov	child.stay,16
+	wait	20
+	laser	x_enemy06v1_las,0,16,16
+	nse	"hominglaser_start"
+	mov	stay,16
+	stop
+//	del
+
+//=============================================================================
+x_enemy06v1_las:
+	zzero
+	or	attr,EA_FAR
+	mov	col0,0x3fbf00ff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	amov	spd,4
+	mov	scalex,0.33
+	mov	alphaop,BLEND_NORMAL
+
+	mov	qx,parent.pqx
+	mov	qy,parent.pqy
+	mov	qz,parent.pqz
+	mov	qw,parent.pqw
+	wait	1
+	
+	and	attr,~EA_FAR
+	
+	mov	swrk3,1
+
+	//
+	cmp	y,ship.y
+	jnc	x_enemy06v1_las_ym_start
+
+//-------------------------------------
+// y+方向への移動
+//-------------------------------------
+x_enemy06v1_las_yp:
+x_enemy06v1_lasl1:
+	vec
+	wait	1
+	cmp	y,ship.y
+	jc	x_enemy06v1_lasl1
+	
+	mov	y,ship.y
+	mov	vx,0
+	mov	vy,0
+	mov	vz,0
+	mov	py,y
+	fireobj	x_enemy06_las_hold
+	mov	child.stay,64
+	
+	wait	19
+
+	mirmx
+	mmov	vrotz,1024
+	wait	1
+	mov	vrotz,0
+	vec
+
+	sub	swrk3,1
+	cmp	swrk3,1
+	jc	stop
+
+	cmp	vx,0
+	jc	x_enemy06v1_las_xm
+	jp	x_enemy06v1_las_xp
+
+//-------------------------------------
+x_enemy06v1_las_ym_start:
+	yaw	2048
+
+//-------------------------------------
+// y-方向への移動
+//-------------------------------------
+x_enemy06v1_las_ym:
+x_enemy06v1_las_yml1:
+	vec
+	wait	1
+	cmp	y,ship.y
+	jnc	x_enemy06v1_las_yml1
+	sub	swrk3,1
+	
+	mov	y,ship.y
+	mov	vx,0
+	mov	vy,0
+	mov	vz,0
+	mov	py,y
+	fireobj	x_enemy06_las_hold
+	mov	child.stay,64
+
+	mov	vrotz,0
+	wait	19
+
+	mirmx
+	mmov	vrotz,-1024
+	wait	1
+	mov	vrotz,0
+	vec
+
+	sub	swrk3,1
+	cmp	swrk3,1
+	jc	stop
+
+	cmp	vx,0
+	jc	x_enemy06v1_las_xm
+	jp	x_enemy06v1_las_xp
+
+//-------------------------------------
+// x+方向への移動
+//-------------------------------------
+x_enemy06v1_las_xp:
+	
+x_enemy06v1_las_xpl1:
+	vec
+	wait	1
+	cmp	x,ship.x
+	jc	x_enemy06v1_las_xpl1
+	sub	swrk3,1
+	
+	mov	x,ship.x
+	mov	vx,0
+	mov	vy,0
+	mov	vz,0
+	mov	px,x
+	fireobj	x_enemy06_las_hold
+	
+	wait	19
+	mov	vrotz,-1024
+	cmp	y,ship.y
+	jnc	x_enemy06v1_las_xpl2
+	
+	neg	vrotz
+	
+x_enemy06v1_las_xpl2:
+
+	wait	1
+	mov	vrotz,0
+	vec
+
+	sub	swrk3,1
+	cmp	swrk3,1
+	jc	stop
+
+	cmp	vy,0
+	jnc	x_enemy06v1_las_yp
+	jp	x_enemy06v1_las_ym
+
+//-------------------------------------
+// x-方向への移動
+//-------------------------------------
+x_enemy06v1_las_xm:
+x_enemy06v1_las_xml1:
+	vec
+	wait	1
+	cmp	x,ship.x
+	jnc	x_enemy06v1_las_xml1
+	sub	swrk3,1
+	
+	mov	x,ship.x
+	mov	vx,0
+	mov	vy,0
+	mov	vz,0
+	mov	px,x
+	fireobj	x_enemy06_las_hold
+	
+	wait	19
+	mov	vrotz,1024
+	cmp	y,ship.y
+	jnc	x_enemy06v1_las_xml2
+	
+	neg	vrotz
+	
+x_enemy06v1_las_xml2:
+	mirmx
+	wait	1
+	mov	vrotz,0
+	vec
+
+	sub	swrk3,1
+	cmp	swrk3,1
+	jc	stop
+	
+	cmp	vy,0
+	jnc	x_enemy06v1_las_yp
+	jp	x_enemy06v1_las_ym
+
+
+
+//=============================================================================
+// ホーミングレーザー停滞エフェクト
+// いったん曲がる前などに
+// stay = 表示時間
+//=============================================================================
+x_enemy06_las_hold:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOP
+	childobj	hominglaser_co
+	mov	child.col0,0x3f0000ff
+	mov	child.col1,0x3f0000ff
+	mov	child.col2,0x3f0000ff
+	mov	child.col3,0x3f0000ff
+	mov	child.alphaop,BLEND_NORMAL
+
+	mov	attr,EA_FAR
+	mov sattr,SA_BBD|SA_PRI
+	mov	u1,64+1
+	mov	u2,64+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	tex,tex_common
+	mov	alphaop,BLEND_NORMAL
+	mov	scalex,0.125
+	mov	scaley,0.125
+	mov col0,0xffffffff		// ブルーム側の色
+	mov col1,col0
+	mov col2,col0
+	mov col3,col0
+	
+	nse	"hominglaser_add"
+	
+	do	16
+		wait	1
+		add	scalex,0.02
+		mov	scaley,scalex
+	loop
+	
+	do	16
+		wait	1
+		add	scalex,-0.02
+		mov	scaley,scalex
+	loop
+	del
+     #fname x_enemy07.scp
+//==============================================================================
+//　火炎リング砲台
+//==============================================================================
+//-------------------------------------
+// 狙い
+x_enemy07v1:
+	call x_enemy07_init
+	call x_enemy_common
+
+	childobj	x_enemy07v1f
+	do	0
+		do	0
+			mrot	20
+			wait	1
+		loop
+	loop
+	
+	stop
+	
+// 直下
+x_enemy07v2:
+	call x_enemy07_init
+	call x_enemy_common
+
+	childobj	x_enemy07v1f
+	do	0
+		do	0
+//			mrot	20
+			wait	1
+		loop
+	loop
+	
+	stop
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy07_init:
+	mov	swrk3,1			// 価値(残存させた分だけ空中物激化)
+	desscp	x_enemy07d
+
+	jdg	0,0,0,15,15,15
+	mov	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,500
+
+	wait	1
+	setmesh	 msh_x_enemy07
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy07v1f:
+	call	childinit
+	mov	x,0
+	mov	y,0
+	mov	z,20
+	mov	nodeid,NODE_BULLET
+	
+	wait	1
+	do	0
+		childobj	ringlaser_fix	//aim
+		mov	child.y,0
+		amov	spd,3.5
+		mov	child.spd,spd
+		
+		wait	20
+		await	150
+	loop
+
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy07d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	5000
+	call	sub_x_enemy_des
+	del
+
+      #fname x_enemy08.scp
+//==============================================================================
+//　極太レーザー
+//==============================================================================
+//-------------------------------------
+// 狙い
+x_enemy08v1:
+	call x_enemy08_init
+	call x_enemy_common
+	mov	div,12
+
+	zzero
+
+	or	attr,EA_BOUND
+	mov	bx1,-300
+	mov	bx2,300
+	mov	by1,-300
+	mov	by2,300
+
+	childobj	x_enemy08v1f
+	do	0
+		do	110
+			mrot	5
+			wait	1
+		loop
+		do	100
+			mrot	15
+			wait	1
+		loop
+	loop
+	
+	stop
+	
+//-------------------------------------
+// 直下
+x_enemy08v2:
+	call x_enemy08_init
+	call x_enemy_common
+	mov	div,12
+
+	childobj	x_enemy08v1f
+	
+	stop
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy08_init:
+	mov	swrk3,0			// 価値(残存させた分だけ空中物激化)
+	desscp	x_enemy08d
+
+	jdg	0,0,0,15,15,15
+	jdg	0,20,0,10,10,10
+	jdg	0,40,0,10,10,10
+	jdg	0,-20,0,10,10,10
+	jdg	0,-40,0,10,10,10
+	mov	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,2
+//	mov	gy,40
+	mov	hp,600
+
+	wait	1
+	setmesh	 msh_x_enemy08
+	
+	
+	childobj	x_enemy08_last_check
+	ret
+
+//
+//
+//
+x_enemy08_last_check:
+	call	childinit
+	
+x_enemy08_last_check_l1:
+	wait	1
+	
+	// 敵残存数判定
+	cmp	stage.enemies[2],1
+	jnz	x_enemy08_last_check_l1
+	
+	mirmx
+	mmov	bx1,3
+	mov	parent.vx,bx1
+	
+	del
+
+
+
+
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy08v1f:
+	call	childinit
+	mov	x,0
+	mov	y,0
+	mov	z,0
+	mov	nodeid,NODE_BULLET
+	
+	wait	1
+	do	0
+		childobj	@1
+		mov	child.x,0
+		mov	child.y,60
+		mov	child.z,0
+		wait	100
+		await	100
+		
+	loop
+
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy08d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	5000
+	call	sub_x_enemy_des
+	del
+
+    #fname x_enemy09.scp
+
+//==============================================================================
+//　ワイドレーザー砲台
+//==============================================================================
+//-------------------------------------
+// 一定範囲を回転
+x_enemy09v1:
+	call x_enemy09_init
+	call x_enemy_common
+	
+	childobj	lissajous_movey_p
+	mov	child.vy,1
+	mov	child.swrk0,40
+	childobj	lissajous_movex_c
+	mov	child.vx,1
+	mov	child.swrk0,40
+	
+
+	childobj	x_enemy09v1f
+	childobj	x_enemy09v1f2
+	childobj	x_enemy09v1f3
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy09_init:
+	mov	swrk3,3			// 価値(残存させた分だけ空中物激化)
+	desscp	x_enemy09d
+
+	jdg	0,0,0,15,15,15
+	mov	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,350
+
+	wait	1
+	setmesh	 msh_x_enemy09
+	ret
+
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy09v1f:
+	call childinit
+	mov	x,0
+	mov	y,30
+	mov	z,10
+	jp	x_enemy09v1f_l1
+
+x_enemy09v1f2:
+	call childinit
+	mov	x,-21
+	mov	y,-21
+	mov	z,10
+	mov dir,4096/3
+	jp	x_enemy09v1f_l1
+
+x_enemy09v1f3:
+	call childinit
+	mov	x,21
+	mov	y,-21
+	mov	z,10
+	mov dir,4096/3*2
+	jp	x_enemy09v1f_l1
+
+x_enemy09v1f_l1:
+	//		type,   x,   y, spd, dir,way,vdir,acc, attr
+	fireset	   9,   0,   0,   4,   0,  1,   0,  0, 0
+	do	0
+		bulletobj	x_enemy09f_widelaser
+		mov child.dir,dir
+		await	80
+	loop
+		
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy09d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	2000
+	call	sub_x_enemy_des
+	del
+
+
+
+
+//==============================================================================
+//
+// ワイドレーザー
+// 
+//==============================================================================
+x_enemy09f_widelaser:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+//	delrend	PASS_TEXSHADOW
+	addrend	PASS_TOP
+	
+	desscp	b_security03fd
+
+	call childinit
+	mov	y,0
+	or	attr,EA_BULLET|EA_INV
+
+	mov	hp,50
+	
+	or	sattr,SA_PRI
+	mov	u1,80
+	mov	u2,96
+	mov	v1,128
+	mov	v2,192
+	mov	col0,0xff7fffff
+	mov	col1,0xff7fffff
+	mov	col2,0xff7fffff
+	mov	col3,0xff7fffff
+	mov	tex,0	//tex_common
+	mov	alphaop,BLEND_NORMAL	//HALFADD
+	mov	scalex,0.1
+	mov	scaley,0.05
+	childobj	widelaser_co
+	
+	wait	1
+	nse	"laser1"
+	
+	separate
+	zzero
+	yaw	dir
+	amov	spd,2
+	amov	swrk0,150
+	do	swrk0
+		mov	z,0
+		vec
+		aadd	scalex,10/200
+		wait	1
+
+		prog	10
+		jnc	x_enemy09f_ll1
+
+x_enemy09f_ll1:
+	loop
+
+	chgnodescp	10,widelaser_cod,0
+	mov	hp,1
+	do	31
+		aadd	scalex,10/200
+		sub	col0,0x08000000
+		sub	col1,0x08000000
+		sub	col2,0x08000000
+		sub	col3,0x08000000
+		wait	1
+	loop
+	del
+
+// 消滅
+b_security03fd:
+	movstop()
+	chgnodescp	10,widelaser_cod,0
+	mov	hp,1
+	do	31
+		mul	scalex,0.8
+		sub	col0,0x08040808
+		sub	col1,0x08040808
+		sub	col2,0x08040808
+		sub	col3,0x08040808
+		wait	1
+	loop
+	del
+
+	
+//
+// ワイドレーザーブルーム
+// 
+widelaser_co:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	nodeid,10
+
+	call childinit
+
+	mov	sattr,SA_ROT|SA_QTN|SA_PRI
+	mov	hp,1
+	mov	u1,0+1
+	mov	u2,64-1
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	col0,0x7f0000ff
+	mov	col1,0x7f0000ff
+	mov	col2,0x7f0000ff
+	mov	col3,0x7f0000ff
+	mov	tex,tex_common
+	mov	scalex,1
+	mov	scaley,1
+	mov	alphaop,BLEND_ADD
+	
+	wait	1
+	do	0
+		mov	scalex,parent.scalex
+		add	scalex,1
+		mul	scalex,1/2
+		wait	1
+	loop
+	
+widelaser_cod:
+	do	31
+		mov	scalex,parent.scalex
+		add	scalex,1
+		mul	scalex,1/2
+
+		sub	col0,0x04000008
+		sub	col1,0x04000008
+		sub	col2,0x04000008
+		sub	col3,0x04000008
+		wait	1
+	loop
+	del
+	
+
+    #fname x_enemy10.scp
+
+//==============================================================================
+//　プラズマビーム砲台
+//==============================================================================
+//-------------------------------------
+// 一定範囲を回転
+x_enemy10v1:
+	call x_enemy10_init
+	call x_enemy_common
+	
+//	childobj	lissajous_movey_c
+//	mov	child.vy,5
+//	mov	child.swrk0,40
+	
+
+	childobj	x_enemy10v1f
+	mov	div,8
+	do	0
+		amov	fwrk0,2
+		mdir	fwrk0	//2
+//		await	1
+		mov	spd,0
+		vec
+		wait	1
+	loop
+	
+	stop
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy10_init:
+	mov	swrk3,0			// 価値(残存させた分だけ空中物激化)
+	desscp	x_enemy10d
+
+	jdg	0,0,0,15,15,15
+	mov	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,350
+
+	wait	1
+	setmesh	 msh_x_enemy10
+	ret
+
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy10v1f:
+	call childinit
+	mov	x,0
+	mov	y,30
+	mov	z,10
+//	mov	attr,EA_CHILD|EA_FAR
+	mov	hp,1
+
+	//		type,   x,   y, spd, dir,way,vdir,acc, attr
+	fireset	   9,   0,   0,   4,   0,  1,   0,  0, 0	//FA_FIX	//FA_SEAL
+	wait	2
+	do	0
+		childobj	hominglaser_charge_start
+		nse	"charge"
+		mov	child.col0,0xffff0080
+		mov	child.col1,0xffff0080
+		mov	child.col2,0xffff0080
+		mov	child.col3,0xffff0080
+		mov	child.scalex,3
+		mov	child.swrk0,50
+		mov	child.stay,1
+		mov	child.alphaop,BLEND_ADD
+		mov	child.y,30
+		wait	50
+		childobj	x_enemy10_plasmabeam_left
+		nse	"plasma_fire"
+		mov	child.stay,100
+		await	380
+	loop
+	stop
+		
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy10d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	3000
+	call	sub_x_enemy_des
+	del
+
+
+
+
+
+
+//=============================================================================
+// 左側プラズマビーム（ランダム）
+//=============================================================================
+x_enemy10_plasmabeam_left:
+	call	childinit
+	or	attr,EA_SEPARATE
+	mov	nodeid,NODE_BULLET
+
+//	yaw	1024
+	
+	wait	1
+	childobj	x_enemy10_plasmabeam_left_p
+	do	0
+		mov	x,parent.px
+		mov	y,parent.py
+		mov	z,parent.pz
+		zzero
+		mov	qx,parent.pqx
+		mov	qy,parent.pqy
+		mov	qz,parent.pqz
+		mov	qw,parent.pqw
+		wait	1
+	loop
+	stop
+	
+//=============================================================================
+// プラズマビーム実体
+//=============================================================================
+x_enemy10_plasmabeam_left_p:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOP
+	call	childinit
+	or	sattr,SA_PRI|SA_BBD|SA_VIEWDIR
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	tex,tex_common
+	mov	col0,0xffffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	mov	alphaop,BLEND_NORMAL
+	
+	jdg	0,-8,0,4,4,4
+	jdg	0,8,0,4,4,4
+//	or	attr,EA_JUDGESHIP	//|EA_BULLET|EA_INV
+	
+//	desscp	x_enemy10_plasmabeam_p_des
+	
+	mov	y,30
+//	shockw	0.5
+	mov	scalex,0.75
+	mov	scaley,1.5
+
+	wait	1
+	mov	div,8
+
+	cmp	swrk3,0
+	jnz	x_enemy10_plasmabeam_left_l2
+
+	shockw	1
+	boost	0,1,0,0,0,10
+	mov	scalex,3
+	mov	scaley,3
+
+x_enemy10_plasmabeam_left_l2:
+	childobj	x_enemy10_plasmabeam_left_p_bloom
+	wait	1
+
+	cmp	swrk3,64
+	add swrk3,1
+	jnc	x_enemy10_plasmabeam_left_l1
+
+//	ischildlive
+//	jz	x_enemy10_plasmabeam_left_l1
+	
+	childobj	x_enemy10_plasmabeam_left_p
+	mov	child.swrk3,swrk3
+
+	or	attr,EA_JUDGESHIP	//|EA_BULLET		//|EA_BULLET|EA_INV
+	boost	0,1,0,0,0,1
+	
+	mov bx2,0
+x_enemy10_plasmabeam_left_l1:
+	do	1500
+		initqtn
+		rnd	fwrk0,bx2
+	
+		mov	bx1,bx2
+		mul	bx1,0.5
+		sub	fwrk0,bx1
+	
+		yaw	fwrk0
+	
+		aadd bx2,8	//0.5
+		wait	1
+	loop
+
+	do	0
+		initqtn
+		rnd	fwrk0,bx2
+	
+		mov	bx1,bx2
+		mul	bx1,0.5
+		sub	fwrk0,bx1
+	
+		yaw	fwrk0
+	
+		wait	1
+	loop
+
+//	jp	x_enemy10_plasmabeam_left_l1
+	
+//=============================================================================
+// 
+//=============================================================================
+x_enemy10_plasmabeam_left_p_bloom:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOPFBLEND
+	call	childinit
+	or	sattr,SA_PRI|SA_BBD|SA_VIEWDIR
+	mov	u1,128+1
+	mov	u2,128+63
+	mov	v1,256+1
+	mov	v2,256+63
+	mov	tex,tex_common
+	mov	col0,0xffff0080
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	mov	alphaop,BLEND_ADD	//NORMAL
+	
+	do	0
+		mov	scalex,parent.scalex
+		mov	scaley,parent.scaley
+		add	scalex,1
+		add	scaley,1
+		wait	1
+	loop
+	
+	stop
+
+
+    #fname x_enemy11.scp
+//==============================================================================
+//　誘導ミサイル砲台
+//==============================================================================
+//-------------------------------------
+// 直下
+x_enemy11v1:
+	call x_enemy11_init
+	call x_enemy_common
+
+	childobj	x_enemy11v1f
+	do	0
+		mrot	20
+		wait	1
+	loop
+	
+	stop
+
+// 上下移動
+x_enemy11v2:
+	call x_enemy11_init
+	call x_enemy_common
+
+	childobj	x_enemy11v1f
+	or	attr,EA_BOUND
+	mov	bx1,-200
+	mov	bx2, 200
+	mov	by1,-200
+	mov	by2,-100
+	
+//	mov	vy,1
+	mirex
+	mmov	vx,2
+	
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy11_init:
+	mov	swrk3,1			// 価値(残存させた分だけ空中物激化)
+	desscp	x_enemy11d
+
+	jdg	0,0,0,15,15,15
+	mov	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,400
+
+	wait	1
+	setmesh	 msh_x_enemy11
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy11v1f:
+	call childinit
+	mov	x,0
+	mov	y,0
+	mov	z,20
+	mov	hp,1
+
+	wait	1
+	do	0
+		childobj	boss6_missile_l_msl1
+		rndpm	fwrk0,10
+		mov	child.x,fwrk0
+		await	40
+	loop
+		
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy11d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	2000
+	call	sub_x_enemy_des
+	del
+
+
+
+
+//==============================================================================
+// 弾3 子ミサイル
+//==============================================================================
+boss6_missile_l_msl1:
+	call childinit
+
+	setmesh	msh_missile01
+	jdg	0,0,0,2,2,2
+	jdg	0,8,0,2,2,2
+	or attr,EA_JUDGESHIP|EA_JUDGESHOT|EA_LAND
+//	mov	scalex,0.25
+//	mov	scaley,1
+//	mov	scalez,0.25
+	mov	hp,1
+	mov	spd,5
+	mov	group,1
+	
+	desscp	boss6_missile_l_msl1_des
+	
+	wait	1
+	nse	"missile"
+	pitch	fwrk0
+	wait	1
+
+	fireobj	@4
+	mov	child.x,0
+	mov	child.y,0
+	mov	child.z,0
+	
+	vec
+	wait	5
+	mov	spd,0
+	mov	div,8
+
+	separate
+	movto(z,0,10,vz)
+	do	10
+		mdir	2000
+		wait	1
+	loop
+	mov	vz,0
+	rnd	vrotz,100
+	sub	vrotz,50
+
+
+	childobj	booster
+	mov	child.y,-20
+
+	do	45
+		add	spd,0.2
+		//mdir3d	0
+		vec
+		wait	1
+	loop
+	mov	vrotz,0
+	mov	spd,0
+	do	10
+		mdir	200
+		wait	1
+	loop
+
+	and	attr,~EA_FAR
+	amov	fwrk0,10
+	do	0
+		add	spd,0.2
+		mdir	fwrk0
+		wait	1
+	loop
+	stop
+
+boss6_missile_l_msl1_las:
+	mov	scalex,0.1
+	or	attr,EA_CHILD
+	do	0
+		mov	x,parent.px
+		mov	y,parent.py
+		mov	z,parent.pz
+		wait	1
+	loop
+	stop
+
+//==============================================================================
+// 子ミサイル破壊
+//==============================================================================
+boss6_missile_l_msl1_des:
+	mov	lwrk0,8
+	expl	4
+	nse	"explode1"
+	fragm	0.25,3
+	del
+
+      #fname x_enemy12.scp
+//==============================================================================
+//　直進型ミサイル砲台
+//==============================================================================
+//-------------------------------------
+// 直下
+x_enemy12v1:
+	call x_enemy12_init
+	call x_enemy_common
+
+	childobj	x_enemy12v1f
+	do	0
+		mrot	20
+		wait	1
+	loop
+	
+	stop
+
+// 上下移動
+x_enemy12v2:
+	call x_enemy12_init
+	call x_enemy_common
+
+	childobj	x_enemy12v1f
+	or	attr,EA_BOUND
+	mov	bx1,-200
+	mov	bx2, 200
+	mov	by1,-200
+	mov	by2,-100
+	
+//	mov	vy,1
+	mirex
+	mov	vy,0.5
+	cmp	swrk0,0
+	jz	x_enemy12v2l1
+	
+	neg	vy
+x_enemy12v2l1:
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy12_init:
+	mov	swrk3,4			// 価値(残存させた分だけ空中物激化)
+	desscp	x_enemy12d
+
+	jdg	0,0,0,15,15,15
+	mov	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,400
+
+	wait	1
+	setmesh	 msh_x_enemy12
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy12v1f:
+	call childinit
+	mov	x,0
+	mov	y,0
+	mov	z,20
+	mov	hp,1
+
+	wait	1
+	do	0
+		childobj	x_enemy12_msl
+		rndpm	fwrk0,50
+		mov	child.x,fwrk0
+		await	30
+	loop
+		
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy12d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	4000
+	call	sub_x_enemy_des
+	del
+
+
+
+
+//==============================================================================
+// 弾3 子ミサイル
+//==============================================================================
+x_enemy12_msl:
+	call childinit
+
+	setmesh	msh_missile02
+	jdg	0,0,0,4,4,4
+	jdg	0,16,0,4,4,4
+	jdg	0,32,0,4,4,4
+	jdg	0,48,0,4,4,4
+	jdg	0,64,0,4,4,4
+	jdg	0,80,0,4,4,4
+	or attr,EA_JUDGESHIP|EA_JUDGESHOT|EA_LAND
+	mov	hp,5
+	mov	group,1
+	mov	scalex,0.5
+	mov	scaley,0.5
+	mov	scalez,0.5
+	desscp	x_enemy12_msl_des
+	mov	gy,-50
+	
+	wait	1
+	nse	"missile"
+	pitch	fwrk0
+	wait	1
+	
+	vec
+	mov	spd,0
+
+	separate
+	movto(z,0,10,vz)
+	movto(scalex,1,10,bx1)
+	do	10
+		add	scalex,bx1
+		add	scaley,bx1
+		add	scalez,bx1
+		wait	1
+	loop
+	mov	vz,0
+
+	childobj	booster
+	mov	child.y,-25
+	mov	child.scalex,0.75
+
+	and	attr,~EA_FAR
+	do	0
+		aadd	spd,0.2
+		vec
+		wait	1
+	loop
+	stop
+
+//==============================================================================
+// 子ミサイル破壊
+//==============================================================================
+x_enemy12_msl_des:
+//	fireobj	chip_f3
+//	addsc	50
+	expl	0
+	mov	firex,0
+	mov	firey,0
+	mov	firez,0
+	qtntorotz
+	nse	"explode8"
+	mov	firedir,dir
+	add firedir,2048
+	shockw	1
+	mov	firespd,4
+	wait	1
+	movstop()
+	do	4
+		explo	2,30
+//		wait	2
+		add firey,20
+		add firespd,1
+	loop
+	del
+
+    #fname x_enemy13.scp
+//==============================================================================
+//　回転体放出砲台
+//
+//
+// swrk2 = 回転体の属するグループ番号
+// swrk3 = 価値(残存させた分だけ空中物激化)
+//==============================================================================
+
+//==============================================================================
+// 直下
+//==============================================================================
+x_enemy13v1:
+	call x_enemy13_init
+	call x_enemy_common
+
+	childobj	x_enemy13v1f
+	mov	lwrk0,param.flg[4]
+	ltos	swrk2,lwrk0
+	add swrk2,NODE_MSL_ROLLER
+	mov	child.swrk2,swrk2
+	add param.flg[4],1
+
+	do	0
+		mrot	20
+		wait	1
+	loop
+	
+	stop
+
+//==============================================================================
+// 上下移動
+//==============================================================================
+x_enemy13v2:
+	mov	swrk3,4			// 価値(残存させた分だけ空中物激化)
+	call x_enemy13_init
+	call x_enemy_common
+
+	childobj	x_enemy13v1f
+	mov	lwrk0,param.flg[4]
+	ltos	swrk2,lwrk0
+	add swrk2,NODE_MSL_ROLLER
+	mov	child.swrk2,swrk2
+	add param.flg[4],1
+
+	or	attr,EA_BOUND
+	mov	bx1,-200
+	mov	bx2, 200
+	mov	by1,-200
+	mov	by2,-100
+	
+//	mov	vy,1
+	mirex
+	mov	vy,0.5
+	cmp	swrk0,0
+	jz	x_enemy13v2l1
+	
+	neg	vy
+x_enemy13v2l1:
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy13_init:
+	call	childinit
+	desscp	x_enemy13d
+
+	jdg	0,0,0,15,15,15
+	or	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	group,2
+	mov	hp,400
+
+	mov	swrk2,8
+	wait	1
+	
+	setmesh	 msh_x_enemy13
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy13v1f:
+	call childinit
+	mov	x,0
+	mov	y,0
+	mov	z,20
+
+	wait	1
+	nse	"bulletk"
+	do	0
+		shockw	0.5
+		childobj	x_enemy13_msl
+		mov	child.nodeid,swrk2
+		await	180
+	loop
+		
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy13d:
+	fireobj	money_r
+//	chgnodescp	NODE_MSL_ROLLER,x_enemy13_msl_parentdes,0
+	chgnodescpw	swrk2,x_enemy13_msl_parentdes
+	fireobj	chip_f4
+
+	addsc	3000
+	call	sub_x_enemy_des
+	del
+
+
+
+//==============================================================================
+// 弾3 回転体
+//==============================================================================
+x_enemy13_msl:
+	call childinit
+	mov	nodeid,NODE_MSL_ROLLER
+	mov	group,1
+
+	setmesh	msh_zako000r
+	jdg	0,0,0,15,15,15
+	or attr,EA_SEPARATE|EA_HALFDMG	//|EA_ANTICHARGEB
+	mov	scalex,0.5
+	mov	scaley,0.5
+	mov	scalez,0.5
+	desscp	x_enemy13_msl_des
+	
+	childobj	x_enemy13_msl_ani
+	childobj	x_enemy13_msl_bloom
+	
+	mov	hp,100/2
+	
+	mov	x,parent.px
+	mov	y,parent.py
+	mov	z,parent.pz
+	
+	wait	1
+	or attr,EA_JUDGESHIP|EA_JUDGESHOT
+	zzero
+	do	5
+		mdir3d	4096
+	loop
+	mov	spd,1
+	vec
+	mov	bx1,vx
+	mov	by1,vy
+	mov	vx,0
+	mov	vy,0
+	
+	mov	pqx,qx
+	mov	pqy,qy
+	mov	pqz,qz
+	mov	pqw,qw	// qtntorotzをやる前に表示用ワークの更新が必要
+	qtntorotz
+	add dir,2048
+	childobj	yawer_move
+	mov	child.spd,4
+	mov	child.rotz,dir
+	mov	child.swrk0,96
+
+	and	attr,~EA_FAR
+	
+	mmov	vrotz,50
+	do	0
+		add x,bx1
+		add y,by1
+		wait	1
+	loop
+	stop
+
+x_enemy13_msl_ani:
+	call	aniinit
+	mov	vmotiontime,1/60
+	stop
+
+
+//=============================================================================
+// 回転体ブルーム：
+//=============================================================================
+x_enemy13_msl_bloom:
+	call	childinit
+	mov	u1,0+1
+	mov	u2,0+63
+	mov	v1,256+1
+	mov	v2,256+63
+
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_FBLEND
+	mov	sattr,SA_ROT|SA_PRI|SA_BBD
+
+	mov	hp,1
+	mov	tex,tex_common
+	mov	col0,0x5fffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	
+	mov	scalex,2
+	mov	scaley,2
+	wait	1
+	mov	alphaop,BLEND_ADD	//NORMAL
+	
+	stop
+	
+
+//==============================================================================
+// Z回転移動体の破壊
+//==============================================================================
+x_enemy13_msl_des:
+	expl	0
+	nse	"explode9"
+	del
+
+//==============================================================================
+// Z回転移動体の連動破壊
+//==============================================================================
+x_enemy13_msl_parentdes:
+	expl	0
+	nse	"explode9"
+	fireobj	chip_f
+	fireobj	money_s
+	del
+
+      #fname x_enemy14.scp
+//==============================================================================
+//　乱射砲台
+//==============================================================================
+
+//==============================================================================
+// 直下
+//==============================================================================
+x_enemy14v1:
+	call x_enemy14_init
+	call x_enemy_common
+
+	childobj	x_enemy14v1f
+	do	0
+		mrot	20
+		wait	1
+	loop
+	
+	stop
+
+//==============================================================================
+// 上下移動
+//==============================================================================
+x_enemy14v2:
+	call x_enemy14_init
+	call x_enemy_common
+
+	childobj	x_enemy14v1f
+	or	attr,EA_BOUND
+	mov	bx1,-200
+	mov	bx2, 200
+	mov	by1,-200
+	mov	by2,-100
+	
+//	mov	vy,1
+	mirex
+	mov	vy,0.5
+	cmp	swrk0,0
+	jz	x_enemy14v2l1
+	
+	neg	vy
+x_enemy14v2l1:
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy14_init:
+	mov	swrk3,5			// 価値(残存させた分だけ空中物激化)
+	desscp	x_enemy14d
+
+	jdg	0,0,0,15,15,15
+	mov	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,600
+
+	wait	1
+	setmesh	 msh_x_enemy14
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy14v1f:
+	call childinit
+	mov	x,0
+	mov	y,0
+	mov	z,20
+	mov	hp,1
+
+	//		type,   x,   y, spd, dir,way,vdir,acc, attr
+	fireset	   9,   0,   50,   4,   0,  1,   0, 64, 0	//FA_FAST
+	wait	1
+	do	0
+		do	30
+			rndpm	firedir,1024
+			rnd	firespd,15
+			mul	firespd,0.1
+			add	firespd,2
+			rnd	firetype,12
+			fire
+
+			cmp	firetype,0
+			jz	x_enemy14v1f_s3
+			cmp	firetype,1
+			jz	x_enemy14v1f_s2
+			cmp	firetype,2
+			jz	x_enemy14v1f_b1
+			cmp	firetype,3
+			jz	x_enemy14v1f_bk
+			cmp	firetype,4
+			jz	x_enemy14v1f_b1
+			cmp	firetype,5
+			jz	x_enemy14v1f_s2
+			cmp	firetype,6
+			jz	x_enemy14v1f_b1
+			cmp	firetype,7
+			jz	x_enemy14v1f_s3
+			cmp	firetype,8
+			jz	x_enemy14v1f_s3
+			cmp	firetype,9
+			jz	x_enemy14v1f_s2
+			cmp	firetype,10
+			jz	x_enemy14v1f_b1
+			cmp	firetype,11
+			jz	x_enemy14v1f_s3
+
+x_enemy14v1f_bk:
+			nse	"bulletk"
+			jp	x_enemy14v1f_l1
+x_enemy14v1f_b1:
+			nse	"bullet1"
+			jp	x_enemy14v1f_l1
+x_enemy14v1f_b2:
+			nse	"bullet2"
+			jp	x_enemy14v1f_l1
+x_enemy14v1f_b3:
+			nse	"bullet3"
+			jp	x_enemy14v1f_l1
+x_enemy14v1f_s2:
+			nse	"shot2"
+			jp	x_enemy14v1f_l1
+x_enemy14v1f_s3:
+			nse	"shot3"
+			jp	x_enemy14v1f_l1
+
+x_enemy14v1f_l1:
+			await	10
+		loop
+		mov	firetype,5
+		mov	fireacc,0
+		mov	firedir,0
+		mov	firespd,2
+		fire
+		nse	"bullet3"
+		await	10
+		mov	fireacc,64
+	loop
+		
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy14d:
+	fireobj	money_r
+	fireobj	chip_f4
+
+	addsc	5000
+	call	sub_x_enemy_des
+	del
+
+     #fname x_enemy15.scp
+//==============================================================================
+//　ウェーブ体放出砲台
+//==============================================================================
+
+#define NODE_MSL_ROLLER	10
+//==============================================================================
+// 直下
+//==============================================================================
+x_enemy15v1:
+	call x_enemy15_init
+	call x_enemy_common
+
+	childobj	x_enemy15v1f
+	do	0
+//		mirmx
+//		mmov	vrotz,100
+		mrot	20
+		wait	1
+	loop
+	
+	stop
+
+//==============================================================================
+// 上下移動
+//==============================================================================
+x_enemy15v2:
+	call x_enemy15_init
+	call x_enemy_common
+
+	childobj	x_enemy15v1f
+	or	attr,EA_BOUND
+	mov	bx1,-200
+	mov	bx2, 200
+	mov	by1,-200
+	mov	by2,-100
+	
+//	mov	vy,1
+	mirex
+	mov	vy,0.5
+	cmp	swrk0,0
+	jz	x_enemy15v2l1
+	
+	neg	vy
+x_enemy15v2l1:
+	do	0
+		mrot	50
+		wait	1
+	loop
+	
+	stop
+
+
+//--------------------------------------
+// 本体共通
+//--------------------------------------
+x_enemy15_init:
+	mov	swrk3,5			// 価値(残存させた分だけ空中物激化)
+	call	childinit
+	desscp	x_enemy15d
+
+	jdg	0,0,0,15,15,15
+	or	attr,EA_ENEMY|EA_LAND|EA_FAR|EA_TGT
+	or	sattr,SA_ROT|SA_QTN
+	mov	group,2
+	mov	hp,800
+
+	wait	1
+	setmesh	 msh_x_enemy15
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_enemy15v1f:
+	call childinit
+	mov	x,0
+	mov	y,0
+	mov	z,20
+	mov	hp,1
+
+	wait	1
+	do	0
+		shockw	0.5
+		fireobj	x_enemy15_msl
+		await	240
+	loop
+		
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_enemy15d:
+	fireobj	money_r
+//	chgnodescp	NODE_MSL_ROLLER,x_enemy15_msl_parentdes,0
+	fireobj	chip_f4
+
+	addsc	10000
+	call	sub_x_enemy_des
+	del
+
+
+
+//==============================================================================
+// 弾3 ウェーブ体
+//==============================================================================
+x_enemy15_msl:
+//	mov	attr,EA_FAR
+	mov	sattr,SA_ROT|SA_QTN
+	mov	group,1
+
+	desscp	x_enemy15_msl_parentdes
+
+	jdg	0,0,0,11,11,11
+	or attr,EA_JUDGESHIP|EA_JUDGESHOT|EA_SEPARATE|EA_INV|EA_ANTICHARGEB|EA_ANTISHIELD	//|EA_BULLET
+	
+	childobj	x_enemy15_msl_ani
+	childobj	enemyshield
+	mov	child.y,0
+	
+	mov	hp,100
+	
+	mov	x,parent.px
+	mov	y,parent.py
+	mov	z,parent.pz
+	
+	wait	1
+	nse	"bulletk"
+	zzero
+	
+	mirmx
+
+	amov	spd,2
+	do	5
+		mdir3d	4096
+	loop
+	wait	1
+	vec
+
+x_enemy15_msl_l9:
+	do	200/6
+		do	6
+			wait	1
+		loop
+		do	6
+			call x_enemy15_msl_winder
+		loop
+		shockw	0.3
+	loop
+	and	attr,~EA_FAR
+	stop
+
+x_enemy15_msl_ani:
+	call	aniinit
+	mov	vmotiontime,1/60
+	stop
+
+
+
+//-----------------------------------------------------------------------------
+// 左右移動アルゴリズム
+//-----------------------------------------------------------------------------
+x_enemy15_msl_winder:
+	cmp	x,ship.x
+	jc	x_enemy15_msl_left
+
+x_enemy15_msl_right:
+	amov	vvx,-0.1
+	cmp	vx,0
+	jc	x_enemy15_msl_l1
+	
+	mul	vvx,2
+	jp	x_enemy15_msl_l1
+
+x_enemy15_msl_left:
+	amov	vvx,0.1
+	cmp	vx,0
+	jnc	x_enemy15_msl_l1
+	
+	mul	vvx,2
+	jp	x_enemy15_msl_l1
+
+x_enemy15_msl_l1:
+	add vx,vvx
+	ret
+
+
+//==============================================================================
+// Z回転移動体の破壊
+//==============================================================================
+x_enemy15_msl_des:
+	expl	0
+	fireobj	money_g
+	del
+
+//==============================================================================
+// Z回転移動体の連動破壊
+//==============================================================================
+x_enemy15_msl_parentdes:
+	expl	0
+	fireobj	chip_f
+	fireobj	money_g
+	del
+
+    #fname x_enemybases.scp
+
+//
+// BSB戦艦型
+//
+base_phase10:
+	call	childinit
+	mov	nodeid,NODE_BASE
+	or	attr,EA_SEPARATE|EA_BOUND
+
+	// #
+	childobj	x_enemy15v1
+	mov	child.x,0
+	mov	child.y,-140
+	childobj	x_enemy01v1
+	mov	child.x,-200
+	mov	child.y,-150
+	childobj	x_enemy01v1
+	mov	child.x,200
+	mov	child.y,-150
+	childobj	x_enemy01v1
+	mov	child.x,-100
+	mov	child.y,-0
+	childobj	x_enemy01v1
+	mov	child.x,100
+	mov	child.y,-0
+
+	mov	bx1,-150
+	mov	bx2,150
+	mov	by1,-60
+	mov	by2,60
+	mov	vx,1
+	mov	vy,0.75
+	
+	stop
+
+
+//
+// 回転
+//
+base_phase20:
+	call	childinit
+	mov	nodeid,NODE_BASE
+	or	attr,EA_SEPARATE
+
+	// #
+	childobj	x_enemy09v1
+	mov	child.x,0
+	mov	child.y,-200
+	childobj	x_enemy09v1
+	mov	child.x,-250
+	mov	child.y,100
+	childobj	x_enemy09v1
+	mov	child.x,250
+	mov	child.y,100
+	mov	vrotz,10
+	
+	mov	div,30
+	
+	do	0
+//		mov	x,ship.x
+//		mov	y,ship.y
+		wait	1
+	stop
+
+
+//
+// SB戦艦型
+//
+base_phase27:
+	call	childinit
+	mov	nodeid,NODE_BASE
+	or	attr,EA_SEPARATE|EA_BOUND
+
+	// #
+	childobj	x_enemy15v1
+	mov	child.x,0
+	mov	child.y,-140
+	childobj	x_enemy02v1
+	mov	child.x,-0
+	mov	child.y,-80
+
+	mov	bx1,-150
+	mov	bx2,150
+	mov	by1,-60
+	mov	by2,60
+	mov	vx,1
+	mov	vy,0.75
+	
+	stop
+
+//
+// 4つ縦並び
+//
+base_phase31:
+	call	childinit
+	mov	nodeid,NODE_BASE
+	or	attr,EA_SEPARATE|EA_BOUND
+
+	// #
+	childobj	x_enemy12v1
+	mov	child.x,0
+	mov	child.y,-240
+	childobj	x_enemy13v1
+	mov	child.x,0
+	mov	child.y,-140
+	childobj	x_enemy15v1
+	mov	child.x,0
+	mov	child.y,-70
+	childobj	x_enemy11v1
+	mov	child.x,0
+	mov	child.y,-0
+
+	wait	320
+	mov	div,16
+	mov	bx1,-30
+	mov	bx2,30
+	mov	vx,0.1
+//	mov	vy,0.75
+	
+	stop
+
+       #fname x_fenemy01.scp
+//==============================================================================
+//　ステージX 空中物
+//==============================================================================
+//-------------------------------------
+// 直下
+x_fenemy01v1:
+	call x_fenemy01_init
+	childobj	x_fenemy01v1f
+	gettop	y
+
+	wait	1
+	mirex
+	
+	yaw	fwrk0		//
+	mov	spd, 2
+	vec
+	
+	do	60
+		add	spd,0.025
+		vec
+		wait	1
+	loop
+	and	attr,~EA_FAR
+
+	mirmx
+	mmov vrotz,-10			// まったく同じY座標の敵と衝突したときの対策
+	do	80
+		add	spd,0.025
+		vec
+		wait	1
+	loop
+	stop
+
+//--------------------------------------
+// 本体
+//--------------------------------------
+x_fenemy01_init:
+	desscp	x_fenemy01d
+
+	jdg	0,0,0,13,13,11
+	mov	attr,EA_JUDGESHIP|EA_JUDGESHOT|EA_ENEMY|EA_FAR|EA_JUDGEENEMY	//|EA_LAND
+	mov	sattr,SA_ROT|SA_QTN
+	mov	colliderange,10
+	mov	group,1
+	mov	hp,30
+	setmesh	 msh_x_fenemy01
+
+	ret
+	
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_fenemy01v1f:
+	call	childinit
+
+	//		type,   x,   y, spd, dir,way,vdir,acc, attr
+	fireset	   5,   0,   0,   3,   0,  1,   0, 32, FA_SEAL
+	await	20
+	do	0
+		fire
+		await	200	//100
+	loop
+		
+
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_fenemy01d:
+	beat
+	fireobj	money_r
+	fireobj	chip_f
+
+	addsc	50
+	nse	"explode8"
+	expl	0
+	del
+     #fname x_fenemy02.scp
+//==============================================================================
+//　ヘリのイメージ
+//==============================================================================
+// 画面中央部分に接近
+x_fenemy02v1:
+	mov	bwrk7,0
+	desscp	x_fenemy02d
+	fireobj	x_fenemy02f
+
+	jp	x_fenemy02_common
+
+//
+//
+//
+sub_x_fenemy02_init:
+	jdg	0,0,0,13,13,13
+	jdg	-20,0,0,9,9,9
+	jdg	20,0,0,9,9,9
+
+	mov	attr,EA_JUDGESHOT|EA_JUDGESHIP|EA_JUDGEENEMY|EA_ENEMY
+	mov	group,1
+	mov	colliderange,10
+	mov	sattr,SA_ROT|SA_QTN
+	gettop	y
+	mov	z,0.0
+	mov	hp,20
+	
+	wait	1
+	setmesh	 msh_x_fenemy02
+	mov	div,8
+	
+//	fireobj	enemyshield
+//	mov	child.stay,50
+	
+	ret
+
+//--------------------------------------
+// 本体
+//--------------------------------------
+x_fenemy02_common:
+	call sub_x_fenemy02_init
+	
+x_fenemy02l1:
+	mdir	2047
+	wait	1
+
+	mov	spd,10
+	do	15
+		mdir	130
+		sub	spd, 10/60
+		wait   1
+	loop
+	do	40
+		mdir	80
+		sub	spd, 10/40
+		wait   1
+	loop
+
+	mov	spd, -0.5
+	do	120
+		mdir	50
+		wait   1
+	loop
+	mov	vroty,7
+	do	0
+		mdir	-30
+		add	spd, 0.2
+		wait   1
+	loop
+	stop
+
+//--------------------------------------
+// 弾発射用
+//--------------------------------------
+x_fenemy02f:
+	mov	attr,EA_CHILD|EA_FAR
+	mov	sattr,SA_ROT|SA_QTN
+	mov	x,0
+	mov	y,0
+	mov	z,0
+
+	//		type,   x,   y, spd, dir,way,vdir,acc, attr
+	fireset	   4,   0,   16,   3,   0,  1, 0, 32, 0
+
+	do	 0
+		await	80
+		
+		fire
+		se	wav_shot2
+	loop
+	
+
+//--------------------------------------
+// 破壊
+//--------------------------------------
+x_fenemy02d:
+	addsc	50
+	jp	x_fenemy02d_common
+
+x_fenemy02d_common:
+	expl	1
+	
+	mov	vroty, 47
+	mov	vrotx, -30
+	mov	vz,0
+
+	expl	0
+	expl	1
+	nse	"explode8"
+	beat
+	fireobj	money_r
+	fireobj	chip_f
+
+	del
+
+      #fname boss2_ringlaser.scp
+//--------------------------------------
+// リング状の火炎放射
+//--------------------------------------
+
+//=====================================
+// 移動体：固定方向へ発射
+// fwrk0 = 発射方向
+// spd = 速度
+//=====================================
+ringlaser_fix:
+boss2_ringlaser_fix:
+	mov	x,0
+	mov	y,-70
+	mov	z,0
+	
+	call	boss2ringlaser_sub
+
+	yaw	fwrk0
+	
+	call boss2ringlaserlaunch_sub
+
+	wait	180
+	and	attr,~EA_FAR
+	stop
+
+//=====================================
+// 移動体：自機狙い
+// fwrk0 = 相対向き
+//=====================================
+boss2_8f4:
+	mov	x,0
+	mov	y,-70
+	mov	z,110
+	jp	ringlaser_aim_common
+	
+ringlaser_aim:
+	mov	x,0
+	mov	y,50
+	mov	z,0
+
+ringlaser_aim_common:
+	call	boss2ringlaser_sub
+
+	mdir	2048		// 狙い
+	yaw	fwrk0
+
+	call boss2ringlaserlaunch_sub
+
+	wait	180
+	and	attr,~EA_FAR
+	stop
+
+
+
+//--------------------------------------
+// 共通部  初期設定(call)
+//--------------------------------------
+boss2ringlaser_sub:
+	mov	attr,EA_CHILD|EA_FAR
+	mov	sattr,SA_ROT|SA_QTN
+	mov	hp,1
+
+	childobj	boss2_8f4roller
+	amov	spd,4
+	wait	1
+	mov	bx1,spd
+	
+	mov	spd,0
+	wait	90		// 停滞
+	
+	mov	qx,pqx
+	mov	qy,pqy
+	mov	qz,pqz
+	mov	qw,pqw
+	separate
+//	initqtn
+
+	ret
+
+//--------------------------------------
+//  射出開始 (call)
+// bx1 = 射出後最終スピード
+boss2ringlaserlaunch_sub:
+	sestop
+	movto(z,0,30,vz)
+	movto(0,bx1,30,bx2)
+	do	30
+		add	spd,bx2
+		mdir	0
+		wait	1
+	loop
+	vec
+	mov	vz,0
+	ret
+
+//--------------------------------------
+// 回転体
+//--------------------------------------
+boss2_8f4roller:
+	call	childinit
+	or	attr,EA_BULLET
+	or	sattr,SA_PRI|SA_BBD
+	mov	hp,1
+
+	mov	fwrk0,0
+	do	3
+		childobj	boss2_8f4eda
+		mov	child.fwrk0,fwrk0
+		add	fwrk0,4096/3
+	loop
+	
+	wait	1
+	
+	mov	vrotz,30
+
+	wait	80
+	nse	"7044_d_ringburner"
+	do	10
+		add	vrotz,20		/// 230
+		wait	1
+	loop
+	
+	stop
+
+//
+// 8方向に広げるための枝
+//
+boss2_8f4eda:
+	mov	x,0
+	mov	y,0
+	mov	z,0
+
+	mov	attr,EA_FAR|EA_CHILD
+	mov	sattr,SA_ROT|SA_QTN|SA_PRI|SA_BBD
+	mov	hp,1
+
+	childobj	boss2_8f4obj
+	wait	1
+	yaw	fwrk0
+	
+	stop
+
+//
+// 表示＆判定オブジェクト
+//
+boss2_8f4obj:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOP
+	mov	x,0
+	mov	y,0
+	mov	z,0
+
+	jdg	0,0,0,9,9,9
+	mov	attr,EA_FAR|EA_CHILD|EA_JUDGESHIP|EA_INV|EA_ANTISHIELD|EA_BULLET|EA_ANTIHOMING
+	mov	sattr,SA_ROT|SA_QTN|SA_PRI|SA_BBD
+	mov	hp,1
+	mov	u1,192
+	mov	u2,192+64
+	mov	v1,64
+	mov	v2,64+64
+	mov	tex,tex_expl1
+	mov	scalex,1.5
+	mov	scaley,1.5
+	mov	alphaop,BLEND_ADD
+	mov	col0,0xffffffff
+	mov	col1,col0
+	mov	col2,col0
+	mov	col3,col0
+	
+	childobj	boss2_8f4objf
+	
+	mov	vy, 15/20
+	wait	20
+	mov	vy,0
+	wait	60
+	amov	vy,2
+
+	cmp	vy,2
+	jc	boss2_8f4obj_l1
+
+	mov	vy,2
+
+boss2_8f4obj_l1:
+	wait	30
+	mov	vy,0	//.5	//0.25
+	
+	stop
+
+//
+//
+//
+boss2_8f4objf:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOP
+	call	childinit
+
+	do	0
+		mov firex,0
+		mov firey,0
+		mov firespd,3
+		mov firedir,2048
+//		explo	3,64			// 爆炎発射
+		fireobj	boss2_8f4objf_co
+		wait	2
+	loop
+
+//
+// 爆炎 残像
+//
+boss2_8f4objf_co:
+	delrend	PASS_NORMAL
+	delrend	PASS_SHADOW
+	addrend	PASS_TOPFBLEND
+	or	attr,EA_FAR
+	or	sattr,SA_BBD
+	
+	mov	scalex,3
+	mov	scaley,3
+	
+	mov	alphaop,BLEND_ADD
+	mov	vtx,328+2
+	
+	do	7
+		rnd	rotz,4096
+		wait	1
+		add vtx,1
+	loop
+	del
+	
+	
+     
