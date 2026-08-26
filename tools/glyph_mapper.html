@@ -74,12 +74,9 @@
       <button class="primary" id="save">Сохранить проект</button>
     </div>
     <div class="row" style="margin-top:5px">
-      <button id="exp">Экспорт для сборки</button>
-      <button id="expPng">Экспорт PNG</button>
-    </div>
-    <div class="row" style="margin-top:5px">
       <button id="clearAuto">Забыть автосохранение</button>
     </div>
+    <div class="hint" style="margin-top:5px">Файл проекта — единственное, что нужно для сборки: в нём и разметка, и атлас.</div>
     <div class="hint" id="autosaveNote" style="margin-top:5px">автосохранение ждёт первых правок</div>
   </fieldset>
 
@@ -868,32 +865,6 @@ function download(name, text) {
 }
 function saveProject() { download((fontName || 'font') + '_project.json', projectJSON()); }
 $('save').onclick = saveProject;
-$('exp').onclick = () => {
-  if (!baselineUnits) { alert('baseline_units = 0.\nЗагрузите таблицу шрифта или впишите значение — иначе все top будут неверны.'); return; }
-  const out = { font: fontName, atlas_png: atlasName,
-                atlas_size: img ? [img.width, img.height] : null,
-                scale, baseline_units: baselineUnits,
-                glyphs: glyphs.map(g => ({
-                  ch: g.ch, code: g.code, x: g.x, y: g.y, w: g.w, h: g.h,
-                  x_units: g.x / scale, y_units: g.y / scale,
-                  w_units: g.w / scale, h_units: g.h / scale,
-                  left: g.left, top: g.top, advance: g.adv,
-                  baseline_px: baseOf(g), is_new: !!g.isNew })) };
-  const off = out.glyphs.filter(g => [g.x_units, g.y_units, g.w_units, g.h_units]
-                                     .some(v => v % 1 !== 0));
-  if (off.length) { alert('Не по сетке: ' + off.map(g => g.ch).join(' ') + '\nЭкспорт остановлен.'); return; }
-  download((fontName || 'font') + '_glyphs.json', JSON.stringify(out, null, 1));
-};
-$('expPng').onclick = () => {
-  if (!img) return;
-  const c = document.createElement('canvas');
-  c.width = img.width; c.height = img.height;
-  c.getContext('2d').drawImage(img, 0, 0);
-  c.toBlob(b => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(b); a.download = (fontName || 'atlas') + '.png'; a.click();
-  });
-};
 
 /* ---------- view ---------- */
 function fit() {
