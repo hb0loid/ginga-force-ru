@@ -43,6 +43,14 @@
 <div id="side">
   <h1>Glyph Mapper</h1>
   <div id="status">атлас не загружен</div>
+  <div id="restoreBar" style="display:none; border:1px solid #7a5a1e; background:#2a2313;
+       border-radius:6px; padding:7px 8px; font-size:12px">
+    <div id="restoreWhen" style="color:#ffd27a; margin-bottom:5px"></div>
+    <div class="row">
+      <button id="restoreYes">Восстановить</button>
+      <button id="restoreNo">Отбросить</button>
+    </div>
+  </div>
 
   <fieldset>
     <legend>Файлы</legend>
@@ -716,6 +724,7 @@ $('fjson').onchange = e => {
   }).catch(err => alert('Не читается JSON: ' + err.message));
 };
 function applyProject(j, then) {
+  const rb = $('restoreBar'); if (rb) rb.style.display = 'none';
   fontName = j.font || fontName; scale = j.scale || 3;
   baselineUnits = j.baseline_units || 0; atlasName = j.atlas_png || atlasName;
   glyphs = j.glyphs || []; sel = -1; undoStack = []; redoStack = [];
@@ -758,16 +767,32 @@ function markSaved(msg) {
   const el = $('autosaveNote');
   if (el) { el.textContent = msg + ' · ' + new Date().toLocaleTimeString(); }
 }
-function restoreAutosave() {
+/* Never apply the autosave on its own. Doing that silently reinstated a stale
+   project over a freshly loaded one, and saving afterwards wrote the stale
+   version back to disk. Offer it instead, and let the choice be explicit. */
+function offerAutosave() {
   let t = null;
   try { t = localStorage.getItem(AKEY); } catch (e) { return false; }
   if (!t) return false;
-  try {
-    const j = JSON.parse(t);
-    if (!j.glyphs || !j.glyphs.length) return false;
+  let j;
+  try { j = JSON.parse(t); } catch (e) { return false; }
+  if (!j.glyphs || !j.glyphs.length) return false;
+
+  const cyr = j.glyphs.filter(g => g.isNew).length;
+  $('restoreWhen').textContent =
+    'Есть автосохранение: ' + (j.font || 'шрифт') + ', размечено ' + cyr + ' букв. ' +
+    'Оно НЕ загружено — откройте файл проекта или восстановите вручную.';
+  $('restoreBar').style.display = '';
+  $('restoreYes').onclick = () => {
+    $('restoreBar').style.display = 'none';
     applyProject(j, () => markSaved('восстановлено из автосохранения'));
-    return true;
-  } catch (e) { return false; }
+  };
+  $('restoreNo').onclick = () => {
+    $('restoreBar').style.display = 'none';
+    try { localStorage.removeItem(AKEY); } catch (e) {}
+    markSaved('автосохранение отброшено');
+  };
+  return true;
 }
 function download(name, text) {
   const b = new Blob([text], { type:'application/json' });
@@ -852,5 +877,5 @@ $('clearAuto').onclick = () => {
 $('pvText').addEventListener('input', drawPreview);
 $('pvZoom').addEventListener('change', drawPreview);
 buildAlphabet(); resize(); updateStatus(); drawPreview();
-if (!restoreAutosave()) markSaved('автосохранение ждёт первых правок');
+if (!offerAutosave()) markSaved('автосохранение ждёт первых правок');
 </script>
