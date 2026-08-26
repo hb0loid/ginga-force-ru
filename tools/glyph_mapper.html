@@ -136,7 +136,7 @@
       <button id="delBtn">Удалить</button>
     </div>
     <div class="hint" style="margin-top:5px">
-      x/y/w/h — пиксели атласа. left/top/adv — единицы SFF, как в игре.
+      x/y/w/h — пиксели атласа. left/top/adv — единицы SFF, как в игре. <b>left</b> можно делать отрицательным — буква поджимается влево, как A V W X Y в оригинале.
     </div>
   </fieldset>
 
@@ -200,6 +200,9 @@ function snapGlyph(g) {
   g.w = Math.max(scale, q(g.w)); g.h = Math.max(scale, q(g.h));
   return g;
 }
+/* left is signed in this format -- 34 shipped glyphs store 65535 for -1,
+   which is how A V W X Y tuck under the previous letter. */
+const sgnUnit = v => (v > 32767 ? v - 65536 : v);
 const baseOf = g => g.y + (baselineUnits - g.top) * scale;
 /* `top` is unsigned in this format -- all 211 shipped glyphs sit in 0..34 --
    so a glyph can carry at most `baselineUnits` units of ink above its own
@@ -265,7 +268,7 @@ function fillProps() {
   if (!g) { ids.forEach(i => $(i).value = ''); $('pbase').textContent = ''; return; }
   $('pch').value = g.ch; $('pcode').value = 'U+' + g.code.toString(16).toUpperCase().padStart(4,'0');
   $('px').value = g.x; $('py').value = g.y; $('pw').value = g.w; $('ph').value = g.h;
-  $('pleft').value = g.left; $('ptop').value = g.top; $('padv').value = g.adv;
+  $('pleft').value = sgnUnit(g.left); $('ptop').value = g.top; $('padv').value = g.adv;
   const bl = baseOf(g), tail = g.y + g.h - bl;
   const above = bl - g.y;
   if (g.clamped || above > maxAbovePx()) {
@@ -448,8 +451,6 @@ function detectRow(x0, y0, x1, y1) {
    Spacing is `advance`, not the box width, so the only honest way to judge it
    is to lay a line out the way the engine does: draw the glyph at the pen
    position offset by `left`, then move the pen on by `advance`. */
-const sgnUnit = v => (v > 32767 ? v - 65536 : v);
-
 function drawPreview() {
   const c = $('pv'); if (!c) return;
   const g2 = c.getContext('2d');

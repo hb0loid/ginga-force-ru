@@ -65,9 +65,12 @@ def main():
     if not base_units:
         raise SystemExit('baseline_units is 0 -- every top would be wrong')
 
-    drawn = [g for g in proj['glyphs'] if g.get('isNew') or g.get('is_new')]
+    # Select by codepoint, not by the isNew flag: the flag is editor bookkeeping
+    # and has been observed cleared on a round trip, while the Cyrillic block is
+    # unambiguous and cannot be lost.
+    drawn = [g for g in proj['glyphs'] if 0x0400 <= g['code'] <= 0x052F]
     if not drawn:
-        raise SystemExit('project contains no new glyphs')
+        raise SystemExit('project contains no Cyrillic glyphs')
 
     off = [g['ch'] for g in drawn if any(g[k] % scale for k in ('x', 'y', 'w', 'h'))]
     if off:
