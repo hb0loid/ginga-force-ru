@@ -55,6 +55,17 @@
   <fieldset>
     <legend>Файлы</legend>
     <div class="row">
+      <label class="btn">Папка atlases<input type="file" id="fdir" webkitdirectory directory multiple hidden></label>
+      <select id="fontPick" style="flex:1; min-width:120px; background:#0c1016; color:#e2e8f2;
+              border:1px solid #2b3648; border-radius:4px; padding:4px; font:inherit">
+        <option value="">— шрифт —</option>
+      </select>
+    </div>
+    <div class="hint" style="margin-top:4px">
+      Укажите папку <b>buildor_usertlases</b> один раз — дальше шрифт
+      выбирается списком, атлас и таблица подтянутся вместе.
+    </div>
+    <div class="row" style="margin-top:5px">
       <label class="btn">Атлас PNG<input type="file" id="fimg" accept="image/*" hidden></label>
       <label class="btn">Таблица JSON<input type="file" id="fjson" accept=".json" hidden></label>
     </div>
@@ -704,6 +715,59 @@ function setAtlas(dataURL, name, done) {
   i.onerror = () => alert('Не удалось прочитать атлас');
   i.src = dataURL;
 }
+/* One folder pick gives the page every font, so switching between the 17 is a
+   dropdown rather than two file dialogs each time. A font is only offered when
+   BOTH its atlas and its coordinate table are present -- loading one without
+   the other is what left baseline_units at 0 and broke every `top`. */
+let fontFiles = {};
+
+$('fdir').onchange = e => {
+  fontFiles = {};
+  for (const f of e.target.files) {
+    const m = f.name.match(/^(.+)\.(png|json)$/i);
+    if (!m || m[1].startsWith('_')) continue;
+    (fontFiles[m[1]] = fontFiles[m[1]] || {})[m[2].toLowerCase()] = f;
+  }
+  const sel = $('fontPick');
+  sel.innerHTML = '<option value="">— шрифт —</option>';
+  let n = 0;
+  for (const name of Object.keys(fontFiles).sort()) {
+    const r = fontFiles[name];
+    if (!r.png || !r.json) continue;
+    const o = document.createElement('option');
+    o.value = name; o.textContent = name; sel.appendChild(o); n++;
+  }
+  markSaved(n ? ('в папке ' + n + ' шрифтов — выберите в списке')
+              : 'в папке нет пар PNG+JSON');
+};
+
+$('fontPick').onchange = async () => {
+  const name = $('fontPick').value;
+  if (!name || !fontFiles[name]) return;
+  const rec = fontFiles[name];
+  let table;
+  try { table = JSON.parse(await rec.json.text()); }
+  catch (err) { alert('Таблица не читается: ' + err.message); return; }
+
+  fontName = table.font || name;
+  scale = table.scale || 3;
+  baselineUnits = table.baseline_units || 0;
+  glyphs = (table.glyphs || []).map(g => ({
+    ch: g.ch, code: g.code, x: g.x, y: g.y, w: g.w, h: g.h,
+    left: g.left, top: g.top, adv: g.advance != null ? g.advance : g.adv,
+    isNew: false }));
+  sel = -1; undoStack = []; redoStack = [];
+
+  const url = await new Promise(res => {
+    const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(rec.png); });
+  setAtlas(url, rec.png.name, () => {
+    fit();
+    // that font may already have work saved under its own key
+    if (!offerAutosave()) markSaved('загружен ' + fontName +
+        ' (baseline ' + baselineUnits + ', ' + glyphs.length + ' глифов)');
+  });
+};
+
 $('fimg').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader();
@@ -752,14 +816,15 @@ function projectJSON(withAtlas = true) {
 }
 
 /* ---------- autosave: a page reload must not cost work ---------- */
-const AKEY = 'gingaGlyphMapper';
+const AKEY_BASE = 'gingaGlyphMapper';
+const akey = () => AKEY_BASE + ':' + (fontName || 'unknown');
 let saveTimer = null;
 function autosave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    try { localStorage.setItem(AKEY, projectJSON(true)); markSaved('сохранено'); }
+    try { localStorage.setItem(akey(), projectJSON(true)); markSaved('сохранено'); }
     catch (err) {
-      try { localStorage.setItem(AKEY, projectJSON(false)); markSaved('сохранено без атласа (слишком большой)'); }
+      try { localStorage.setItem(akey(), projectJSON(false)); markSaved('сохранено без атласа (слишком большой)'); }
       catch (e2) { markSaved('автосохранение недоступно'); }
     }
   }, 600);
@@ -773,7 +838,7 @@ function markSaved(msg) {
    version back to disk. Offer it instead, and let the choice be explicit. */
 function offerAutosave() {
   let t = null;
-  try { t = localStorage.getItem(AKEY); } catch (e) { return false; }
+  try { t = localStorage.getItem(akey()); } catch (e) { return false; }
   if (!t) return false;
   let j;
   try { j = JSON.parse(t); } catch (e) { return false; }
@@ -790,7 +855,7 @@ function offerAutosave() {
   };
   $('restoreNo').onclick = () => {
     $('restoreBar').style.display = 'none';
-    try { localStorage.removeItem(AKEY); } catch (e) {}
+    try { localStorage.removeItem(akey()); } catch (e) {}
     markSaved('автосохранение отброшено');
   };
   return true;
@@ -871,7 +936,7 @@ $('tglBl').onclick   = e => { showBl   = !showBl;   e.target.classList.toggle('o
 
 $('clearAuto').onclick = () => {
   if (!confirm('Забыть автосохранение в этом браузере?')) return;
-  try { localStorage.removeItem(AKEY); } catch (e) {}
+  try { localStorage.removeItem(akey()); } catch (e) {}
   markSaved('автосохранение очищено');
 };
 
