@@ -2551,7 +2551,7 @@
    "y": 1200,
    "w": 51,
    "h": 81,
-   "left": 0,
+   "left": -1,
    "top": 8,
    "adv": 17,
    "isNew": false
@@ -2563,7 +2563,7 @@
    "y": 1200,
    "w": 45,
    "h": 63,
-   "left": 0,
+   "left": -1,
    "top": 8,
    "adv": 16,
    "isNew": false
@@ -2589,7 +2589,7 @@
    "h": 63,
    "left": 0,
    "top": 8,
-   "adv": 12,
+   "adv": 13,
    "isNew": false
   },
   {
@@ -2601,7 +2601,7 @@
    "h": 63,
    "left": 0,
    "top": 8,
-   "adv": 10,
+   "adv": 11,
    "isNew": false
   },
   {
@@ -2685,7 +2685,7 @@
    "h": 63,
    "left": 0,
    "top": 8,
-   "adv": 14,
+   "adv": 13,
    "isNew": false
   },
   {
@@ -2745,7 +2745,7 @@
    "h": 63,
    "left": 0,
    "top": 8,
-   "adv": 14,
+   "adv": 15,
    "isNew": false
   },
   {
@@ -2757,7 +2757,7 @@
    "h": 63,
    "left": 0,
    "top": 8,
-   "adv": 12,
+   "adv": 13,
    "isNew": false
   },
   {
@@ -2803,7 +2803,7 @@
    "y": 1281,
    "w": 48,
    "h": 63,
-   "left": 0,
+   "left": -1,
    "top": 8,
    "adv": 17,
    "isNew": false
@@ -2841,7 +2841,7 @@
    "h": 63,
    "left": -1,
    "top": 8,
-   "adv": 13,
+   "adv": 14,
    "isNew": false
   },
   {
@@ -3198,13 +3198,14 @@
    "ch": "ф",
    "code": 1092,
    "x": 0,
-   "y": 1425,
+   "y": 1428,
    "w": 45,
-   "h": 87,
+   "h": 84,
    "left": 0,
-   "top": 6,
+   "top": 7,
    "adv": 16,
-   "isNew": false
+   "isNew": false,
+   "clamped": false
   },
   {
    "ch": "х",

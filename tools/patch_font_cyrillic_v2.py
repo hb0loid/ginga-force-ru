@@ -88,9 +88,12 @@ def plan(glyphs, chars, use_lower_ascii, scale, font_path):
     donors = []
     if use_lower_ascii:
         donors += [by_code[c] for c in range(ord('a'), ord('z') + 1) if c in by_code]
+    # Any non-ASCII record is fair game: accented Latin, fractions, ©, ®, †, ‰
+    # and friends never appear in Russian or English UI text here. Requiring a
+    # letter used to shrink the pool below what the compact fonts need, which
+    # is what pushed the old code into eating lowercase ASCII instead.
     donors += [g for g in glyphs
                if g.code > 0x7e and g.w > 0 and g.h > 0
-               and (use_lower_ascii or chr(g.code).isalpha())
                and not (0x0400 <= g.code <= 0x052f)]
     donors = list(dict.fromkeys(donors))
 
@@ -255,8 +258,15 @@ def main():
         sff_path, dds_path = a.source_dir / sff_name, a.source_dir / dds_name
         _, glyphs = parse_sff(sff_path)
         non_ascii = [g for g in glyphs if g.code > 0x7e and g.w > 0 and g.h > 0]
+        # Compare the spare records against what will actually be placed, not
+        # against the full alphabet. The compact fonts hold 40 spare non-ASCII
+        # records and need 33 uppercase, yet the old test measured 40 against 66
+        # and went hunting for lowercase ASCII to make up an imaginary shortfall.
+        # That cost them b d g h j k p q t y -- "Samples" rendered as "Sam?les".
         if len(non_ascii) >= len(RUSSIAN_ALPHABET):
             chars, use_lower_ascii = RUSSIAN_ALPHABET, False
+        elif len(non_ascii) >= 33:
+            chars, use_lower_ascii = RUSSIAN_ALPHABET[:33], False
         elif len(non_ascii) + 26 >= 33:
             chars, use_lower_ascii = RUSSIAN_ALPHABET[:33], True
         else:

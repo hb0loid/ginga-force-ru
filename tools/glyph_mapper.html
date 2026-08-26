@@ -90,38 +90,6 @@
       <button id="rowMode">Режим: одна буква</button>
       <label class="hint">зазор <input type="number" id="minGap" value="3" min="1" max="30" style="width:52px"></label>
     </div>
-    <div class="hint" style="margin-top:5px">
-      В режиме ряда обведите целую строку букв — инструмент сам найдёт каждую,
-      расставит их по алфавиту от выбранной буквы и вычислит базовую линию
-      по большинству. Хвосты <b>Д Ц Щ р у ф</b> учтутся сами.
-      Если буквы слиплись или распались — поменяйте зазор и обведите заново.
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Базовая линия ряда</legend>
-    <div class="row">
-      <input type="number" id="guideVal" style="width:80px" placeholder="y, px">
-      <button id="guideHere">по низу выделенного</button>
-      <button id="guideOff">убрать</button>
-    </div>
-    <div class="row" style="margin-top:6px">
-      <label class="hint">baseline_units шрифта
-        <input type="number" id="blUnits" style="width:60px"></label>
-    </div>
-    <div class="row" style="margin-top:6px">
-      <label><input type="checkbox" id="autobase" checked> базовая = низ рамки</label>
-    </div>
-    <div class="hint" style="margin-top:5px">
-      Пока галка стоит, синяя линия сама держится низа рамки и ходит за ней.
-      Для букв с хвостом — <b>Д Ц Щ р у ф</b> — снимите галку и опустите рамку
-      ниже линии ряда, либо поставьте зелёную направляющую и рисуйте от неё.
-    </div>
-    <div class="hint" style="margin-top:5px; color:#ffb84d">
-      Шаг сетки — <span id="gridNote">3</span> px: в SFF координаты хранятся
-      в единицах. Промежуточных значений <b>top</b> не бывает. Нужен сдвиг на
-      1–2 px — двигайте не рамку, а сам рисунок внутри неё.
-    </div>
   </fieldset>
 
   <fieldset>
@@ -143,9 +111,6 @@
       <button id="trimTop">Подрезать сверху</button>
       <button id="delBtn">Удалить</button>
     </div>
-    <div class="hint" style="margin-top:5px">
-      x/y/w/h — пиксели атласа. left/top/adv — единицы SFF, как в игре. <b>left</b> можно делать отрицательным — буква поджимается влево, как A V W X Y в оригинале.
-    </div>
   </fieldset>
 
   <fieldset>
@@ -158,18 +123,6 @@
     </div>
   </fieldset>
 
-  <fieldset>
-    <legend>Горячие клавиши</legend>
-    <div class="hint">
-      <kbd>СКМ</kbd> или <kbd>Space</kbd> — панорама · <kbd>колесо</kbd> — масштаб<br>
-      <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> — отменить / вернуть<br>
-      <kbd>←↑→↓</kbd> — сдвиг на 1px, с <kbd>Shift</kbd> — на 10<br>
-      <kbd>Alt</kbd>+<kbd>←↑→↓</kbd> — изменить размер<br>
-      <kbd>Del</kbd> — удалить · <kbd>Esc</kbd> — снять выделение<br>
-      <kbd>Ctrl</kbd>+<kbd>S</kbd> — сохранить проект · <kbd>F</kbd> — сжать по краям<br><kbd>G</kbd> — направляющую по низу выделенного<br>
-      <kbd>Tab</kbd> — следующая неразмеченная буква<br><span style="color:#7fd8a0">работают и на русской раскладке</span>
-    </div>
-  </fieldset>
 </div>
 
 <div id="stage">
@@ -229,6 +182,10 @@ let undoStack = [], redoStack = [];
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const stage = document.getElementById('stage'), statusEl = document.getElementById('status');
 const $ = id => document.getElementById(id);
+/* Some panels were removed from the UI; the logic behind them still runs, so
+   every access to an optional control goes through these. */
+const setVal = (id, v) => { const e = $(id); if (e) e.value = v; };
+const chk = (id, dflt) => { const e = $(id); return e ? e.checked : dflt; };
 
 /* ---------- history ---------- */
 function snapshot() { return JSON.stringify(glyphs); }
@@ -448,7 +405,7 @@ function detectRow(x0, y0, x1, y1) {
     glyphs.push(g); placed++;
   }
   const suspect = boxes.filter(b => b.bleed).length;
-  guideY = base; $('guideVal').value = base;
+  guideY = base; setVal('guideVal', base);
   pending = CHARS[i % CHARS.length];
   sel = -1; refresh();
   return 'найдено ' + placed + ', базовая y=' + base +
@@ -531,7 +488,7 @@ addEventListener('mousemove', e => {
   const p = toImg(e);
   if (drag.mode === 'new') { drag.x1 = p.x; drag.y1 = p.y; draw(); return; }
   if (drag.mode === 'guide') {
-    guideY = Math.round(p.y); $('guideVal').value = guideY; draw(); return;
+    guideY = Math.round(p.y); setVal('guideVal', guideY); draw(); return;
   }
   if (drag.mode === 'gbase') {
     const gg = glyphs[sel];
@@ -551,7 +508,7 @@ addEventListener('mousemove', e => {
     g.w = Math.max(1, Math.abs(x1 - x0)); g.h = Math.max(1, Math.abs(y1 - y0));
   }
   snapGlyph(g);
-  if ($('autobase').checked) setBaseline(g, g.y + g.h);
+  if (chk('autobase', true)) setBaseline(g, g.y + g.h);
   fillProps(); draw();
 });
 addEventListener('mouseup', () => {
@@ -619,7 +576,7 @@ for (const [id, key] of [['px','x'],['py','y'],['pw','w'],['ph','h'],['pleft','l
     g[key] = parseInt($(id).value || 0, 10);
     if ('xywh'.includes(key)) {
       snapGlyph(g);
-      if ($('autobase').checked) setBaseline(g, g.y + g.h);
+      if (chk('autobase', true)) setBaseline(g, g.y + g.h);
     }
     fillProps(); draw(); drawPreview();
   });
@@ -639,7 +596,7 @@ $('snapBtn').onclick = () => {
   g.x = rx; g.y = ry;
   g.w = Math.max(scale, Math.ceil((s.x + s.w - rx) / scale) * scale);
   g.h = Math.max(scale, Math.ceil((s.y + s.h - ry) / scale) * scale);
-  if ($('autobase').checked) setBaseline(g, g.y + g.h);
+  if (chk('autobase', true)) setBaseline(g, g.y + g.h);
   refresh();
 };
 /* When a box reaches more than `baselineUnits` above its baseline the format
@@ -680,7 +637,6 @@ addEventListener('keydown', e => {
   }
   if (e.key === 'Delete' || e.key === 'Backspace') { $('delBtn').onclick(); return; }
   if (e.code === 'KeyF') { $('snapBtn').onclick(); return; }
-  if (e.code === 'KeyG') { $('guideHere').onclick(); return; }
   const d = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] }[e.key];
   if (d && sel >= 0) {
     e.preventDefault(); pushUndo();
@@ -689,7 +645,7 @@ addEventListener('keydown', e => {
     if (e.altKey) { g.w = Math.max(scale, g.w + d[0]*n); g.h = Math.max(scale, g.h + d[1]*n); }
     else { g.x += d[0]*n; g.y += d[1]*n; }
     snapGlyph(g);
-    if ($('autobase').checked) setBaseline(g, g.y + g.h);
+    if (chk('autobase', true)) setBaseline(g, g.y + g.h);
     fillProps(); draw();
   }
 });
@@ -873,30 +829,6 @@ function fit() {
   panX = (cv.width - img.width * zoom) / 2; panY = (cv.height - img.height * zoom) / 2;
   draw();
 }
-$('blUnits').addEventListener('change', () => {
-  pushUndo();
-  baselineUnits = Math.max(0, parseInt($('blUnits').value || 0, 10));
-  refresh();
-});
-
-$('guideVal').addEventListener('change', () => {
-  const v = $('guideVal').value.trim();
-  guideY = v === '' ? null : parseInt(v, 10);
-  draw();
-});
-$('guideHere').onclick = () => {
-  if (sel < 0) { alert('Сначала выделите глиф'); return; }
-  const g = glyphs[sel];
-  guideY = g.y + (baselineUnits - g.top) * scale;
-  $('guideVal').value = guideY; draw();
-};
-$('guideOff').onclick = () => { guideY = null; $('guideVal').value = ''; draw(); };
-
-$('rowMode').onclick = e => {
-  rowMode = !rowMode;
-  e.target.textContent = rowMode ? 'Режим: целый ряд' : 'Режим: одна буква';
-  e.target.classList.toggle('on', rowMode);
-};
 
 $('zin').onclick = () => { zoom = Math.min(40, zoom * 1.25); draw(); };
 $('zout').onclick = () => { zoom = Math.max(.1, zoom / 1.25); draw(); };
