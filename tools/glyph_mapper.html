@@ -28,6 +28,13 @@
   .grid2 label { color:#8593a8; font-size:11.5px; }
   input[type=number], input[type=text] { width:100%; background:#0c1016; color:#e2e8f2;
       border:1px solid #2b3648; border-radius:4px; padding:3px 5px; font:inherit; }
+  #pvbox { position:absolute; left:0; right:0; bottom:0; background:#0e131b;
+           border-top:1px solid #26303f; padding:6px 8px; display:flex;
+           flex-direction:column; gap:5px; }
+  #pvbox .hint { display:inline-flex; align-items:center; gap:4px; }
+  #pvText { background:#0c1016; color:#e2e8f2; border:1px solid #2b3648;
+            border-radius:4px; padding:4px 6px; font:inherit; }
+  #pv { position:static; width:100%; height:120px; background:#171d27; border-radius:4px; }
   #status { color:#8593a8; font-size:11.5px; min-height:1.4em; }
   kbd { background:#1d2634; border:1px solid #33415a; border-bottom-width:2px; border-radius:3px;
         padding:0 4px; font:11px ui-monospace,Consolas,monospace; }
@@ -149,7 +156,15 @@
   </fieldset>
 </div>
 
-<div id="stage"><canvas id="cv"></canvas></div>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="pvbox">
+    <input type="text" id="pvText" value="ГАЛЕРЕЯ СЮЖЕТ Начать режим">
+    <label class="hint">масштаб <input type="number" id="pvZoom" value="100" min="20" max="400" step="10" style="width:56px"></label>
+    <span class="hint" id="pvInfo"></span>
+    <canvas id="pv"></canvas>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -204,7 +219,7 @@ function redo() { if (!redoStack.length) return; undoStack.push(snapshot()); gly
 
 /* ---------- helpers ---------- */
 const has = ch => glyphs.some(g => g.ch === ch);
-function refresh() { buildAlphabet(); fillProps(); draw(); updateStatus(); autosave(); }
+function refresh() { buildAlphabet(); fillProps(); draw(); updateStatus(); drawPreview(); autosave(); }
 function updateStatus() {
   const gn = $('gridNote'); if (gn) gn.textContent = scale;
   const bu = $('blUnits'); if (bu && document.activeElement !== bu) bu.value = baselineUnits;
@@ -421,6 +436,51 @@ function detectRow(x0, y0, x1, y1) {
          (suspect ? '  ⚠ ' + suspect + ' упёрлись в край рамки — проверьте' : '');
 }
 
+/* ---------- live text preview ----------
+   Spacing is `advance`, not the box width, so the only honest way to judge it
+   is to lay a line out the way the engine does: draw the glyph at the pen
+   position offset by `left`, then move the pen on by `advance`. */
+const sgnUnit = v => (v > 32767 ? v - 65536 : v);
+
+function drawPreview() {
+  const c = $('pv'); if (!c) return;
+  const g2 = c.getContext('2d');
+  const cssW = c.clientWidth || 600, cssH = c.clientHeight || 120;
+  c.width = cssW; c.height = cssH;
+  g2.imageSmoothingEnabled = false;
+  g2.fillStyle = '#171d27'; g2.fillRect(0, 0, cssW, cssH);
+  if (!img || !baselineUnits) { $('pvInfo').textContent = 'нужен атлас и baseline_units'; return; }
+
+  const txt = $('pvText').value;
+  const k = (parseInt($('pvZoom').value || 100, 10) / 100) / scale;
+  const byCh = {}; for (const g of glyphs) byCh[g.ch] = g;
+
+  let pen = 0, miss = 0;
+  for (const ch of txt) {
+    if (ch === ' ') { pen += 8 * scale; continue; }
+    const g = byCh[ch];
+    if (!g) { miss++; pen += 8 * scale; continue; }
+    pen += g.adv * scale;
+  }
+  const baseY = 14 + baselineUnits * scale * k;
+
+  pen = 0;
+  for (const ch of txt) {
+    if (ch === ' ') { pen += 8 * scale; continue; }
+    const g = byCh[ch];
+    if (!g) { pen += 8 * scale; continue; }
+    const dx = (pen + sgnUnit(g.left) * scale) * k;
+    const dy = 14 + g.top * scale * k;
+    g2.drawImage(img, g.x, g.y, g.w, g.h, dx, dy, g.w * k, g.h * k);
+    pen += g.adv * scale;
+  }
+  // the line the letters are supposed to stand on
+  g2.strokeStyle = 'rgba(0,200,255,.45)'; g2.beginPath();
+  g2.moveTo(0, baseY + .5); g2.lineTo(cssW, baseY + .5); g2.stroke();
+  $('pvInfo').textContent = 'ширина ' + Math.round(pen * k) + ' px' +
+    (miss ? '  ·  нет глифа для ' + miss + ' символов' : '');
+}
+
 /* ---------- mouse ---------- */
 cv.addEventListener('mousedown', e => {
   if (!img) return;
@@ -544,7 +604,7 @@ for (const [id, key] of [['px','x'],['py','y'],['pw','w'],['ph','h'],['pleft','l
       snapGlyph(g);
       if ($('autobase').checked) setBaseline(g, g.y + g.h);
     }
-    fillProps(); draw();
+    fillProps(); draw(); drawPreview();
   });
 }
 $('pch').addEventListener('change', () => {
@@ -789,6 +849,8 @@ $('clearAuto').onclick = () => {
   markSaved('автосохранение очищено');
 };
 
-buildAlphabet(); resize(); updateStatus();
+$('pvText').addEventListener('input', drawPreview);
+$('pvZoom').addEventListener('change', drawPreview);
+buildAlphabet(); resize(); updateStatus(); drawPreview();
 if (!restoreAutosave()) markSaved('автосохранение ждёт первых правок');
 </script>
