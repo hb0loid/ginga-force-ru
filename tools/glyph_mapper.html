@@ -62,8 +62,8 @@
       </select>
     </div>
     <div class="hint" style="margin-top:4px">
-      Укажите папку <b>buildor_usertlases</b> один раз — дальше шрифт
-      выбирается списком, атлас и таблица подтянутся вместе.
+      Укажите папку <b>fonts</b> один раз. Шрифты со <b>★</b> — те, где уже есть
+      ваша сохранённая работа: они откроются вместе с вашими буквами.
     </div>
     <div class="row" style="margin-top:5px">
       <label class="btn">Атлас PNG<input type="file" id="fimg" accept="image/*" hidden></label>
@@ -677,31 +677,49 @@ let fontFiles = {};
 $('fdir').onchange = e => {
   fontFiles = {};
   for (const f of e.target.files) {
+    const rel = f.webkitRelativePath || f.name;
     const m = f.name.match(/^(.+)\.(png|json)$/i);
     if (!m || m[1].startsWith('_')) continue;
-    (fontFiles[m[1]] = fontFiles[m[1]] || {})[m[2].toLowerCase()] = f;
+    const name = m[1], ext = m[2].toLowerCase();
+    const rec = (fontFiles[name] = fontFiles[name] || {});
+    // A file under projects/ is saved work; anything else is the clean source.
+    if (/\/projects\//i.test(rel) && ext === 'json') rec.project = f;
+    else rec[ext] = f;
   }
   const sel = $('fontPick');
   sel.innerHTML = '<option value="">— шрифт —</option>';
-  let n = 0;
+  let n = 0, withWork = 0;
   for (const name of Object.keys(fontFiles).sort()) {
     const r = fontFiles[name];
-    if (!r.png || !r.json) continue;
+    if (!r.project && !(r.png && r.json)) continue;
     const o = document.createElement('option');
-    o.value = name; o.textContent = name; sel.appendChild(o); n++;
+    o.value = name;
+    o.textContent = r.project ? ('★ ' + name + ' — ваша работа') : name;
+    sel.appendChild(o); n++;
+    if (r.project) withWork++;
   }
-  markSaved(n ? ('в папке ' + n + ' шрифтов — выберите в списке')
-              : 'в папке нет пар PNG+JSON');
+  markSaved(n ? ('шрифтов ' + n + (withWork ? ', со звёздочкой ваша работа: ' + withWork : ''))
+              : 'в папке нет ни атласов, ни проектов');
 };
 
 $('fontPick').onchange = async () => {
   const name = $('fontPick').value;
   if (!name || !fontFiles[name]) return;
   const rec = fontFiles[name];
+
+  // Saved work wins over the clean source -- that is what "my font" means.
+  if (rec.project) {
+    try {
+      const j = JSON.parse(await rec.project.text());
+      applyProject(j, () => markSaved('открыт проект ' + (j.font || name) +
+        ', размечено ' + j.glyphs.filter(g => 0x400 <= g.code && g.code <= 0x52F).length + ' букв'));
+      return;
+    } catch (err) { alert('Проект не читается: ' + err.message); return; }
+  }
+
   let table;
   try { table = JSON.parse(await rec.json.text()); }
   catch (err) { alert('Таблица не читается: ' + err.message); return; }
-
   fontName = table.font || name;
   scale = table.scale || 3;
   baselineUnits = table.baseline_units || 0;
@@ -710,13 +728,11 @@ $('fontPick').onchange = async () => {
     left: g.left, top: g.top, adv: g.advance != null ? g.advance : g.adv,
     isNew: false }));
   sel = -1; undoStack = []; redoStack = [];
-
   const url = await new Promise(res => {
     const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(rec.png); });
   setAtlas(url, rec.png.name, () => {
     fit();
-    // that font may already have work saved under its own key
-    if (!offerAutosave()) markSaved('загружен ' + fontName +
+    if (!offerAutosave()) markSaved('чистый ' + fontName +
         ' (baseline ' + baselineUnits + ', ' + glyphs.length + ' глифов)');
   });
 };
@@ -747,7 +763,7 @@ function applyProject(j, then) {
   baselineUnits = j.baseline_units || 0; atlasName = j.atlas_png || atlasName;
   glyphs = j.glyphs || []; sel = -1; undoStack = []; redoStack = [];
   guideY = (j.guide_y == null) ? null : j.guide_y;
-  document.getElementById('guideVal').value = guideY == null ? '' : guideY;
+  setVal('guideVal', guideY == null ? '' : guideY);
   if (j.atlas_data) setAtlas(j.atlas_data, j.atlas_png, () => { fit(); if (then) then(); });
   else { refresh(); if (then) then(); }
 }
