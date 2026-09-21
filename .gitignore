@@ -5,3 +5,7 @@ extracted/
 textures/original/
 __pycache__/
 *.pyc
+installer/bin/
+installer/obj/
+installer/payload/
+release/
