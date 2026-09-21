@@ -34,7 +34,12 @@ $text = [regex]::Replace($text,
     ('${1}' + $creditsHash + '${2}'))
 [IO.File]::WriteAllText($program, $text, [Text.UTF8Encoding]::new($false))
 
-$out = Join-Path $Root 'release'
+python (Join-Path $Root 'tools\audit_release.py')
+if ($LASTEXITCODE) { throw 'Release audit failed.' }
+
+$out = Join-Path $Root 'release\publish'
 dotnet publish (Join-Path $Root 'installer\GingaForceRusInstaller.csproj') -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o $out
 if ($LASTEXITCODE) { throw 'EXE build failed.' }
-Write-Host "Done: $(Join-Path $out 'GingaForce-Russian-Setup.exe')"
+$release = Join-Path $Root 'release\GingaForce-Russian-Setup-v0.1.0.exe'
+Copy-Item -LiteralPath (Join-Path $out 'GingaForce-Russian-Setup.exe') -Destination $release -Force
+Write-Host "Done: $release"
