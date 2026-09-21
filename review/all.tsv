@@ -1969,18 +1969,18 @@ intro	cinema.intro.J4Opening.034	Composed by	Composed by		Композитор	J
 intro	cinema.intro.J4Opening.035	Yousuke Yasui	Yousuke Yasui			J4Opening_en-US.lua · J4OpeningBody
 intro	cinema.intro.J4Opening.036	Executive Producer	Исполнительный продюсер		Исполнительный продюсер	J4Opening_en-US.lua · J4OpeningRole
 intro	cinema.intro.J4Opening.037	Takeshi Osako	Takeshi Osako			J4Opening_en-US.lua · J4OpeningBody
-intro_song	cinema.intro.song.001	The world where the rainbow's seven fell	Сквозь семь цветов радуги мы в этот мир пришли			Песня интро · tick 23520 + 15360
-intro_song	cinema.intro.song.002	That’s the promised land at dream’s end	За гранью мечты нас ждёт обещанная земля			Песня интро · tick 38880 + 15360
-intro_song	cinema.intro.song.003	No looking back, the future we sought	Не обернувшись назад, мы к будущему шли			Песня интро · tick 54240 + 14400
-intro_song	cinema.intro.song.004	Is covered by a dark cloud of malice	Но тучи злобы скрыли свет вдали			Песня интро · tick 68640 + 15360
-intro_song	cinema.intro.song.005	In a soundless world, this voice resonates	В безмолвном мире голос наш звучит			Песня интро · tick 84000 + 16320
-intro_song	cinema.intro.song.006	Like a wish upon a star	Будто просьба, обращённая к звезде			Песня интро · tick 100320 + 14400
-intro_song	cinema.intro.song.007	Thoughts connect and become the strength to protect	Наши чувства стали силой, что нас защитит			Песня интро · tick 114720 + 16320
-intro_song	cinema.intro.song.008	And in strength, take off	Став сильнее, мы взлетаем ввысь			Песня интро · tick 131040 + 17280
-intro_song	cinema.intro.song.009	Fearless, should our bonds scatter across the galaxy	Fearless! Наши узы сияют сквозь галактику			Песня интро · tick 151200 + 15360
-intro_song	cinema.intro.song.010	Hot blade in the darkness soaring, tomorrow comes into view	Жаркий клинок рассекает тьму — и виден новый день			Песня интро · tick 166560 + 15360
-intro_song	cinema.intro.song.011	If there is hope beyond my grasp	Если надежда ждёт за протянутой рукой			Песня интро · tick 181920 + 14400
-intro_song	cinema.intro.song.012	I will follow it without hesitation	Без сомнений я пойду за ней			Песня интро · tick 196320 + 15360
+intro_song	cinema.intro.song.001	The world where the rainbow's seven fell	Через семь радуг мы летим вперёд, в незримый мир — туда, где нас... ждёт земля			Песня интро · tick 23520 + 15360
+intro_song	cinema.intro.song.002	That’s the promised land at dream’s end	За пределом грёз мы найдём с тобой обещанный нам край — он там			Песня интро · tick 38880 + 15360
+intro_song	cinema.intro.song.003	No looking back, the future we sought	Не глядя назад, мы идём вперёд, к будущим дням — туда, где свет...			Песня интро · tick 54240 + 14400
+intro_song	cinema.intro.song.004	Is covered by a dark cloud of malice	Но над землёй тучи злобы вьются и гасят весь свет			Песня интро · tick 68640 + 15360
+intro_song	cinema.intro.song.005	In a soundless world, this voice resonates	В мире без звука воля наша в голос один сольёт нас			Песня интро · tick 84000 + 16320
+intro_song	cinema.intro.song.006	Like a wish upon a star	Как к звезде летит мечта моя			Песня интро · tick 100320 + 14400
+intro_song	cinema.intro.song.007	Thoughts connect and become the strength to protect	Наши чувства слились в силу, что сможет навек сберечь нас			Песня интро · tick 114720 + 16320
+intro_song	cinema.intro.song.008	And in strength, take off	Став сильней, мы летим в небо, вперёд			Песня интро · tick 131040 + 17280
+intro_song	cinema.intro.song.009	Fearless, should our bonds scatter across the galaxy	Страха нет, наши узы сквозь тьму... нас ведут через звёзды вперёд...			Песня интро · tick 151200 + 15360
+intro_song	cinema.intro.song.010	Hot blade in the darkness soaring, tomorrow comes into view	Жаркий клин в ночи вновь... режет тьму, летит вдаль... завтра нам свет вернёт новый день...			Песня интро · tick 166560 + 15360
+intro_song	cinema.intro.song.011	If there is hope beyond my grasp	За рукой надежда нас зовёт... и тогда мы возьмём этот свет...			Песня интро · tick 181920 + 14400
+intro_song	cinema.intro.song.012	I will follow it without hesitation	Нет... сомнений, я смогу идти вперёд			Песня интро · tick 196320 + 15360
 outro	cinema.outro.J4Credits_Cast.001	CAST	РОЛИ ОЗВУЧИВАЛИ		РОЛИ ОЗВУЧИВАЛИ	J4Credits_Cast_en-US.lua
 outro	cinema.outro.J4Credits_Cast.002	Alex  	Алекс  			J4Credits_Cast_en-US.lua
 outro	cinema.outro.J4Credits_Cast.003	Daiki Abe	Daiki Abe			J4Credits_Cast_en-US.lua
