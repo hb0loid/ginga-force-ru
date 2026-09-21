@@ -13,12 +13,12 @@ cinema_sequence.ScenarioName = _T([[]])
 cinema_sequence.BaseSequenceName = _T([[..\..\J4\Cinema\J4Credits_Base_en.lua]])
 
 
--- J4ButtonSmall already contains the project's Cyrillic set and has the same
--- line height as J4EndingCreditsRole. Names remain in the factory body font.
-ROLE_FONT       = "J4ButtonSmall"
-CAST_ROLE_FONT  = "J4ButtonSmall"
+-- The edited J4EndingCreditsBody project owns the Cyrillic credits glyphs.
+-- Keep every translated credits field on that atlas across rebuilds.
+ROLE_FONT       = "J4EndingCreditsBody"
+CAST_ROLE_FONT  = "J4EndingCreditsBody"
 NAME_FONT       = "J4EndingCreditsBody"
-PARTY_FONT      = "J4ButtonSmall"
+PARTY_FONT      = "J4EndingCreditsBody"
 
 ROLE_COLOR      = Color4f(1.00, 1.00, 1.00, 1.00)
 
