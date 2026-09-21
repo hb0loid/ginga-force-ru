@@ -74,13 +74,13 @@ cinema_sequence_item = CCinemaTextCommand({layer}, {start}, {duration})
 cinema_sequence_item.LocalizationMode = CinemaTextLocalizationMode.Auto
 cinema_sequence_item.FontName = _T([[J4ShopPrice]])
 cinema_sequence_item.Name = _T([[{text}]])
-cinema_sequence_item.Position = Point2f(480.000000, {y}.000000)
+cinema_sequence_item.Position = Point2f(440.000000, {y}.000000)
 cinema_sequence_item.Pivot = Point2f(0.500000, 0.500000)
 cinema_sequence_item.Color = Color4f(1.000000, 1.000000, 1.000000, 1.000000)
 cinema_sequence_item.BlendMode = CBrush.BC_BLEND
 cinema_sequence:Add(cinema_sequence_item)
 '''.format(layer=55 + line_index, start=item['start_tick'],
-           duration=item['duration_tick'], y=44 + line_index * 52, text=line))
+           duration=item['duration_tick'], y=64 + line_index * 52, text=line))
     return ''.join(blocks)
 
 
