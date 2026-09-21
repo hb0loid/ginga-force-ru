@@ -34,6 +34,15 @@ def opening_song_rows(rows):
     return source
 
 
+def credits_song_rows(rows):
+    path = ROOT / 'translations/ru/credits_song_subtitles.tsv'
+    with path.open(encoding='utf-8', newline='') as f:
+        source = list(csv.DictReader(f, delimiter='\t'))
+    for item in source:
+        item['text'] = rows.get(item['key'], item['ru']).strip()
+    return source
+
+
 def opening_song_commands(rows):
     blocks = []
     for item in opening_song_rows(rows):
@@ -49,6 +58,29 @@ cinema_sequence_item.Color = Color4f(1.000000, 1.000000, 1.000000, 1.000000)
 cinema_sequence_item.BlendMode = CBrush.BC_BLEND
 cinema_sequence:Add(cinema_sequence_item)
 '''.format(start=item['start_tick'], duration=item['duration_tick'], text=text))
+    return ''.join(blocks)
+
+
+def credits_song_commands(rows):
+    blocks = []
+    for item in credits_song_rows(rows):
+        lines = [line.strip() for line in item['text'].replace('\\n', '\n').splitlines() if line.strip()]
+        if len(lines) > 2:
+            raise SystemExit('%s: credits subtitle has more than two lines' % item['key'])
+        for line_index, line in enumerate(lines):
+            line = line.replace(']]', '] ]')
+            blocks.append('''
+cinema_sequence_item = CCinemaTextCommand({layer}, {start}, {duration})
+cinema_sequence_item.LocalizationMode = CinemaTextLocalizationMode.Auto
+cinema_sequence_item.FontName = _T([[J4ShopPrice]])
+cinema_sequence_item.Name = _T([[{text}]])
+cinema_sequence_item.Position = Point2f(480.000000, {y}.000000)
+cinema_sequence_item.Pivot = Point2f(0.500000, 0.500000)
+cinema_sequence_item.Color = Color4f(1.000000, 1.000000, 1.000000, 1.000000)
+cinema_sequence_item.BlendMode = CBrush.BC_BLEND
+cinema_sequence:Add(cinema_sequence_item)
+'''.format(layer=55 + line_index, start=item['start_tick'],
+           duration=item['duration_tick'], y=44 + line_index * 52, text=line))
     return ''.join(blocks)
 
 
@@ -145,6 +177,16 @@ def build_credits(rows):
         stem = path.name.removesuffix('_en-US.lua')
         text, count = replace_add_strings(text, 'cinema.outro.' + stem, rows)
         text = text.replace('"J4EndingCreditsRole"', '"J4EndingCreditsBody"')
+        if path.name == 'J4Credits_Base_en-US.lua':
+            marker = 'cinema_sequence:AddTrack(CinemaSequenceItemTypeIndex.SoundEffect)'
+            if marker not in text:
+                raise SystemExit('J4Credits base track marker not found')
+            text = text.replace(marker, marker + '\n' +
+                                'cinema_sequence:AddTrack(CinemaSequenceItemTypeIndex.Text)\n' +
+                                'cinema_sequence:AddTrack(CinemaSequenceItemTypeIndex.Text)', 1)
+        if path.name == 'J4Credits_PC_en-US.lua':
+            text = text.rstrip() + '\n\n-- Russian ending-song subtitles. Generated from credits_song_subtitles.tsv.\n'
+            text += credits_song_commands(rows)
         write(dst / path.name, text, bom)
         made += 1
         total += count

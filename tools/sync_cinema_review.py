@@ -38,7 +38,7 @@ def counterpart(path, language):
 def main():
     old = tsvfile.read(ALL)
     old_ja = tsvfile.read(JA)
-    cinema = {'intro', 'intro_song', 'outro', 'epilogue',
+    cinema = {'intro', 'intro_song', 'outro', 'outro_song', 'epilogue',
               'epilogue_easy', 'epilogue_normal', 'epilogue_hard'}
     rows = [r for r in old if r.get('file') not in cinema]
     by_key = {(r.get('file'), r.get('key')): r for r in old}
@@ -75,6 +75,15 @@ def main():
             if not row.get('final'):
                 row['ru'] = item['ru']
 
+    with open(ROOT / 'translations/ru/credits_song_subtitles.tsv', encoding='utf-8', newline='') as f:
+        for item in csv.DictReader(f, delimiter='\t'):
+            append('outro_song', item['key'], item['en'], item['ja'],
+                   'Песня финальных титров · tick %s + %s' %
+                   (item['start_tick'], item['duration_tick']))
+            row = rows[-1]
+            if not row.get('final'):
+                row['ru'] = item['ru']
+
     credits_dir = ROOT / 'source_text/files/J4Credits/Scripts/J4/Cinema'
     for path in sorted(credits_dir.glob('*_en-US.lua')):
         en_items = add_strings(path)
@@ -107,7 +116,8 @@ def main():
     tsvfile.write(ALL, HEAD, rows)
     ja_rows = [r for r in old_ja if not r.get('key', '').startswith('cinema.')]
     tsvfile.write(JA, ['key', 'ja'], ja_rows + cinema_ja)
-    groups = ('intro', 'intro_song', 'epilogue_easy', 'epilogue_normal', 'epilogue_hard', 'outro')
+    groups = ('intro', 'intro_song', 'epilogue_easy', 'epilogue_normal',
+              'epilogue_hard', 'outro', 'outro_song')
     print('cinema rows:', ', '.join('%s=%d' % (g, sum(r.get('file') == g for r in rows)) for g in groups))
 
 

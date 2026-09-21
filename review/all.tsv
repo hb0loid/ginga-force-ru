@@ -1981,6 +1981,18 @@ intro_song	cinema.intro.song.009	Fearless, should our bonds scatter across the g
 intro_song	cinema.intro.song.010	Hot blade in the darkness soaring, tomorrow comes into view	Жаркий клин в ночи вновь... режет тьму, летит вдаль... завтра нам свет вернёт новый день...			Песня интро · tick 166560 + 15360
 intro_song	cinema.intro.song.011	If there is hope beyond my grasp	За рукой надежда нас зовёт... и тогда мы возьмём этот свет...			Песня интро · tick 181920 + 14400
 intro_song	cinema.intro.song.012	I will follow it without hesitation	Нет... сомнений, я смогу идти вперёд			Песня интро · tick 196320 + 15360
+outro_song	cinema.outro.song.001	The planet I dreamed of, many light-years away	За далью световых годов — планета,\nо которой я так мечтал...			Песня финальных титров · tick 26400 + 15360
+outro_song	cinema.outro.song.002	The memory of a promise engraved in my genes	Память об обещании,\nзапечатлённая в генах			Песня финальных титров · tick 41760 + 15360
+outro_song	cinema.outro.song.003	The horizon overlaps the meadow I once saw	Горизонт слился с лугами,\nчто я видел когда-то			Песня финальных титров · tick 57120 + 14400
+outro_song	cinema.outro.song.004	A shooting star of tears pierced it	Его пронзила падающая звезда\nмоих слёз			Песня финальных титров · tick 71520 + 15360
+outro_song	cinema.outro.song.005	This will crosses the soundless world	Эта воля пересекает\nбезмолвный мир			Песня финальных титров · tick 86880 + 16320
+outro_song	cinema.outro.song.006	Like the countless stars	Не счесть её,\nсловно звёзд			Песня финальных титров · tick 103200 + 14400
+outro_song	cinema.outro.song.007	Though wounded and fallen, I will protect the planet	Даже раненый и павший,\nя поклялся защищать планету			Песня финальных титров · tick 117600 + 16320
+outro_song	cinema.outro.song.008	Bearing it, I journey far away	Несу эту клятву\nи отправляюсь вдаль			Песня финальных титров · tick 133920 + 17280
+outro_song	cinema.outro.song.009	Starlit, the guiding light illuminates my heart	Starlit — путеводный свет\nзажигает сердце			Песня финальных титров · tick 154080 + 15360
+outro_song	cinema.outro.song.010	Be it thorns or despair, I will turn it into strength	И тернии, и отчаяние\nя обращу в свою силу			Песня финальных титров · tick 169440 + 15360
+outro_song	cinema.outro.song.011	A fragment of stardust sets the flame of life ablaze	Частица звёздной пыли\nразжигает пламя жизни			Песня финальных титров · tick 184800 + 14400
+outro_song	cinema.outro.song.012	The radiance races into space	И сияние устремляется\nво Вселенную			Песня финальных титров · tick 199200 + 15360
 outro	cinema.outro.J4Credits_Cast.001	CAST	РОЛИ ОЗВУЧИВАЛИ		РОЛИ ОЗВУЧИВАЛИ	J4Credits_Cast_en-US.lua
 outro	cinema.outro.J4Credits_Cast.002	Alex  	Алекс  			J4Credits_Cast_en-US.lua
 outro	cinema.outro.J4Credits_Cast.003	Daiki Abe	Daiki Abe			J4Credits_Cast_en-US.lua
