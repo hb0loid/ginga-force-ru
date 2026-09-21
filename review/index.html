@@ -1,0 +1,320 @@
+<meta charset="utf-8">
+<title>Ginga Force — вычитка перевода</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;
+         background:#0f1319; color:#e2e8f2; }
+  header { position:sticky; top:0; z-index:5; background:#141a23;
+           border-bottom:1px solid #253044; padding:10px 14px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  button, label.btn, select, input[type=text] {
+    background:#1d2634; color:#e2e8f2; border:1px solid #33415a; border-radius:5px;
+    padding:5px 10px; font:inherit; cursor:pointer; }
+  button:hover, label.btn:hover { background:#26324a; }
+  button.primary { background:#2f855a; border-color:#48a97a; }
+  button:disabled { opacity:.4; cursor:default; }
+  input[type=text] { cursor:text; }
+  .hint { color:#8593a8; font-size:12px; }
+  #stat { margin-left:auto; font-variant-numeric:tabular-nums; }
+  #bar { height:4px; background:#253044; border-radius:2px; overflow:hidden; margin-top:8px; }
+  #bar i { display:block; height:100%; background:#48a97a; width:0; transition:width .2s; }
+  main { padding:8px 14px 60px; }
+  table { border-collapse:collapse; width:100%; }
+  th { text-align:left; font-weight:600; color:#8593a8; font-size:12px;
+       padding:6px 8px; border-bottom:1px solid #253044; position:sticky; top:72px;
+       background:#0f1319; }
+  td { padding:5px 8px; border-bottom:1px solid #1b2330; vertical-align:top; }
+  tr.done td { background:#12211a; }
+  tr:target td { background:#1e2a3d; }
+  .key { color:#6f7f96; font:11px ui-monospace,Consolas,monospace; white-space:nowrap; }
+  .en { color:#c3ccd9; width:32%; }
+  .ru { color:#9fd7b4; width:32%; }
+  .fin { width:32%; }
+  .fin textarea { width:100%; min-height:2.6em; resize:vertical;
+    background:#0c1016; color:#e2e8f2; border:1px solid #2b3648; border-radius:4px;
+    padding:4px 6px; font:inherit; }
+  .fin textarea:focus { outline:none; border-color:#4a90e2; }
+  .nl::after { content:'↵'; color:#5b6b82; }
+  footer { position:fixed; bottom:0; left:0; right:0; background:#141a23;
+           border-top:1px solid #253044; padding:7px 14px; font-size:12px; color:#8593a8; }
+</style>
+
+<header>
+  <div class="row">
+    <button id="pick">Открыть таблицу…</button>
+    <button class="primary" id="save" disabled>Сохранить</button>
+    <select id="grp"><option value="">— весь текст —</option></select>
+    <select id="filt">
+      <option value="all">все строки</option>
+      <option value="todo">не вычитано</option>
+      <option value="done">вычитано</option>
+    </select>
+    <input type="text" id="q" placeholder="поиск по тексту или ключу" size="26">
+    <span id="stat" class="hint">таблица не загружена</span>
+  </div>
+  <div id="bar"><i></i></div>
+</header>
+
+<main><table id="tbl">
+  <thead><tr>
+    <th style="width:4%">ключ</th><th class="en">оригинал</th>
+    <th class="ru">машинный перевод</th><th class="fin">итоговый вариант</th>
+  </tr></thead>
+  <tbody id="body"></tbody>
+</table></main>
+
+<footer id="foot">Правьте третью колонку. Пустая строка означает «машинный перевод годится».
+  Ctrl+S — сохранить, Ctrl+Enter — скопировать машинный вариант в правку.</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let rows = [], handle = null, dirty = false;
+
+/* ---------- что было открыто в прошлый раз ----------
+   Ручка на файл переживает перезагрузку только в IndexedDB: в localStorage
+   ложится строка, а тут нужен сам объект доступа. Права браузер всё равно
+   спросит заново, поэтому возврат висит на кнопке — один щелчок. */
+const DB = 'gingaReview', ST = 'handles';
+function idb(mode, fn) {
+  return new Promise((res, rej) => {
+    const q = indexedDB.open(DB, 1);
+    q.onupgradeneeded = () => q.result.createObjectStore(ST);
+    q.onerror = () => rej(q.error);
+    q.onsuccess = () => {
+      const tx = q.result.transaction(ST, mode);
+      const r = fn(tx.objectStore(ST));
+      tx.oncomplete = () => res(r && r.result);
+      tx.onerror = () => rej(tx.error);
+    };
+  });
+}
+const remember = h => idb('readwrite', s => s.put(h, 'table')).catch(() => {});
+const recall = () => idb('readonly', s => s.get('table')).catch(() => null);
+
+/* ---------- TSV ---------- */
+function parseTSV(text) {
+  const lines = text.replace(/\r\n/g, '\n').split('\n').filter(l => l.length);
+  const head = lines.shift().split('\t');
+  return lines.map(l => {
+    const c = l.split('\t');
+    const o = {};
+    head.forEach((h, i) => o[h] = c[i] === undefined ? '' : c[i]);
+    return o;
+  });
+}
+function toTSV(rs) {
+  const head = ['file', 'key', 'en', 'ru', 'final', 'note'];
+  const esc = v => (v || '').replace(/\t/g, ' ').replace(/\r?\n/g, '\\n');
+  return head.join('\t') + '\n'
+       + rs.map(r => head.map(h => esc(r[h])).join('\t')).join('\n') + '\n';
+}
+
+/* ---------- рендер ----------
+   1928 строк рисуются целиком: таблица статична, а частичная отрисовка
+   ломала бы поиск по странице и прокрутку к найденному. */
+function visible() {
+  const g = $('grp').value, f = $('filt').value, q = $('q').value.trim().toLowerCase();
+  return rows.filter(r => {
+    if (g && r.file !== g) return false;
+    const done = (r.final || '').trim().length > 0;
+    if (f === 'todo' && done) return false;
+    if (f === 'done' && !done) return false;
+    if (q && !((r.en + ' ' + r.ru + ' ' + r.key).toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+/* Значок переноса рисуется через CSS, а не текстом: символ в разметке
+   уезжает вместе с текстом при копировании -- один такой уже попал в
+   перевод и стал бы в игре знаком вопроса. */
+const show = s => (s || '').replace(/\\n/g, '<span class="nl"></span><br>');
+
+function render() {
+  const list = visible();
+  const body = $('body');
+  body.textContent = '';
+  const frag = document.createDocumentFragment();
+  for (const r of list) {
+    const tr = document.createElement('tr');
+    if ((r.final || '').trim()) tr.className = 'done';
+    tr.innerHTML =
+      '<td class="key">' + r.key + '</td>' +
+      '<td class="en">' + show(r.en) + '</td>' +
+      '<td class="ru">' + show(r.ru) + '</td>' +
+      '<td class="fin"><textarea rows="2"></textarea></td>';
+    const ta = tr.querySelector('textarea');
+    ta.value = (r.final || '').replace(/\\n/g, '\n');
+    ta.addEventListener('input', () => {
+      r.final = ta.value.replace(/\n/g, '\\n');
+      tr.className = ta.value.trim() ? 'done' : '';
+      dirty = true; stat();
+    });
+    ta.addEventListener('keydown', e => {
+      if (e.ctrlKey && e.key === 'Enter') {
+        e.preventDefault();
+        ta.value = (r.ru || '').replace(/\\n/g, '\n');
+        ta.dispatchEvent(new Event('input'));
+      }
+    });
+    frag.appendChild(tr);
+  }
+  body.appendChild(frag);
+  stat(list.length);
+}
+
+function stat(shown) {
+  const done = rows.filter(r => (r.final || '').trim()).length;
+  const pct = rows.length ? Math.round(100 * done / rows.length) : 0;
+  $('bar').firstElementChild.style.width = pct + '%';
+  $('stat').textContent = rows.length
+    ? 'вычитано ' + done + ' из ' + rows.length + ' (' + pct + '%)'
+      + (shown !== undefined ? ' · показано ' + shown : '')
+      + (dirty ? ' · есть несохранённое' : '')
+    : 'таблица не загружена';
+}
+
+/* ---------- файл ----------
+   Пишем обратно в тот же файл через File System Access API: скачивание
+   плодило бы all(1).tsv, all(2).tsv, и правки терялись бы между копиями. */
+async function openTable() {
+  if (window.showOpenFilePicker) {
+    let h;
+    try {
+      [h] = await window.showOpenFilePicker({
+        id: 'gingaReview',
+        types: [{ description: 'Таблица вычитки', accept: { 'text/tab-separated-values': ['.tsv'] } }],
+      });
+    } catch (e) { return; }
+    await remember(h);
+    await loadTable(h);
+    return;
+  } else {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = '.tsv';
+    inp.onchange = async () => {
+      rows = parseTSV(await inp.files[0].text());
+      handle = null; $('save').disabled = false; fillGroups(); render();
+    };
+    inp.click();
+  }
+}
+
+async function loadTable(h) {
+  handle = h;
+  rows = parseTSV(await (await h.getFile()).text());
+  $('save').disabled = false;
+  dirty = false;
+  fillGroups();
+  render();
+}
+
+function fillGroups() {
+  const sel = $('grp');
+  const names = { ui: 'интерфейс', words: 'названия и сообщения', story: 'сюжет' };
+  sel.innerHTML = '<option value="">— весь текст —</option>';
+  for (const g of [...new Set(rows.map(r => r.file))]) {
+    const o = document.createElement('option');
+    o.value = g;
+    o.textContent = (names[g] || g) + ' (' + rows.filter(r => r.file === g).length + ')';
+    sel.appendChild(o);
+  }
+}
+
+/* По http таблицу читаем сразу по адресу -- открывать её вручную незачем.
+   Ручка на файл нужна только чтобы записать правки обратно, и спрашивается
+   она один раз, при первом сохранении. */
+const SERVED = location.protocol === 'http:' || location.protocol === 'https:';
+
+async function autoLoad() {
+  if (!SERVED) return false;
+  const name = new URLSearchParams(location.search).get('t') || 'all.tsv';
+  try {
+    const r = await fetch(name, { cache: 'no-store' });
+    if (!r.ok) return false;
+    rows = parseTSV(await r.text());
+    $('save').disabled = false;
+    dirty = false;
+    fillGroups();
+    render();
+    $('foot').textContent = 'открыто ' + name + ' · правки сохранятся по кнопке «Сохранить»';
+    return true;
+  } catch (e) { return false; }
+}
+
+async function save() {
+  if (SERVED) {
+    const r = await fetch('/api/save', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ table: 'review/all.tsv',
+                             head: ['file','key','en','ru','final','note'], rows }),
+    });
+    const j = await r.json();
+    if (!j.ok) { $('foot').textContent = 'не сохранилось: ' + j.error; return; }
+    dirty = false; stat();
+    $('foot').textContent = 'сохранено ' + new Date().toLocaleTimeString()
+      + ' · строк ' + j.rows;
+    return;
+  }
+  if (!handle && window.showOpenFilePicker) {
+    try {
+      [handle] = await window.showOpenFilePicker({
+        id: 'gingaReview',
+        types: [{ description: 'Таблица вычитки', accept: { 'text/tab-separated-values': ['.tsv'] } }],
+      });
+      await remember(handle);
+    } catch (e) { $('foot').textContent = 'сохранение отменено'; return; }
+  }
+  if (!handle) { download(); return; }
+  try {
+    let p = await handle.queryPermission({ mode: 'readwrite' });
+    if (p !== 'granted') p = await handle.requestPermission({ mode: 'readwrite' });
+    if (p !== 'granted') { download(); return; }
+    const w = await handle.createWritable();
+    await w.write(toTSV(rows)); await w.close();
+    dirty = false; stat();
+    $('foot').textContent = 'сохранено в ' + handle.name + ' · ' + new Date().toLocaleTimeString();
+  } catch (e) {
+    $('foot').textContent = 'не удалось записать: ' + e.message;
+  }
+}
+function download() {
+  const b = new Blob([toTSV(rows)], { type: 'text/tab-separated-values' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = 'all.tsv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  dirty = false; stat();
+}
+
+$('pick').onclick = openTable;
+$('save').onclick = save;
+$('grp').onchange = render;
+$('filt').onchange = render;
+let t = null;
+$('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 150); });
+addEventListener('keydown', e => {
+  if (e.ctrlKey && e.code === 'KeyS') { e.preventDefault(); if (!$('save').disabled) save(); }
+});
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+(async function restore() {
+  const auto = await autoLoad();
+  const h = await recall();
+  if (!h) return;
+  try {
+    if ((await h.queryPermission({ mode: 'read' })) === 'granted') {
+      if (!auto) { await loadTable(h); $('foot').textContent = 'продолжаем: ' + h.name; }
+      else handle = h;
+      return;
+    }
+  } catch (e) { return; }
+  if (auto) return;
+  const b = document.createElement('button');
+  b.className = 'primary';
+  b.textContent = 'Открыть снова: ' + h.name;
+  b.onclick = async () => {
+    if ((await h.requestPermission({ mode: 'read' })) === 'granted') { await loadTable(h); b.remove(); }
+  };
+  $('pick').parentNode.insertBefore(b, $('pick'));
+})();
+</script>

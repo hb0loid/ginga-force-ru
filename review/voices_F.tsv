@@ -1,0 +1,65 @@
+n	scene	char	keys	cue	lines	sec	expect_sec	ja	en	ru	wav	voiced	status	note	ru_draft
+1	F01	NI	F01-03-NI	F01-01-NI	1	3.79	5.2	マグニ社の輸送シャトルが、所属不明の\n歩行メカに襲われています	A Magni Corp. transport shuttle\nis under attack by walking mecha.	Транспортный челнок «Магни»\nатакован шагающими машинами.	NI_Nina/F01-01-NI.wav		ok		
+2	F01	NI	F01-04-NI	F01-02-NI	1	4.14	5.0	シャトルは無人ですが、もし破壊\nされたりしたら被害は甚大です	There’s no one in the shuttle,\nbut if it’s destroyed, it’ll be a disaster!	На борту никого,\nно если челнок уничтожат, будет беда!	NI_Nina/F01-02-NI.wav		ok		
+3	F01	NI	F01-05-NI	F01-03-NI	1	2.85	3.5	シャトルを守りつつ\n犯人を確保してください	Protect the shuttle,\nand secure the culprit.	Защитите челнок\nи задержите виновного.	NI_Nina/F01-03-NI.wav		ok		
+4	F01	FA	F01-07-FA	F01-05-FA	1	4.09	3.0	ぐふふふ、このシャトルは\nわいのもんや！	Hee hee hee,\nthis shuttle is mine!	Хи-хи-хи,\nэтот челнок мой!	FA_Fang/F01-05-FA.wav		ok		
+5	F02	AL	F02-02-AL	F02-01-AL	1	1.36	1.7	シャトルの後方に接近	Approaching the shuttle’s rear.	Подходим к корме челнока.	AL_Alex/F02-01-AL.wav		ok		
+6	F02	MA	F02-03-MA	F02-02-MA	1	2.23	2.0	きゃっ、歩行メカってアレなの？	Wah! Are those the walking mecha?	Ай! Это те самые шагающие машины?	MA_Margaret/F02-02-MA.wav		ok		
+7	F02	AL	F02-04-AL	F02-03-AL	1	3.60	4.1	シャトルの上に虫みたいなメカが\nウヨウヨしてるぞ	They’re crawling all over\nthe top like roaches!	Они ползают по обшивке,\nкак тараканы!	AL_Alex/F02-03-AL.wav		ok		
+8	F02	NI	F02-05-NI	F02-04-NI	1	3.02	3.9	無人の小型機を護衛に付けている\nみたいですね	It seems as if the little\nones are escorting it...	Похоже, мелкие\nсопровождают крупную...	NI_Nina/F02-04-NI.wav		ok		
+9	F02	MA	F02-06-MA	F02-05-MA	1	4.00	3.5	気持ち悪いわ、アレックス、\nさっさと何とかして！！	That’s so gross! Alex,\ndo something, would you?	Какая мерзость! Алекс,\nсделай уже что-нибудь.	MA_Margaret/F02-05-MA.wav		ok		
+10	F02	NI	F02-08-NI	F03-01-NI	1	3.93	5.8	多数の小型機によって、シャトルの\nコントロールが奪われているようです	The shuttle is losing control due\nto the mecha swarms.	Челнок теряет управление\nиз-за роя машин.	NI_Nina/F03-01-NI.wav		ok		
+11	F02	NI	F02-09-NI	F03-02-NI	1	2.80	3.5	放置したらシャトルごと\n墜落してしまいます	It will be demolished\nif we don’t act quick.	Если не поспешить,\nего разрушат.	NI_Nina/F03-02-NI.wav		ok		
+12	F02	NI	F02-10-NI	F03-03-NI	1	2.46	3.2	さきに小型のメカを\n排除してください	Eliminate the smaller mecha first.	Сначала уничтожьте мелкие машины.	NI_Nina/F03-03-NI.wav		ok		
+13	F02	AL	F02-11-AL	F03-04-AL	1	0.57	0.4	了解	Roger that.	Принято.	AL_Alex/F03-04-AL.wav		ok		
+14	F03	AL	F03-01-AL	F04-01-AL	1	2.70	2.0	おっと、中型機もいるのか	Well well, a bigger one appears.	Так-так, появилась покрупнее.	AL_Alex/F04-01-AL.wav		ok		
+15	F03	MA	F03-02-MA	F04-02-MA	1	2.61	2.0	きゃー、あんなのもいるの？	Eeek! There’s bigger ones?!	Ай! Есть ещё и крупные?!	MA_Margaret/F04-02-MA.wav		ok		
+16	F03	FA	F03-03-FA	F04-03-FA	1	1.64	0.7	ふっふっふ	Heh heh heh...	Хе-хе-хе...	FA_Fang/F04-03-FA.wav		ok		
+17	F03	FA	F03-04-FA	F04-04-FA	1	4.64	4.9	後ろで遊んでる間に金目のもんは\n全部いただいてまうでー	While you guys are playing ‘round in back,\nI’m getting rich over here.	Пока вы там возитесь сзади,\nя тут богатею.	FA_Fang/F04-04-FA.wav		ok		
+18	F04	AL	F04-02-AL	F05-02-AL	1	2.76	3.2	尾翼の下にもびっしり固まってやがるぜ	They’re packed in under the tail too!	Под хвостом их тоже полно!	AL_Alex/F05-02-AL.wav		ok		
+19	F05	AL	F05-02-AL	F05-04-AL	1	2.96	3.3	このちっこいの、\n自力で飛行も出来るのか	These little ones can fly too?	Эти мелкие ещё и летают?	AL_Alex/F05-04-AL.wav		ok		
+20	F05	FA	F05-03-FA	F05-05-FA	1	2.72	2.4	どうや、こいつらかわいいやろ？	Aren’t they just so cute?	Правда же, они прелесть?	FA_Fang/F05-05-FA.wav		ok		
+21	F05	MA	F05-04-MA	F05-06-MA	1	2.51	1.8	やーん、ありえないわ	Yuck! No way.	Фу! Ни за что.	MA_Margaret/F05-06-MA.wav		ok		
+22	F06	MA	F06-02-MA	F06-02-MA	1	1.21	1.0	アレックス、上！	Alex, above us!	Алекс, сверху!	MA_Margaret/F06-02-MA.wav		ok		
+23	F06	AL	F06-04-AL	F06-04-AL	1	1.92	1.4	おう、びっくりした	Whoa! That was close.	Ого! Чуть не задело.	AL_Alex/F06-04-AL.wav		ok		
+24	F06	AL	F06-05-AL	F06-05-AL	1	2.56	2.8	シャトルのバランスが\n崩れるじゃねぇか	This shuttle can’t possibly\ntake too much more.	Челнок больше не выдержит.	AL_Alex/F06-05-AL.wav		ok		
+25	F06	AL	F06-06-AL	F06-06-AL	1	2.67	3.3	大体どこから飛んできてるんだよ、\nあれは……	Where the heck did this come from anyway...	И откуда это вообще взялось...	AL_Alex/F06-06-AL.wav		ok		
+26	F07	MA	F07-01-MA	F07-01-MA	1	1.76	2.2	だいぶ片付いてきたかしら	We’ve cleared away most of them now.	Почти всех расчистили.	MA_Margaret/F07-01-MA.wav		ok		
+27	F07	AL	F07-02-AL	F07-02-AL	1	3.26	3.3	そうはいっても\nまだまだ出てきやがるぜ	Maybe,\nbut they’re still coming!	Может быть,\nно они всё лезут!	AL_Alex/F07-02-AL.wav		ok		
+28	F08	MA	F08-01-MA	F08-01-MA	1	2.39	2.9	やっと犯人の大型機が見えてきたわ	We finally have the culprit’s craft in our sights.	Наконец-то машина преступника у нас на прицеле.	MA_Margaret/F08-01-MA.wav		ok		
+29	F08	FA	F08-02-FA	F08-02-FA	1	2.52	2.6	わいのメカが退治されてもうた	You’ve done in my mecha,	Вы разделались с моими машинами,	FA_Fang/F08-02-FA.wav		ok		
+30	F08	FA	F08-03-FA	F08-03-FA	1	6.03	6.5	しかしやな、わいのは防衛用の機体やさかい\nちょっとやそっとでは傷つけられへんで	but you won’t even so much\nas dent my defense craft!	но мой боевой аппарат\nвам даже не поцарапать!	FA_Fang/F08-03-FA.wav		ok		
+31	F09	MA	F09-01-MA	F09-01-MA	1	1.46	0.9	あぁ、シャトルが	The shuttle!	Челнок!	MA_Margaret/F09-01-MA.wav		ok		
+32	F09	AL	F09-02-AL	F09-02-AL	1	1.99	1.5	くっ、やられちまった	Damn, we lost it!	Чёрт, мы его потеряли!	AL_Alex/F09-02-AL.wav		ok		
+33	F09	MA	F09-03-MA	F09-03-MA	1	2.86	3.3	しかたないわ、犯人だけでも\n確保するわよ	Well, at least let’s capture\nthe culprit behind this.	Ну хотя бы задержим\nвиновника.	MA_Margaret/F09-03-MA.wav		ok		
+34	F10	MA	F10-01-MA	F10-01-MA	1	2.89	3.5	攻撃を続ければ、シャトルから\n押し出せそうね	If we keep it up\nwe can push him off the shuttle.	Если продолжим,\nсможем скинуть его с челнока.	MA_Margaret/F10-01-MA.wav		ok		
+35	F10	MA	F10-02-MA	F10-02-MA	1	2.07	2.6	このまま押し出して落とすのよ！	He’ll fall off if we just keep shooting!	Просто стреляй, и он свалится!	MA_Margaret/F10-02-MA.wav		ok		
+36	F10	AL	F10-03-AL	F10-03-AL	1	0.72	0.5	よっしゃ！	Alright!	Хорошо!	AL_Alex/F10-03-AL.wav		ok		
+37	F10	FA	F10-04-FA	F10-04-FA	1	5.22	5.8	お前らは知らんやろうが、このシャトルには\nエラい積み荷を乗せとんやで！	You kids don’t know what kind of\nrich cargo this shuttle has!	Детишки, вы даже не знаете,\nкакой богатый груз в этом челноке!	FA_Fang/F10-04-FA.wav		ok		
+38	F11	MA	F11-01-MA	F11-01-MA	1	1.17	1.1	もうすこしよ！	Almost there!	Ещё немного!	MA_Margaret/F11-01-MA.wav		ok		
+39	F11	FA	F11-02-FA	F11-02-FA	1	5.22	5.5	なんやえらい押されとるでー\nこらーもっと踏ん張らなあかんがな	You want to keep pushing,\nI’m going to keep resisting!	Будете давить —\nбуду сопротивляться!	FA_Fang/F11-02-FA.wav		ok		
+40	F12	FA	F12-01-FA	F12-01-FA	1	2.71	2.0	あかん、おちてまうーー	Ack! I’m fallinggg...	Ай! Па-адаю...	FA_Fang/F12-01-FA.wav		ok		
+41	F12	FA	F12-03-FA	F12-03-FA	1	2.62	2.4	って、この機体飛べるっちゅうねん	Just kidding. As if bugs can’t fly.	Шучу. Будто насекомые не умеют летать.	FA_Fang/F12-03-FA.wav		ok		
+42	F12	AL	F12-04-AL	F12-04-AL	1	1.92	1.9	あいつふざけてんのか？	Is he serious?!	Он серьёзно?!	AL_Alex/F12-04-AL.wav		ok		
+43	F12	AL	F12-05-AL	F12-05-AL	1	2.05	2.9	俺たちは漫才やってんじゃないんだぜ！	This isn’t open mic night at the comedy club!	Это тебе не вечер юмора!	AL_Alex/F12-05-AL.wav		ok		
+44	F13	FA	F13-03-FA	F13-03-FA	1	3.95	3.9	ぐふふふ、金目のもんは\nぎょうさんもろーたでー	Hee hee, I got all the\ntreasurrrre.	Хи-хи, все сокровища\nмои-и.	FA_Fang/F13-03-FA.wav		ok		
+45	F13	FA	F13-04-FA	F13-04-FA	1	3.87	3.8	あとはお前らも落としてしもて\n証拠隠滅やー	Now to get rid of the evidence\nby dropping you flies.	Теперь избавимся от улик\nи стряхнём вас, мушек.	FA_Fang/F13-04-FA.wav		ok		
+46	F14	MA	F14-01-MA	F14-01-MA	1	1.79	1.9	キャノン砲を破壊したわ	One cannon is down!	Одна пушка сбита!	MA_Margaret/F14-01-MA.wav		ok		
+47	F14	FA	F14-02-FA	F14-02-FA	1	2.55	2.7	まだまだこんなもんやないでー	I got more where that came from!	У меня таких ещё много!	FA_Fang/F14-02-FA.wav		ok		
+48	F14	AL	F14-03-AL	F14-03-AL	1	3.91	3.6	うおっ、なんだよ、さっきより\n火力上がってないか？	What the—\nHe just ramped up his firepower!	Что за —\nон только что усилил огонь!	AL_Alex/F14-03-AL.wav		ok		
+49	F14	MA	F14-04-MA	F14-04-MA	1	3.53	3.5	足を狙えば、少しの間攻撃を\n弱められそうよ	If we take out the legs, we\nmight be able to lighten the load.	Если сбить опоры,\nвозможно, станет полегче.	MA_Margaret/F14-04-MA.wav		ok		
+50	F14	AL	F14-05-AL	F14-05-AL	1	4.49	4.2	こんな攻撃されたんじゃ\n狙ってる余裕があるかどうか	Not much room to line up\nshots in these conditions...	В таких условиях особо\nне прицелишься...	AL_Alex/F14-05-AL.wav		ok		
+51	F15	MA	F15-01-MA	F15-01-MA	1	2.57	2.8	砲塔全部破壊したわ\nもうすこしよ	All cannons down!\nJust a little more, Alex.	Все пушки сбиты!\nЕщё немного, Алекс.	MA_Margaret/F15-01-MA.wav		ok		
+52	F15	FA	F15-02-FA	F15-02-FA	1	4.24	3.2	追加兵装が全部破壊されて\nもうたがな	All my additional weaponry\nis down for the count.	Всё моё навесное вооружение\nвышло из строя.	FA_Fang/F15-02-FA.wav		ok		
+53	F15	FA	F15-03-FA	F15-03-FA	1	3.27	2.1	お前らようやりよるなー	You kids aren’t too shabby.	А вы, детишки, ничего.	FA_Fang/F15-03-FA.wav		ok		
+54	F15	AL	F15-04-AL	F15-04-AL	1	4.39	4.4	くっ、兵装を破壊してもまだこんなに\n火力があるのかよ	We took out his weapons!\nHow does he still have this much firepower?!	Мы сбили ему оружие!\nОткуда у него ещё столько огня?!	AL_Alex/F15-04-AL.wav		ok		
+55	F16	FA	F16-02-FA		1		1.1	あかーーん	Ughhh!	У-у-ух!			без озвучки	реплика есть, оригинального клипа нет	
+56	F16	AL	F16-03-AL	F16-01-AL	1	1.24	0.5	よっしゃ！	Gotcha!	Попался!	AL_Alex/F16-01-AL.wav		ok		
+57	F16	NI	F16-04-NI	F16-02-NI	1	1.10	1.1	任務完了です	Mission complete.	Задание выполнено.	NI_Nina/F16-02-NI.wav		ok		
+58	F16	NI	F16-05-NI	F16-03-NI	1	3.66	5.4	近くに軌道エレベーターがあるので\nそこまで護送してください	Please make your way to the\nnearby orbital elevator.	Проследуйте к ближайшему\nорбитальному лифту.	NI_Nina/F16-03-NI.wav		ok		
+59	F16	FA	F16-06-FA	F16-04-FA	1	3.73	3.1	なんやこないな若造に\n捕まってしもた……	Can’t believe I’m getting\nturned in by a pair of kids...	Не верится, что меня скрутила\nпарочка детишек...	FA_Fang/F16-04-FA.wav		ok		
+60	F16	FA	F16-08-FA	F16-06-FA	1	1.65	1.1	なんやこれは	What’s this—	Что такое —	FA_Fang/F16-06-FA.wav		ok		
+61	F16	FA	F16-09-FA	F16-07-FA	1	3.38	3.7	シャトルから盗んだチップが\nエラい光っとるがな	The chips I swiped\nfrom the shuttle got really bright!	Чипы, которые я стащил\nс челнока, ярко засветились!	FA_Fang/F16-07-FA.wav		ok		
+62	F16	MA	F16-10-MA	F16-08-MA	1	1.69	1.8	一体何が起こってるの？	What’s happening?	Что происходит?	MA_Margaret/F16-08-MA.wav		ok		
+63	F16	AL	F16-11-AL	F16-09-AL	1	1.89	1.8	うお、どうなってるんだ？	What is this?!	Что это?!	AL_Alex/F16-09-AL.wav		ok		
+64	F16	AL	F16-12-AL	F16-10-AL	1	2.46	1.1	操縦がきかねぇ！！	I can’t control the ship!	Я не могу управлять кораблём!	AL_Alex/F16-10-AL.wav		ok		

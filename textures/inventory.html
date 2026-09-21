@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ginga Force — текстуры</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#10141a; color:#d7dde6; font:14px system-ui,Segoe UI,sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:#161b23; border-bottom:1px solid #2a323d;
+           padding:10px 16px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  header label { display:flex; align-items:center; gap:6px; white-space:nowrap; }
+  header input[type=text], header select, header input[type=number] {
+    background:#0e1218; color:#e6ecf3; border:1px solid #3a4452; border-radius:4px; padding:4px 7px; }
+  header input[type=number] { width:60px; }
+  #status { margin-left:auto; color:#8a96a6; }
+  main { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:12px; padding:14px 16px; }
+  .card { background:#161b23; border:1px solid #2a323d; border-radius:8px; padding:8px; display:flex; flex-direction:column; gap:6px; }
+  .card.marked { border-color:#e8a05c; box-shadow:0 0 0 1px #e8a05c inset; }
+  .card.edited { border-color:#5fc9c0; box-shadow:0 0 0 1px #5fc9c0 inset; }
+  .card.edited .thumb { position:relative; }
+  .card.edited .thumb::after { content:'RU'; position:absolute; right:6px; top:6px; background:#5fc9c0; color:#08211f; font:700 10px system-ui; padding:1px 5px; border-radius:3px; }
+  button.edit { flex:1; background:#2b6cb0; color:#fff; border:0; border-radius:4px; padding:6px 9px; cursor:pointer; font-weight:600; white-space:nowrap; }
+  button.edit.again { background:#2a7a72; }
+  button.reset { background:transparent; color:#8a96a6; border:1px solid #3a4452; border-radius:4px; padding:3px 7px; cursor:pointer; }
+  .when { font-size:11px; color:#5fc9c0; }
+  .thumb { height:170px; display:flex; align-items:center; justify-content:center; border-radius:4px;
+           background:
+             linear-gradient(45deg,#2a2f38 25%,transparent 25%,transparent 75%,#2a2f38 75%),
+             linear-gradient(45deg,#2a2f38 25%,transparent 25%,transparent 75%,#2a2f38 75%);
+           background-size:16px 16px; background-position:0 0,8px 8px; background-color:#1e232b; cursor:zoom-in; }
+  .thumb img { max-width:100%; max-height:100%; image-rendering:auto; }
+  .name { font:12px ui-monospace,Consolas,monospace; color:#b8c2ce; word-break:break-all; }
+  .meta { font-size:11px; color:#7f8b9a; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .row label { display:flex; gap:4px; align-items:center; font-weight:600; }
+  .row input[type=text] { flex:1; min-width:0; background:#0e1218; color:#e6ecf3; border:1px solid #3a4452; border-radius:4px; padding:3px 6px; font-size:12px; }
+  #more { grid-column:1/-1; text-align:center; padding:16px; color:#8a96a6; }
+  #more button { background:#232a35; color:#d7dde6; border:1px solid #3a4452; border-radius:4px; padding:8px 18px; cursor:pointer; }
+  #zoom { position:fixed; inset:0; background:#000c; display:none; align-items:center; justify-content:center; z-index:10; cursor:zoom-out; }
+  #zoom img { max-width:96vw; max-height:92vh; image-rendering:pixelated;
+              background:
+                linear-gradient(45deg,#333 25%,transparent 25%,transparent 75%,#333 75%),
+                linear-gradient(45deg,#333 25%,transparent 25%,transparent 75%,#333 75%);
+              background-size:24px 24px; background-position:0 0,12px 12px; background-color:#222; }
+  body.bg-black .thumb, body.bg-black #zoom img { background:#000; }
+  body.bg-white .thumb, body.bg-white #zoom img { background:#fff; }
+  #zoom .cap { position:fixed; left:0; right:0; bottom:8px; text-align:center; color:#cfd6df; font:12px ui-monospace,Consolas,monospace; }
+</style>
+</head>
+<body>
+<header>
+  <label>архив <select id="arch"><option value="">все</option></select></label>
+  <label>имя <input type="text" id="q" placeholder="часть имени…" size="18"></label>
+  <label>не меньше <input type="number" id="minpx" value="64" min="1"> px</label>
+  <label><input type="checkbox" id="hideaux" checked> скрыть Bump / Mask / lightMap</label>
+  <label><input type="checkbox" id="onlyedited"> только в работе</label>
+  <label><input type="checkbox" id="onlyunseen"> только непросмотренные</label>
+  <label><input type="checkbox" id="boost"> усилить прозрачность</label>
+  <label>фон <select id="bg"><option value="checker">клетка</option><option value="black">чёрный</option><option value="white">белый</option></select></label>
+  <span id="status">…</span>
+</header>
+<main id="grid"></main>
+<div id="zoom"><img alt=""><div class="cap"></div></div>
+
+<script>
+/* Контактный лист всех картинок игры. Задача владельца -- пройти по ним и
+   отметить те, где есть текст; отметки и заметки уходят в review/textures.tsv
+   через тот же сервер, что и таблица перевода. Просмотренные (карточка
+   попала на экран) запоминаются в браузере, чтобы можно было продолжить с
+   места, где остановился. */
+const $ = id => document.getElementById(id);
+const TABLE = 'textures.tsv';
+const PAGE = 120;
+const png = k => /\.png$/i.test(k) ? k : k + '.png';
+/* Языковые варианты одной текстуры: ..._en-US.dds, ..._de-DE.dds и т.д.
+   В игру на русской Windows попадает только en-US. */
+const LOC = /_(en-US|ja-JP|de-DE|fr-FR)(\.(dds|png))$/;
+let byKey = new Map();
+const AUX = /(_bump|_mask|_lightmap|_normal|_nrm|_spec)\b|(_bump|_mask)\d*\./i;
+
+let rows = [], shown = 0;
+let edited = {};   // ключ -> время правки нашей версии (из textures/ru)
+let seen = new Set();
+try { seen = new Set(JSON.parse(localStorage.getItem('texSeen') || '[]')); } catch (e) {}
+
+function parseTSV(text) {
+  const lines = text.replace(/\r\n/g, '\n').split('\n').filter(l => l.length);
+  const head = lines.shift().split('\t');
+  return lines.map(l => {
+    const c = l.split('\t'), o = {};
+    head.forEach((h, i) => o[h] = c[i] === undefined ? '' : c[i]);
+    return o;
+  });
+}
+
+function fmtShort(f) {
+  const m = /^RGB(\d+)\(([0-9a-f]{8}),([0-9a-f]{8}),([0-9a-f]{8}),([0-9a-f]{8})\)/i.exec(f);
+  if (!m) return f;
+  const bits = [m[2], m[3], m[4], m[5]].map(x => (parseInt(x, 16).toString(2).match(/1/g) || []).length);
+  const names = ['R', 'G', 'B', 'A'];
+  return names.map((n, i) => bits[i] ? n + bits[i] : '').join('') || ('RGB' + m[1]);
+}
+
+function visible() {
+  const arch = $('arch').value, q = $('q').value.trim().toLowerCase();
+  const minpx = +$('minpx').value || 0;
+  const hideaux = $('hideaux').checked, onlyunseen = $('onlyunseen').checked;
+  const onlyedited = $('onlyedited').checked;
+  return rows.filter(r => {
+    if (arch && r.archive !== arch) return false;
+    if (q && !r.key.toLowerCase().includes(q)) return false;
+    if (Math.max(+r.w, +r.h) < minpx) return false;
+    if (hideaux && AUX.test(r.entry)) return false;
+    if (onlyedited && !(r.key in edited)) return false;
+    if (onlyunseen && seen.has(r.key)) return false;
+    return true;
+  });
+}
+
+const io = new IntersectionObserver(es => {
+  let changed = false;
+  for (const e of es) if (e.isIntersecting) { seen.add(e.target.dataset.key); changed = true; }
+  if (changed) try { localStorage.setItem('texSeen', JSON.stringify([...seen])); } catch (err) {}
+}, { rootMargin: '0px' });
+
+function card(r) {
+  const d = document.createElement('div');
+  const ed = edited[r.key];
+  d.className = 'card' + (ed ? ' edited' : '');
+  d.dataset.key = r.key;
+  const src = ed ? 'ru/' + png(r.key) + '?t=' + ed : 'original/' + png(r.key);
+  d.innerHTML =
+    '<div class="thumb"><img loading="lazy" src="' + src + '" alt=""></div>' +
+    '<div class="name">' + r.key + '</div>' +
+    '<div class="meta">' + r.w + '×' + r.h + ' · ' + fmtShort(r.format) + (+r.mips > 1 ? ' · мипов ' + r.mips : '') +
+    (ed ? ' · <span class="when">правка ' + new Date(ed * 1000).toLocaleString() + '</span>' : '') + '</div>' +
+    '<div class="row"><button class="edit' + (ed ? ' again' : '') + '">' + (ed ? '✎ открыть снова' : (LOC.test(r.key) && LOC.exec(r.key)[1] !== 'en-US' ? '✎ в Фотошоп → en-US' : '✎ в Фотошоп')) + '</button>' +
+    (ed ? '<button class="reset" title="убрать нашу версию, в игре будет оригинал">✕</button>' : '') + '</div>' +
+    '';
+  d.querySelector('.edit').onclick = () => {
+    /* В Photoshop открывается та картинка, что на карточке; сохранённый
+       файл ложится на место en-US -- только его игра грузит на русской
+       Windows. Так с немецкой карточки можно стартовать, если там надпись
+       удобнее. */
+    const m = LOC.exec(r.key);
+    const enKey = m && m[1] !== 'en-US' ? r.key.replace(LOC, '_en-US$2') : r.key;
+    const target = byKey.get(enKey) || r;
+    edit(target, target !== r ? r.key : '');
+  };
+  const rs = d.querySelector('.reset'); if (rs) rs.onclick = () => reset(r);
+  const img = d.querySelector('img');
+  img.onload = () => { if ($('boost').checked) boost(img); };
+  d.querySelector('.thumb').onclick = () => {
+    $('zoom').style.display = 'flex';
+    $('zoom').querySelector('img').src = ed ? 'ru/' + png(r.key) + '?t=' + ed : 'original/' + png(r.key);
+    $('zoom').querySelector('.cap').textContent = r.key + ' — ' + r.w + '×' + r.h + ' ' + fmtShort(r.format);
+  };
+  io.observe(d);
+  return d;
+}
+
+/* Полупрозрачные надписи (титры: белое с альфой ~25 %) не видны ни на каком
+   фоне. В этом режиме миниатюра перерисовывается с альфой ×4. */
+function boost(img) {
+  if (img.dataset.boosted) return;
+  const w = Math.min(img.naturalWidth, 512), h = Math.round(img.naturalHeight * w / img.naturalWidth) || 1;
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, w, h);
+  const id = cx.getImageData(0, 0, w, h), px = id.data;
+  for (let i = 3; i < px.length; i += 4) px[i] = Math.min(255, px[i] * 4);
+  cx.putImageData(id, 0, 0);
+  img.dataset.plain = img.src; img.src = cv.toDataURL(); img.dataset.boosted = '1';
+}
+
+/* Кнопка на карточке: сервер копирует оригинал в textures/ru (если ещё нет)
+   и открывает его в Photoshop. Сохранённый там файл -- и есть то, что уйдёт
+   в игру; страница перечитывает список, чтобы показать статус и превью. */
+async function edit(r, base) {
+  status('открываю ' + r.key + '…');
+  const j = await (await fetch('/api/texture-edit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ key: r.key, base: base && base !== r.key ? base : '' }) })).json();
+  if (!j.ok) { alert(j.error); status(); return; }
+  edited = j.textures;
+  if (base) { const b = byKey.get(base); if (b) refreshCard(b); }
+  status((j.fresh ? 'копия в textures/ru, открыта в ' : 'открыта в ') + j.editor + ' — сохраняйте там же (Ctrl+S)');
+  refreshCard(r);
+}
+
+async function reset(r) {
+  if (!confirm('Убрать нашу версию ' + r.key + '? В игре снова будет оригинал.')) return;
+  const j = await (await fetch('/api/texture-reset', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ key: r.key }) })).json();
+  if (!j.ok) { alert(j.error); return; }
+  edited = j.textures; refreshCard(r); status();
+}
+
+function refreshCard(r) {
+  const old = document.querySelector('.card[data-key="' + CSS.escape(r.key) + '"]');
+  if (old) old.replaceWith(card(r));
+}
+
+function render(reset) {
+  const list = visible();
+  const grid = $('grid');
+  if (reset) { grid.innerHTML = ''; shown = 0; }
+  const slice = list.slice(shown, shown + PAGE);
+  for (const r of slice) grid.appendChild(card(r));
+  shown += slice.length;
+  const old = $('more'); if (old) old.remove();
+  const more = document.createElement('div'); more.id = 'more';
+  if (shown < list.length) {
+    more.innerHTML = '<button>показать ещё (' + (list.length - shown) + ')</button>';
+    more.querySelector('button').onclick = () => render(false);
+  } else {
+    more.textContent = list.length ? 'это всё' : 'ничего не подходит под фильтр';
+  }
+  grid.appendChild(more);
+  status();
+}
+
+function status(msg) {
+  $('status').textContent = msg || ('картинок ' + rows.length + ' · в работе ' + Object.keys(edited).length
+    + ' · просмотрено ' + rows.filter(r => seen.has(r.key)).length);
+}
+
+
+
+function remember() {
+  const s = { arch: $('arch').value, q: $('q').value, minpx: $('minpx').value,
+              hideaux: $('hideaux').checked, onlyunseen: $('onlyunseen').checked,
+              bg: $('bg').value, boost: $('boost').checked };
+  try { localStorage.setItem('texFilters', JSON.stringify(s)); } catch (e) {}
+}
+function restore() {
+  try {
+    const s = JSON.parse(localStorage.getItem('texFilters') || 'null'); if (!s) return;
+    $('arch').value = s.arch || ''; $('q').value = s.q || ''; $('minpx').value = s.minpx || 64;
+    $('hideaux').checked = s.hideaux !== false; $('onlyunseen').checked = !!s.onlyunseen;
+    if (s.bg) { $('bg').value = s.bg; document.body.className = 'bg-' + s.bg; }
+    $('boost').checked = !!s.boost;
+  } catch (e) {}
+}
+
+async function load() {
+  const r = await fetch('/review/' + TABLE, { cache: 'no-store' });
+  if (!r.ok) { status('нет review/' + TABLE + ' — запустите tools/export_textures.py'); return; }
+  rows = parseTSV(await r.text());
+  byKey = new Map(rows.map(x => [x.key, x]));
+  try { edited = (await (await fetch('/api/tables', { cache: 'no-store' })).json()).textures || {}; } catch (e) {}
+  const archs = [...new Set(rows.map(r => r.archive))].sort();
+  for (const a of archs) {
+    const o = document.createElement('option'); o.value = a;
+    o.textContent = a + ' (' + rows.filter(r => r.archive === a).length + ')';
+    $('arch').appendChild(o);
+  }
+  restore();
+  render(true);
+}
+
+for (const id of ['arch', 'minpx', 'hideaux', 'onlyunseen', 'onlyedited']) $(id).onchange = () => { remember(); render(true); };
+/* Вернулись из Photoshop -- подхватить свежие правки без F5. */
+window.addEventListener('focus', async () => {
+  try {
+    const t = (await (await fetch('/api/tables', { cache: 'no-store' })).json()).textures || {};
+    const changed = Object.keys(t).filter(k => t[k] !== edited[k]).concat(Object.keys(edited).filter(k => !(k in t)));
+    edited = t;
+    for (const k of changed) { const r = rows.find(x => x.key === k); if (r) refreshCard(r); }
+    if (changed.length) status();
+  } catch (e) {}
+});
+$('bg').onchange = () => { document.body.className = 'bg-' + $('bg').value; remember(); };
+$('boost').onchange = () => { remember(); render(true); };
+$('q').oninput = () => { remember(); render(true); };
+$('zoom').onclick = () => { $('zoom').style.display = 'none'; };
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') $('zoom').style.display = 'none';
+});
+load();
+</script>
+</body>
+</html>

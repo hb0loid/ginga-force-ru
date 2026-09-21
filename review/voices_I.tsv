@@ -1,0 +1,148 @@
+n	scene	char	keys	cue	lines	sec	expect_sec	ja	en	ru	wav	voiced	status	note	ru_draft
+1	I01	VI	I01-03-VI	I01-01-VI	1	2.41	3.0	すでに起動シーケンスは開始した	The activation sequence has already begun.	Запуск уже начался.	VI_Viridian/I01-01-VI.wav		ok		
+2	I01	VI	I01-04-VI	I01-02-VI	1	2.08	1.4	時遅しだよ、諸君	You are too late.	Вы опоздали.	VI_Viridian/I01-02-VI.wav		ok		
+3	I01	AL	I01-05-AL	I01-03-AL	1	0.86	0.3	くっ……	Dammit...	Проклятье...	AL_Alex/I01-03-AL.wav		ok		
+4	I01	SP	I01-06-SP	I01-04-SP	1	3.20	3.7	こちらでもシステムの起動を\n確認しました	We have also confirmed the system\nhas been activated.	Мы тоже подтверждаем,\nчто система запущена.	SP_Specia/I01-04-SP.wav		ok		
+5	I01	SP	I01-07-SP I01-08-SP	I01-05-SP	2	6.85	7.3	起動の最終段階では軌道上の\n星間アンテナ施設で\nコントロールする必要があります	In order to take control during the\nfinal activation sequence...\n... he must reach the interplanetary antenna\nat the top of the orbital tower.	Чтобы взять управление на финальной\nстадии запуска...\n...ему нужно добраться до межпланетной антенны\nна вершине орбитальной башни.	SP_Specia/I01-05-SP.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+6	I01	SP	I01-09-SP	I01-07-SP	1	3.75	3.7	ビリジアンはそこへ向かうと\n考えられます	I believe that is where Viridian will be heading.	Полагаю, именно туда Виридиан и направляется.	SP_Specia/I01-07-SP.wav		ok		
+7	I01	VI	I01-10-VI	I01-08-VI	1	1.94	2.0	君らには何もできんさ	There is nothing you can do now.	Вы уже ничего не сможете сделать.	VI_Viridian/I01-08-VI.wav		ok		
+8	I02	AL	I02-04-AL	I02-03-AL	1	1.79	2.2	ブリューナク艦フル装備か！	Seems like the Brionac’s fully loaded!	Похоже, «Брионак» вооружён под завязку!	AL_Alex/I02-03-AL.wav		ok		
+9	I02	MA	I02-05-MA	I02-04-MA	1	1.87	2.0	こんな戦艦相手なんて……	How are we supposed to take on a warship like this...	И как нам справиться с таким кораблём...	MA_Margaret/I02-04-MA.wav		ok		
+10	I02	AL	I02-06-AL	I02-05-AL	1	1.30	1.0	成せば成る！	Where there’s a will, there’s a way!	Было бы желание, а способ найдётся!	AL_Alex/I02-05-AL.wav		ok		
+11	I02	AL	I02-07-AL	I02-06-AL	1	2.49	2.6	怖じ気づいたって始まらないぜ！！	If you let fear get to you,\nit’ll be over before it’s even started!	Если поддашься страху,\nвсё кончится, не начавшись!	AL_Alex/I02-06-AL.wav		ok		
+12	I02	MA	I02-08-MA	I02-07-MA	1	0.95	0.6	そうね	You’re right.	Ты прав.	MA_Margaret/I02-07-MA.wav		ok		
+13	I03	MA	I03-01-MA	I03-01-MA	1	1.35	1.5	発進したわ、追って！	It’s taken off, after it!	Он взлетает, за ним!	MA_Margaret/I03-01-MA.wav		ok		
+14	I03	AL	I03-02-AL	I03-02-AL	1	0.59	0.5	よっしゃ！	Alright!	Понял!	AL_Alex/I03-02-AL.wav		ok		
+15	I03	MA	I03-04-MA	I03-04-MA	1	3.57	4.5	エンジンから再び熱源反応！\n真後ろにいたら危ないわ！	Heat source detected coming from the engines.\nIt’s dangerous to be right behind them!	От двигателей идёт тепловой поток.\nДержаться прямо позади опасно!	MA_Margaret/I03-04-MA.wav		ok		
+16	I03	AL	I03-06-AL	I03-05-AL	1	2.94	3.1	くっ、派手にエンジンを\n噴かしやがって……	Nngh, bastards with their flashy engines...	Ну и двигатели у них, показушники...	AL_Alex/I03-05-AL.wav		ok		
+17	I03	AL	I03-07-AL	I03-06-AL	1	1.88	1.8	このままじゃ離される	At this rate, we’re gonna lose it!	Такими темпами мы его упустим!	AL_Alex/I03-06-AL.wav		ok		
+18	I03	MA	I03-08-MA	I03-07-MA	1	3.48	5.4	エンジンにダメージを与えれば\n速度を落とせるかもしれない	We might be able to slow it down\nif we damage the engines.	Если повредить двигатели,\nон, возможно, замедлится.	MA_Margaret/I03-07-MA.wav		ok		
+19	I03	MA	I03-09-MA	I03-08-MA	1	1.14	1.5	エンジンを狙って！	Aim for the engines!	Целься по двигателям!	MA_Margaret/I03-08-MA.wav		ok		
+20	I03	AL	I03-10-AL	I03-09-AL	1	2.31	1.6	よっしゃ、やってやるぜ	Yeah, let’s do this!	Да, сделаем!	AL_Alex/I03-09-AL.wav		ok		
+21	I04	AL	I04-01-AL	I04-01-AL	1	2.03	1.4	エンジン1機破壊！	Engine 1 down!	Первый двигатель готов!	AL_Alex/I04-01-AL.wav		ok		
+22	I04	VI	I04-02-VI	I04-02-VI	1	2.76	2.1	くっ、こざかしいやつらめ	Nngh, clever little insects.	Кх, хитрые насекомые.	VI_Viridian/I04-02-VI.wav		ok		
+23	I04	MA	I04-03-MA	I04-03-MA	1	2.63	2.9	速度が落ちたわ\n今のうちに前進よ	It’s slowed down.\nLet’s catch up while we can.	Он замедлился.\nДогоняем, пока есть возможность.	MA_Margaret/I04-03-MA.wav		ok		
+24	I05	VI	I05-01-VI	I05-01-VI	1	3.62	3.4	フッ、そんな機体では\n火力も推力も足りん	Tch, their aircraft has nowhere near\nenough firepower or thrust.	Тц, их машине не хватает ни огневой мощи,\nни тяги.	VI_Viridian/I05-01-VI.wav		ok		
+25	I05	VI	I05-02-VI	I05-02-VI	1	1.75	1.9	何をしたって無駄だよ	It matters not what they do,\nit is already over for them.	Что бы они ни делали,\nдля них всё уже кончено.	VI_Viridian/I05-02-VI.wav		ok		
+26	I06	AL	I06-01-AL	I06-01-AL	1	2.12	2.1	エンジンもういっちょ破壊！	Another engine offline!	Ещё один двигатель вышел из строя!	AL_Alex/I06-01-AL.wav		ok		
+27	I07	VI	I07-01-VI	I07-01-VI	1	3.80	3.3	くそ、あの小型機で\nなぜここまで出来る？	Damn, how could such a pathetic\nlittle aircraft have gotten this far?	Проклятье, как эта жалкая машинка\nсумела зайти так далеко?	VI_Viridian/I07-01-VI.wav		ok		
+28	I07	VI	I07-02-VI	I07-02-VI	1	1.60	1.9	これで振り払ってやる！	It is about time I brush you off\nonce and for all!	Пора стряхнуть вас\nраз и навсегда!	VI_Viridian/I07-02-VI.wav		ok		
+29	I08	MA	I08-01-MA	I08-01-MA	1	2.40		エンジン3機破壊！\nもうすこしよ！	Engine 3 destroyed! Just a little further!	Три двигателя уничтожены!\nЕщё немного!	MA_Margaret/I08-01-MA.wav		ok	сверено на слух	
+30	I09	AL	I09-02-AL		1		1.1	うぉっと、あぶねぇ	Whoa, that was close!	Ух, чуть не задело!			без озвучки	реплика есть, оригинального клипа нет	
+31	I09	MA	I09-01-MA	I09-01-MA	1	1.95		前方に艦橋！\n気をつけて！	Be careful, the bridge is straight ahead!	Впереди рубка!\nОсторожно!	MA_Margaret/I09-01-MA.wav		ok	сверено на слух	
+32	I09	AL	I09-02-AL	I09-02-AL	1	1.94		うぉっと、あぶねぇ	Whoa, that was close!	Ух, чуть не задело.	AL_Alex/I09-02-AL.wav		ok	сверено на слух	
+33	I12	VI	I12-02-VI		1		3.8	この艦の火力を甘く見るな\n地獄に送ってやる	Do not underestimate this ship’s firepower.\nTo hell with you all!	Не недооценивайте огневую мощь этого корабля.\nГореть вам всем!			без озвучки	реплика есть, оригинального клипа нет	
+34	I12	AL	I12-03-AL		1		3.4	その言葉、そっくりそのまま\n返してやるぜ！	Hah, I could say the exact same to you!	Ха, могу сказать тебе то же самое!			без озвучки	реплика есть, оригинального клипа нет	
+35	I10	MA	I10-01-MA	I09-04-MA	1	1.47		うしろ！よけて！	Watch your back!	Сзади! Уходи!	MA_Margaret/I09-04-MA.wav		ok	сверено на слух	
+36	I12	MA	I12-08-MA		1		2.1	後方から敵機\n気をつけて！	Watch out! Enemies coming from behind!	Берегись! Враги заходят сзади!			без озвучки	реплика есть, оригинального клипа нет	
+37	I12	AL	I12-09-AL		1		0.4	了解！	Gotcha!	Понял!			без озвучки	реплика есть, оригинального клипа нет	
+38	I11	MA	I11-01-MA	I10-01-MA	1	2.78		全方位の砲門から高エネルギー反応！！	High energy detected coming from\nweapons in all directions!	Во всех орудиях всплеск энергии!!	MA_Margaret/I10-01-MA.wav		ok	сверено на слух	
+39	I11	AL	I11-03-AL	I10-03-AL	1	0.95		うあぁぁーー！	What the—!	А-а-а-а!	AL_Alex/I10-03-AL.wav		ok	сверено на слух	
+40	I13	AL	I13-01-AL	I11-01-AL	1	1.30	1.2	左舷に出るぞ！	Pulling over to the left!	Ухожу влево!	AL_Alex/I11-01-AL.wav		ok		
+41	I13	VI	I13-02-VI	I11-02-VI	1	4.23	3.8	この艦の火力を甘く見るな\n地獄に送ってやる	Do not underestimate this ship’s firepower.\nTo hell with you all!	Не недооценивайте огневую мощь этого корабля.\nГореть вам всем!	VI_Viridian/I11-02-VI.wav		ok		
+42	I13	AL	I13-03-AL	I11-03-AL	1	3.35	3.4	その言葉、そっくりそのまま\n返してやるぜ！	Hah, I could say the exact same to you!	Ха, могу сказать тебе то же самое!	AL_Alex/I11-03-AL.wav		ok		
+43	I13	MA	I13-05-MA	I11-05-MA	1	1.64	1.6	ミサイル反応多数！	Multiple incoming missiles detected!	Обнаружено множество ракет!	MA_Margaret/I11-05-MA.wav		ok		
+44	I13	MA	I13-06-MA	I11-06-MA	1	2.07	2.7	さく裂するタイプのミサイルね	They’re the explosive type, got it?	Они фугасные, ясно?	MA_Margaret/I11-06-MA.wav		ok		
+45	I13	MA	I13-07-MA	I11-07-MA	1	1.90	2.5	爆発に巻き込まれたらダメよ！	Be careful not to get caught\nin their explosions!	Осторожно, не попади\nпод их взрывы!	MA_Margaret/I11-07-MA.wav		ok		
+46	I13	MA	I13-08-MA	I11-08-MA	1	1.99	2.1	後方から敵機\n気をつけて！	Watch out! Enemies coming from behind!	Берегись! Враги заходят сзади!	MA_Margaret/I11-08-MA.wav		ok		
+47	I13	AL	I13-09-AL	I11-09-AL	1	0.49	0.4	了解！	Gotcha!	Понял!	AL_Alex/I11-09-AL.wav		ok		
+48	I13	MA	I13-11-MA	I11-11-MA	1	1.62	2.3	こっち側にもハッチがあるわ	There’s a hatch on this side, too.	С этой стороны тоже есть люк.	MA_Margaret/I11-11-MA.wav		ok		
+49	I13	MA	I13-12-MA	I11-12-MA	1	0.94	1.2	ハッチを狙って	Aim for the hatch!	Целься в люк!	MA_Margaret/I11-12-MA.wav		ok		
+50	I13	AL	I13-13-AL	I11-13-AL	1	0.68	0.4	了解！	Roger!	Принято!	AL_Alex/I11-13-AL.wav		ok		
+51	I14	AL	I14-01-AL	I12-01-AL	1	1.52	1.6	艦の右舷に出るぞ！	Pulling over to the right!	Ухожу вправо!	AL_Alex/I12-01-AL.wav		ok		
+52	I14	VI	I14-02-VI	I12-02-VI	1	4.99	4.5	自ら懐に飛び込んでくるとは\n余程死にたいようだな	You must have a death wish\ncrawling your way this far.	Вы, должно быть, ищете смерти,\nраз доползли так далеко.	VI_Viridian/I12-02-VI.wav		ok		
+53	I14	AL	I14-03-AL	I12-03-AL	1	2.34	2.3	命に代えても止めてやるぜ！！	I’m taking you down, no matter what!	Я тебя достану, чего бы это ни стоило!	AL_Alex/I12-03-AL.wav		ok		
+54	I14	MA	I14-04-MA	I12-04-MA	1	1.78	1.8	多数の小型機が接近	Multiple small aircraft incoming.	Заходит множество малых машин.	MA_Margaret/I12-04-MA.wav		ok		
+55	I14	MA	I14-05-MA	I12-05-MA	1	1.57	2.0	舷側砲にも気をつけて！	Be careful of the ship’s side guns as well!	И берегись бортовых орудий корабля!	MA_Margaret/I12-05-MA.wav		ok		
+56	I14	AL	I14-06-AL	I12-06-AL	1	0.58	0.5	よっしゃ！	Alright!	Понял!	AL_Alex/I12-06-AL.wav		ok		
+57	I14	MA	I14-08-MA	I12-08-MA	1	2.73	3.4	やや前方に、艦載機射出用\nハッチがあるわ	Carrier aircraft ejection hatch\nlocated just ahead!	Прямо впереди выпускной люк\nносителя!	MA_Margaret/I12-08-MA.wav		ok		
+58	I14	MA	I14-09-MA	I12-09-MA	1	1.87		射出部は装甲が薄いはず	The ejection port should only\nhave light armor.	У пусковой броня должна быть тоньше.	MA_Margaret/I12-09-MA.wav		ok	сверено на слух	
+59	I14	AL	I14-11-AL		1		0.4	了解！	Roger!	Принято!			без озвучки	реплика есть, оригинального клипа нет	
+60	I14	MA	I14-10-MA	I12-10-MA	1	1.00		ハッチを狙って	Aim for the hatch!	Бей по люку.	MA_Margaret/I12-10-MA.wav		ok	сверено на слух	
+61	I14	AL	I14-11-AL	I12-11-AL	1	0.61		了解！	Roger!	Принято!	AL_Alex/I12-11-AL.wav		ok	сверено на слух	
+62	I14	MA	I14-12-MA	I12-12-MA	1	2.17		ハッチ横のビーム砲\n来るわよ！！	The laser cannon beside the hatch\nis about to fire!	Лучевое орудие у люка.\nСейчас выстрелит!!	MA_Margaret/I12-12-MA.wav		ok	сверено на слух	
+63	I14	AL	I14-14-AL	I12-13-AL	1	0.68		ちょっ！！	Wha—?!	Эй!!	AL_Alex/I12-13-AL.wav		ok	сверено на слух	
+64	I15	VI	I15-02-VI		1		4.5	自ら懐に飛び込んでくるとは\n余程死にたいようだな	You must have a death wish\ncrawling your way this far.	Вы, должно быть, ищете смерти,\nраз доползли так далеко.			без озвучки	реплика есть, оригинального клипа нет	
+65	I14	AL	I14-15-AL	I12-14-AL	1	1.41		こりゃきっついぜ！！	Argh, we’re in trouble now!	Ну и жарко же!!	AL_Alex/I12-14-AL.wav		ok	сверено на слух	
+66	I14	MA	I14-16-MA	I12-15-MA	1	2.08		弾道をよく見て避けるのよ！！	Mind the weapon’s path so that you\ncan best avoid its fire.	Смотри на трассы и уходи!!	MA_Margaret/I12-15-MA.wav		ok	сверено на слух	
+67	I14	AL	I14-18-AL	I12-17-AL	1	1.72		まだまだ来やがる！！	Still more comin’!	Всё лезут и лезут!!	AL_Alex/I12-17-AL.wav		ok	сверено на слух	
+68	I16	MA	I16-01-MA	I13-01-MA	1	1.21		甲板に出るわ	Flying above the deck.	Выходим на палубу.	MA_Margaret/I13-01-MA.wav		ok	сверено на слух	
+69	I16	AL	I16-02-AL	I13-02-AL	1	2.14		くっ、砲門だらけだ	Nngh, gunports everywhere.	Чёрт, тут сплошные орудия.	AL_Alex/I13-02-AL.wav		ok	сверено на слух	
+70	I15	MA	I15-12-MA		1		2.5	ハッチ横のビーム砲\n来るわよ！！	The laser cannon beside the hatch\nis about to fire!	Лазерная пушка рядом с люком\nготовится к выстрелу!			без озвучки	реплика есть, оригинального клипа нет	
+71	I16	AL	I16-03-AL	I13-03-AL	1	2.72		こりゃあ全部を相手してたら\nきりがねえぞ	There’d be no end to it if we\ntook ‘em on one by one.	Если со всеми возиться,\nконца этому не будет.	AL_Alex/I13-03-AL.wav		ok	сверено на слух	
+72	I16	MA	I16-04-MA	I13-04-MA	1	1.87		うーん、どうすれば……	Hmmm, what should we do...	Так, и что же делать…	MA_Margaret/I13-04-MA.wav		ok	сверено на слух	
+73	I15	AL	I15-18-AL		1		1.6	まだまだ来やがる！！	Still more comin’!	Всё лезут и лезут!			без озвучки	реплика есть, оригинального клипа нет	
+74	I16	MA	I16-06-MA	I13-06-MA	1	2.81		左右のビーム砲は予備があるタイプね	The laser cannons to the left\nand right are self-repairing.	Лучевые орудия по бортам — с запасными.	MA_Margaret/I13-06-MA.wav		ok	сверено на слух	
+75	I16	AL	I16-02-AL		1		1.5	くっ、砲門だらけだ	Nngh, gunports everywhere.	Кх, амбразуры повсюду.			без озвучки	реплика есть, оригинального клипа нет	
+76	I16	AL	I16-03-AL		1		3.5	こりゃあ全部を相手してたら\nきりがねえぞ	There’d be no end to it if we\ntook ‘em on one by one.	Если бить по одной,\nэто никогда не кончится.			без озвучки	реплика есть, оригинального клипа нет	
+77	I16	MA	I16-07-MA	I13-07-MA	1	2.22		破壊してもまた復活してくるわ	They’ll come right back\nif you destroy them.	Собьёшь — они снова встанут.	MA_Margaret/I13-07-MA.wav		ok	сверено на слух	
+78	I16	MA	I16-08-MA	I13-08-MA	1	2.40		中央のVLS16門を狙って	Target the VLS16 at the center!	Бей по шестнадцати пусковым в центре.	MA_Margaret/I13-08-MA.wav		ok	сверено на слух	
+79	I16	AL	I16-09-AL	I13-09-AL	1	1.95	1.6	よっしゃ！\nやってみるぜ！	Got it! I’ll give it a shot!	Понял! Попробую!	AL_Alex/I13-09-AL.wav		ok		
+80	I17	AL	I17-02-AL	I14-02-AL	1	1.06	0.9	ハッチ破壊！！	Hatch destroyed!	Люк уничтожен!	AL_Alex/I14-02-AL.wav		ok		
+81	I17	AL	I17-04-AL	I14-04-AL	1	2.39	2.1	くっ、なんか出てきやがった！	Damn, something just came out!	Чёрт, оттуда что-то вылезло!	AL_Alex/I14-04-AL.wav		ok		
+82	I17	MA	I17-06-MA	I14-06-MA	1	2.55	3.5	こんなのを相手にしてる\n場合じゃないのに！	We don’t have time to waste\non fighting this thing.	У нас нет времени\nвозиться с этой штукой.	MA_Margaret/I14-06-MA.wav		ok		
+83	I17	VI	I17-08-VI	I14-07-VI	1	2.60	2.8	せいぜい頑張って追いつくんだな	You’re doing quite well to keep up.	Неплохо держитесь.	VI_Viridian/I14-07-VI.wav		ok		
+84	I18	AL	I18-02-AL	I15-02-AL	1	0.82	0.9	ハッチ破壊！！	Hatch destroyed!	Люк уничтожен!	AL_Alex/I15-02-AL.wav		ok		
+85	I18	AL	I18-04-AL	I15-04-AL	1	1.92	2.1	くっ、なんか出てきやがった！	Damn, something just came out!	Чёрт, оттуда что-то вылезло!	AL_Alex/I15-04-AL.wav		ok		
+86	I18	MA	I18-06-MA	I15-06-MA	1	2.54	3.5	こんなのを相手にしてる\n場合じゃないのに！	We don't have time to be\nbothered fighting this thing.	У нас нет времени\nотвлекаться на эту штуку.	MA_Margaret/I15-06-MA.wav		ok		
+87	I18	VI	I18-08-VI	I15-07-VI	1	3.93	3.3	ふ、おまえらの相手などそいつで十分だ	Hmph, this is a more than adequate adversary for you.	Хм, для вас это более чем достойный противник.	VI_Viridian/I15-07-VI.wav		ok		
+88	I19	AL	I19-02-AL	I16-02-AL	1	1.51	1.0	中型機、破壊！	Mid-sized aircraft destroyed!	Средняя машина уничтожена!	AL_Alex/I16-02-AL.wav		ok		
+89	I19	VI	I19-03-VI	I16-03-VI	1	3.21	2.9	ふん、どいつもこいつも\n役立たずめ	Hmph, useless garbage, the lot of them.	Хм, бесполезный хлам, все до одного.	VI_Viridian/I16-03-VI.wav		ok		
+90	I20	AL	I20-01-AL	I17-01-AL	1	1.72	1.3	よし、ハッチ破壊！！	Yes! Hatch destroyed!	Есть! Люк уничтожен!	AL_Alex/I17-01-AL.wav		ok		
+91	I20	MA	I20-03-MA	I17-03-MA	1	0.68	0.4	なに？	Huh?	А?	MA_Margaret/I17-03-MA.wav		ok		
+92	I20	AL	I20-04-AL	I17-04-AL	1	1.80	1.2	おいおいおい……	Whoa now...	Ого, погоди...	AL_Alex/I17-04-AL.wav		ok		
+93	I20	AL	I20-05-AL	I17-05-AL	1	2.50	2.6	艦載機が大量に出てきやがった！	Look at all those carrier aircraft!	Ты глянь, сколько носителей!	AL_Alex/I17-05-AL.wav		ok		
+94	I20	VI	I20-07-VI	I17-07-VI	1	1.09	0.8	ふははは	Ha ha ha!	Ха-ха-ха!	VI_Viridian/I17-07-VI.wav		ok		
+95	I20	VI	I20-08-VI	I17-08-VI	1	1.40	1.8	押しつぶしてしまえ	Crush them!	Раздавите их!	VI_Viridian/I17-08-VI.wav		ok		
+96	I21	MA	I21-01-MA	I18-01-MA	1	1.13	1.2	艦首に出るわ	We’re nearly at the top!	Мы почти на вершине!	MA_Margaret/I18-01-MA.wav		ok		
+97	I21	AL	I21-03-AL	I18-03-AL	1	2.23	1.7	うおっ、なんて弾幕だ！	Wow, what a barrage!	Ух, какой шквал!	AL_Alex/I18-03-AL.wav		ok		
+98	I21	VI	I21-04-VI	I18-04-VI	1	3.50	4.2	この圧倒的な火力差に敵うとでも\n思っているのか？	You think you can overcome such an\noverwhelming difference in firepower?	Вы думаете, что перекроете такую\nподавляющую разницу в огневой мощи?	VI_Viridian/I18-04-VI.wav		ok		
+99	I22	AL	I22-02-AL	I19-01-AL	1	1.68	1.2	よし！破壊した！	Alright! We got ‘em!	Отлично! Достали!	AL_Alex/I19-01-AL.wav		ok		
+100	I22	VI	I22-03-VI	I19-02-VI	1	2.26	0.9	くっ、まさか……	Dammit, how could this happen...	Проклятье, как это могло случиться...	VI_Viridian/I19-02-VI.wav		ok		
+101	I23	AL	I23-01-AL	I20-01-AL	1	2.67	3.4	もうかなりダメージを与えたはずだぞ	We’ve already damaged it so much...	Мы ему столько всего разнесли...	AL_Alex/I20-01-AL.wav		ok		
+102	I23	MA	I23-02-MA	I20-02-MA	1	3.15	2.9	そうね\nでもまだ推力が落ちないわ	Yeah, but its propulsion system still shows\nno signs of slowing.	Да, но его двигательная установка\nдаже не думает сбавлять.	MA_Margaret/I20-02-MA.wav		ok		
+103	I23	VI	I23-03-VI	I20-03-VI	1	4.04	3.3	くそ、どうしてこの艦が\nおまえらなどに……	Damn, how could someone like you\ndo this to my ship...	Проклятье, как кто-то вроде вас\nмог сотворить такое с моим кораблём...	VI_Viridian/I20-03-VI.wav		ok		
+104	I23	VI	I23-04-VI	I20-04-VI	1	4.20	2.9	私を本気で怒らせたら\nどうなるか	So you want to see me\nwhen I’m really angry?	Значит, хотите увидеть меня\nпо-настоящему разгневанным?	VI_Viridian/I20-04-VI.wav		ok		
+105	I23	VI	I23-05-VI I23-06-VI	I20-06-VI	2	3.24	3.0	みせてやろう\n全ビーム砲\n照射開始！	Then I will show you!\nAll beams, commence exposure!	Так я вам покажу!\nВсе излучатели — огонь!	VI_Viridian/I20-06-VI.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+106	I23	MA	I23-08-MA	I20-08-MA	1	0.67	0.3	きゃっ！	Ahhh!	А-а-а!	MA_Margaret/I20-08-MA.wav		ok		
+107	I23	AL	I23-09-AL	I20-09-AL	1	0.68	0.3	くっ！	Nngh!	Н-н-ну!	AL_Alex/I20-09-AL.wav		ok		
+108	I23	AL	I23-10-AL	I20-10-AL	1	2.33	2.7	ここまで来て\nやられてたまるか！	We’ve come too far, there’s no way\nwe’re giving up now!	Мы столько прошли, теперь\nточно не сдадимся!	AL_Alex/I20-10-AL.wav		ok		
+109	I23	MA	I23-12-MA	I20-12-MA	1	3.04	3.6	側面のビーム砲はいくらでも\n出てくるわ	There’s no end to the laser cannons\npopping out from the sides.	Лазерные пушки по бортам\nлезут без конца.	MA_Margaret/I20-12-MA.wav		ok		
+110	I23	MA	I23-13-MA	I20-13-MA	1	2.82	2.7	中央の副砲を重点的に狙うのよ！	We should focus on the secondary cannons in the middle!	Надо бить по вспомогательным орудиям в центре!	MA_Margaret/I20-13-MA.wav		ok		
+111	I23	AL	I23-14-AL	I20-14-AL	1	1.11	1.1	よっしゃーー！	Let’s do it!	Давай!	AL_Alex/I20-14-AL.wav		ok		
+112	I23	AL	I23-15-AL	I20-15-AL	1	1.56	1.2	うぉ～～～～～	Whoa!	Ого!	AL_Alex/I20-15-AL.wav		ok		
+113	I24	VI	I24-02-VI	I21-01-VI	1	1.16	0.6	なぜだ！	How could this happen?	Как это могло случиться?	VI_Viridian/I21-01-VI.wav		ok		
+114	I24	VI	I24-03-VI	I21-02-VI	1	3.43	3.5	あんな小型機一機、\nなぜ追い払えないのだ！！	How am I unable to fight off such a\npathetic little aircraft?!	Почему я не могу отбиться\nот какой-то жалкой машинки?!	VI_Viridian/I21-02-VI.wav		ok		
+115	I25	AL	I25-02-AL	I22-01-AL	1	1.35	1.4	うぉりゃ～～～～～	Yesss!	Да-а!	AL_Alex/I22-01-AL.wav		ok		
+116	I25	MA	I25-04-MA	I22-02-MA	1	2.82	2.8	やったわ\n戦艦の推力が落ちていく	We did it!\nThe warship is slowing down.	Получилось!\nКорабль замедляется.	MA_Margaret/I22-02-MA.wav		ok		
+117	I25	AL	I25-05-AL	I22-03-AL	1	1.22	1.1	止まったのか……？	Are the engines down?	Двигатели встали?	AL_Alex/I22-03-AL.wav		ok		
+118	I25	MA	I25-06-MA	I22-04-MA	1	0.89	0.8	たぶんね	I think so...	Кажется, да...	MA_Margaret/I22-04-MA.wav		ok		
+119	I25	MA	I25-07-MA	I22-06-MA	1	2.85	2.9	まって！\n戦艦から高エネルギー反応！	No, wait! I’m detecting a high energy source\ncoming from the warship!	Нет, стой! Фиксирую мощный всплеск энергии\nс корабля!	MA_Margaret/I22-06-MA.wav		ok		
+120	I25	AL	I25-09-AL	I22-07-AL	1	0.78	0.7	やばいっ！！	Oh no!	О нет!	AL_Alex/I22-07-AL.wav		ok		
+121	I25	VI	I25-11-VI	I22-09-VI	1	2.93	2.0	まだだ、まだ終わらんぞ！	This is not over yet!	Это ещё не конец!	VI_Viridian/I22-09-VI.wav		ok		
+122	I26	MA	I26-01-MA	I23-01-MA	1	4.03	5.9	あとすこしで、アンテナ施設につながる\n軌道カタパルトに到達するわ	We’ll soon arrive at the orbital catapult that\nconnects to the antenna facility.	Скоро мы будем у орбитальной катапульты,\nведущей к антенне.	MA_Margaret/I23-01-MA.wav		ok		
+123	I26	MA	I26-02-MA	I23-02-MA	1	1.87	2.7	その前になんとしても\n止めなきゃ！	We have to do whatever it takes to stop him\nbefore he reaches it!	Нужно остановить его любой ценой,\nпока он туда не добрался!	MA_Margaret/I23-02-MA.wav		ok		
+124	I26	MA	I26-04-MA	I23-04-MA	1	1.47	1.8	まずいわ、時間がない	We’re running out of time.	Время на исходе.	MA_Margaret/I23-04-MA.wav		ok		
+125	I27	MA	I27-01-MA	I24-01-MA	1	1.31	1.6	もう間に合わない！	We’re not gonna make it!	Мы не успеваем!	MA_Margaret/I24-01-MA.wav		ok		
+126	I27	VI	I27-02-VI	I24-02-VI	1	3.37	2.0	はっはっはっ\n残念だったな	Ha ha ha!\nHow unfortunate.	Ха-ха-ха!\nКакая жалость.	VI_Viridian/I24-02-VI.wav		ok		
+127	I27	VI	I27-03-VI	I24-03-VI	1	2.43	2.1	この星と運命を共にしろ	Your fate shall be the same as this planet’s.	Ваша судьба будет такой же, как у этой планеты.	VI_Viridian/I24-03-VI.wav		ok		
+128	I27	AL	I27-04-AL	I24-04-AL	1	0.88	0.3	くっ	Dammit.	Проклятье.	AL_Alex/I24-04-AL.wav		ok		
+129	I12	AL	I12-01-AL		1			左舷に出るぞ！	Pulling over to the left!	Выхожу к левому борту!			дубль	та же запись, что у I11-01-AL (вторая ветка боя)	
+130	I12	MA	I12-05-MA		1			ミサイル反応多数！	Multiple incoming missiles detected!	Множество ракет!			дубль	та же запись, что у I11-05-MA (вторая ветка боя)	
+131	I12	MA	I12-06-MA		1			さく裂するタイプのミサイルね	They’re the explosive type, got it?	Это осколочные.			дубль	та же запись, что у I11-06-MA (вторая ветка боя)	
+132	I12	MA	I12-07-MA		1			爆発に巻き込まれたらダメよ！	Be careful not to get caught\nin their explosions!	Под разрыв попадать нельзя!			дубль	та же запись, что у I11-07-MA (вторая ветка боя)	
+133	I12	MA	I12-11-MA		1			やや前方に、艦載機射出用\nハッチがあるわ	Damn, how could such a pathetic little aircraft\nhave gotten this far?	Чуть впереди люк\nдля выпуска палубных машин.			дубль	та же запись, что у I12-08-MA (вторая ветка боя)	
+134	I12	MA	I12-12-MA		1			射出部は装甲が薄いはず	The ejection port should only\nhave light armor.	У пусковой броня должна быть тоньше.			дубль	та же запись, что у I12-09-MA (вторая ветка боя)	
+135	I12	MA	I12-13-MA		1			ハッチを狙って	Aim for the hatch!	Бей по люку.			дубль	та же запись, что у I12-10-MA (вторая ветка боя)	
+136	I12	AL	I12-14-AL		1			了解！	Roger!	Принято!			дубль	та же запись, что у I12-11-AL (вторая ветка боя)	
+137	I15	AL	I15-01-AL		1			艦の右舷に出るぞ！	Pulling over to the right!	Выхожу к правому борту!			дубль	та же запись, что у I12-01-AL (вторая ветка боя)	
+138	I15	AL	I15-03-AL		1			命に代えても止めてやるぜ！！	I’m taking you down, no matter what!	Я остановлю тебя, чего бы это ни стоило!!			дубль	та же запись, что у I12-03-AL (вторая ветка боя)	
+139	I15	MA	I15-04-MA		1			多数の小型機が接近	Multiple small aircraft incoming.	Приближается множество малых машин.			дубль	та же запись, что у I12-04-MA (вторая ветка боя)	
+140	I15	MA	I15-05-MA		1			舷側砲にも気をつけて！	Be careful of the ship’s side guns as well!	И бортовые орудия не забывай!			дубль	та же запись, что у I12-05-MA (вторая ветка боя)	
+141	I15	AL	I15-06-AL		1			よっしゃ！	Alright!	Есть!			дубль	та же запись, что у I12-06-AL (вторая ветка боя)	
+142	I15	MA	I15-08-MA		1			こっち側にもハッチがあるわ	Carrier aircraft ejection hatch\nlocated just ahead!	С этой стороны тоже есть люк.			дубль	та же запись, что у I11-11-MA (вторая ветка боя)	
+143	I15	MA	I15-09-MA		1			ハッチを狙って	Aim for the hatch!	Бей по люку.			дубль	та же запись, что у I11-12-MA (вторая ветка боя)	
+144	I15	AL	I15-10-AL		1			了解！	Roger!	Принято!			дубль	та же запись, что у I11-13-AL (вторая ветка боя)	
+145	I15	AL	I15-14-AL		1			ちょっ！！	Wha—?!	Эй!!			дубль	та же запись, что у I12-13-AL (вторая ветка боя)	
+146	I15	AL	I15-15-AL		1			こりゃきっついぜ！！	Argh, we’re in trouble now!	Ну и жарко же!!			дубль	та же запись, что у I12-14-AL (вторая ветка боя)	
+147	I15	MA	I15-16-MA		1			弾道をよく見て避けるのよ！！	Mind the weapon’s path so that you\ncan best avoid its fire.	Смотри на трассы и уходи!!			дубль	та же запись, что у I12-15-MA (вторая ветка боя)	

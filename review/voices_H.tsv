@@ -1,0 +1,145 @@
+n	scene	char	keys	cue	lines	sec	expect_sec	ja	en	ru	wav	voiced	status	note	ru_draft
+1	H01	SP	H01-03-SP	H01-01-SP	1	1.58	1.3	見えてきました	The checkpoint is in view.	Контрольная точка в поле зрения.	SP_Specia/H01-01-SP.wav		ok		
+2	H01	MA	H01-04-MA	H01-02-MA	1	1.10	0.9	あのシャトル？	That shuttle?	Этот челнок?	MA_Margaret/H01-02-MA.wav		ok		
+3	H01	SP	H01-05-SP	H01-03-SP	1	3.77	3.4	はい、あちらのシャトルに\n着艦してください	Yes, that’s it.\nPrepare for docking.	Да, он.\nГотовьтесь к стыковке.	SP_Specia/H01-03-SP.wav		ok		
+4	H01	AL	H01-06-AL	H01-04-AL	1	0.48	0.4	了解	Roger.	Принято.	AL_Alex/H01-04-AL.wav		ok		
+5	H01	MA	H01-07-MA	H01-05-MA	1	2.61	2.7	さて、一体何が待っているのかしら	I wonder what’s waiting for us here.	Интересно, что нас там ждёт.	MA_Margaret/H01-05-MA.wav		ok		
+6	H01	FA	H01-09-FA	H01-07-FA	1	2.79	2.3	誰かと思えばお前らかいな	I thought I saw you kiddos out there.	Мне показалось, я вас там видел, детишки.	FA_Fang/H01-07-FA.wav		ok		
+7	H01	AL	H01-10-AL	H01-08-AL	1	0.61	0.6	フアン！！	Fuan!	Фуан!	AL_Alex/H01-08-AL.wav		ok		
+8	H01	MA	H01-11-MA	H01-09-MA	1	1.25	1.3	どうしてここに！！	How are you here?!	Как вы здесь оказались?!	MA_Margaret/H01-09-MA.wav		ok		
+9	H01	FA	H01-12-FA	H01-10-FA	1	3.62	3.4	どうしてもこうしても\nこれはわいの船や	Well, you see,\nthis is my ship.	Видите ли,\nэто мой корабль.	FA_Fang/H01-10-FA.wav		ok		
+10	H01	AL	H01-13-AL	H01-11-AL	1	3.89	5.6	だいたい、さっき軌道エレベーターで\n捕まえたままおいてきただろ	But we left you captured\nback in the orbital elevator!	Но мы оставили вас под арестом\nв орбитальном лифте!	AL_Alex/H01-11-AL.wav		ok		
+11	H01	FA	H01-14-FA	H01-12-FA	1	3.60	3.8	混乱に乗じて命からがら\n逃げ延びてきたんや	Well, in the midst of all that hullabaloo,\nI wrangled myself out of there.	Ну, в той суматохе\nя оттуда выкрутился.	FA_Fang/H01-12-FA.wav		ok		
+12	H01	FA	H01-15-FA	H01-13-FA	1	3.01	3.9	そこのスペシアちゃんも\n用があったみたいやしな	Little Specia over there had\nsomething to do with it too.	И малышка Спесия к этому\nтоже руку приложила.	FA_Fang/H01-13-FA.wav		ok		
+13	H01	SP	H01-17-SP	H01-14-SP	1	2.77	2.8	ここは隠れるのに最適でしたから…	This was the most optimal location to remain undetected.	Это было наилучшее место, чтобы остаться незамеченными.	SP_Specia/H01-14-SP.wav		ok		
+14	H01	SP	H01-18-SP H01-19-SP	H01-15-SP	2	6.30	6.4	もともと、フアンにシャトルを\n狙うように仕向けたのは\n私の情報によるものです	I routed the shuttle towards Fuan\nbased on the data I obtained.	Я направила челнок к Фуану\nна основании полученных данных.	SP_Specia/H01-15-SP.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+15	H01	FA	H01-20-FA	H01-17-FA	1	2.23	2.6	まんまと乗せられてしもうたわ	I got quite the ride.	Прокатился я знатно.	FA_Fang/H01-17-FA.wav		ok		
+16	H01	FA	H01-21-FA	H01-18-FA	1	5.80	5.6	しかしなぁ、セブンティアが壊滅したら\nわいの商売もあがったりやからな	But if Seventia goes sour,\nso does my business.	Но если Севентии конец,\nто и моему делу конец.	FA_Fang/H01-18-FA.wav		ok		
+17	H01	FA	H01-22-FA	H01-19-FA	1	1.20	1.1	協力したるわ	So I’ll lend you a hand.	Так что помогу вам.	FA_Fang/H01-19-FA.wav		ok		
+18	H01	FA	H01-23-FA	H01-20-FA	1	1.93	1.9	お客も二人見えとるで	We got two more guests, too.	У нас ещё двое гостей.	FA_Fang/H01-20-FA.wav		ok		
+19	H01	CE	H01-25-CE	H01-21-CE	1	3.52	3.7	これはこれは、どなたが\nいらっしゃるかと思えば……	Well, would you look at that.\nI believe we’ve met before?	Так-так, кого я вижу.\nКажется, мы уже встречались?	CE_Ceram/H01-21-CE.wav		ok		
+20	H01	TI	H01-26-TI	H01-22-TI	1	0.97	0.7	ちゃおー	Ciao!	Чао!	TI_Tiny/H01-22-TI.wav		ok		
+21	H01	AL	H01-27-AL	H01-23-AL	1	2.49	1.8	セラム！それにティニー！	Seram! Tini!	Серам! Тини!	AL_Alex/H01-23-AL.wav		ok		
+22	H01	AL	H01-28-AL	H01-24-AL	1	2.33	2.0	お前ら捕まってたはずじゃ？？	I thought we captured you guys?!	Мы же вас обоих задержали?!	AL_Alex/H01-24-AL.wav		ok		
+23	H01	CE	H01-29-CE	H01-25-CE	1	3.07	2.8	私を甘く見て頂いたら困りますね	You would be wise to not underestimate me.	Не стоит меня недооценивать.	CE_Ceram/H01-25-CE.wav		ok		
+24	H01	CE	H01-30-CE	H01-26-CE	1	5.02	4.8	あんな場所からは、裏から手を回して\nさっさと戻りましたよ	I found a way out from that place,\nand returned back in no time.	Я нашёл выход из того места\nи вернулся в два счёта.	CE_Ceram/H01-26-CE.wav		ok		
+25	H01	CE	H01-31-CE	H01-27-CE	1	2.43	2.6	これもビジネスというやつです	All part of the business.	Издержки ремесла.	CE_Ceram/H01-27-CE.wav		ok		
+26	H01	CE	H01-32-CE	H01-28-CE	1	4.28	4.2	少し前に、そちらのお嬢様から\n連絡を受けましてね	That lovely virtual lady\ncontacted me just a short while ago.	Эта очаровательная виртуальная дама\nсвязалась со мной совсем недавно.	CE_Ceram/H01-28-CE.wav		ok		
+27	H01	AL	H01-33-AL	H01-29-AL	1	0.99	0.9	スペシアが？	Specia?	Спесия?	AL_Alex/H01-29-AL.wav		ok		
+28	H01	SP	H01-34-SP	H01-30-SP	1	1.87		………	………	………	SP_Specia/H01-30-SP.wav		ok		
+29	H01	CE	H01-35-CE	H01-31-CE	1	5.62	6.2	これはマグニ社の一大スキャンダルですからね\n利用しない手はありませんよ	With a scandal like this within Magni Corp.,\nit seems to be all hands on deck.	При таком скандале внутри «Магни»\nпохоже, все средства хороши.	CE_Ceram/H01-31-CE.wav		ok		
+30	H01	CE	H01-36-CE	H01-32-CE	1	5.27	5.5	しかし、あなた方と手を組むことに\nなるとは思いませんでしたがね	But of all things, I didn’t expect\nto be teaming up with the two of you.	Но чего-чего, а работать заодно с вами двумя\nя не ожидал.	CE_Ceram/H01-32-CE.wav		ok		
+31	H01	MA	H01-37-MA	H01-33-MA	1	0.95	0.9	ティニーは？	And you, Tini?	А ты, Тини?	MA_Margaret/H01-33-MA.wav		ok		
+32	H01	TI	H01-38-TI	H01-34-TI	1	3.07	4.1	ボクもスペシアからメッセージを\n受け取ったんだ	Hee hee, Specia sent me a message, too.	Хи-хи, Спесия и мне написала.	TI_Tiny/H01-34-TI.wav		ok		
+33	H01	TI	H01-39-TI	H01-35-TI	1	2.67	3.1	この天才的な頭脳を\nかりたいんだって！	She said she needed a genius\nmastermind like me!	Сказала, что ей нужен гениальный\nмозг вроде меня!	TI_Tiny/H01-35-TI.wav		ok		
+34	H01	TI	H01-40-TI	H01-36-TI	1	3.25	3.2	さすがスペシアたん\n見る目がちがうよ	My girl Specia knows excellence\nwhen she sees it.	Моя Спеша умеет разглядеть\nнастоящий талант.	TI_Tiny/H01-36-TI.wav		ok		
+35	H01	MA	H01-41-MA	H01-37-MA	1	1.84	1.5	ずいぶんお気楽ね	You seem pretty chipper.	Ты что-то слишком бодрая.	MA_Margaret/H01-37-MA.wav		ok		
+36	H01	MA	H01-42-MA	H01-38-MA	1	2.58	3.6	いま何が起こってるか\nわかってるんでしょうね？	You do know what kind\nof situation we’re in, don’t you?	Ты хоть понимаешь,\nв каком мы положении?	MA_Margaret/H01-38-MA.wav		ok		
+37	H01	TI	H01-43-TI	H01-39-TI	1	4.08	3.9	わかってるよ！セブンティアの\nみんなを守るんでしょ？	Sure I do! We’re going to save\neveryone on Seventia, right?	Конечно! Мы же спасём\nвсех на Севентии, да?	TI_Tiny/H01-39-TI.wav		ok		
+38	H01	TI	H01-44-TI	H01-40-TI	1	2.40	2.6	ボクってば世界を救うヒロイン？	And I’ll be the stunning heroine leading the charge?	А я буду ослепительной героиней во главе?	TI_Tiny/H01-40-TI.wav		ok		
+39	H01	MA	H01-45-MA	H01-41-MA	1	2.21	2.5	大丈夫なのかしら\nこんなんで……	... Are we really going to be okay...	...И мы правда справимся...	MA_Margaret/H01-41-MA.wav		ok		
+40	H02	SP	H02-01-SP	H02-01-SP	1	2.57	2.5	お二人は私がお呼びしました	I called both of them here.	Я позвала их обоих.	SP_Specia/H02-01-SP.wav		ok		
+41	H02	SP	H02-02-SP	H02-02-SP	1	5.21	5.6	ティニーには、私をネットワークに\n再接続する手伝いをお願いします	Tini, please help me reconnect\nto the network.	Тини, помоги мне снова\nподключиться к сети.	SP_Specia/H02-02-SP.wav		ok		
+42	H02	TI	H02-03-TI	H02-03-TI	1	2.20	2.6	それならもう準備できてるよっ	Yep, ready when you are.	Ага, готова хоть сейчас.	TI_Tiny/H02-03-TI.wav		ok		
+43	H02	AL	H02-04-AL	H02-04-AL	1	0.41	0.3	早っ	Already?	Уже?	AL_Alex/H02-04-AL.wav		ok		
+44	H02	TI	H02-05-TI	H02-05-TI	1	4.52	4.8	天才ハッカー ティニー様には\nこのくらいちょちょいのちょいだよ	This is child’s play to a genius hacker\nlike Tini the Magnificent.	Для гениальной хакерши\nТини Великолепной это детская забава.	TI_Tiny/H02-05-TI.wav		ok		
+45	H02	TI	H02-06-TI	H02-06-TI	1	1.82	2.4	このターミナルからどうぞ	Use this terminal.	Пользуйся этим терминалом.	TI_Tiny/H02-06-TI.wav		ok		
+46	H02	MA	H02-08-MA	H02-08-MA	1	1.68	1.1	はい、繋げたわ	We’re in.	Мы в сети.	MA_Margaret/H02-08-MA.wav		ok		
+47	H02	SP	H02-09-SP	H02-09-SP	1	2.04	0.9	再接続開始……	Reconnecting...	Переподключение...	SP_Specia/H02-09-SP.wav		ok		
+48	H02	SP	H02-10-SP	H02-10-SP	1	1.88	1.6	ネゴシエーション中……	Sending data...	Передача данных...	SP_Specia/H02-10-SP.wav		ok		
+49	H02	SP	H02-11-SP	H02-11-SP	1	1.18	0.8	来ました！	Complete!	Готово!	SP_Specia/H02-11-SP.wav		ok		
+50	H02	SP	H02-12-SP	H02-12-SP	1	3.60	3.2	フアン、ブリッジのモニターを借ります	Fuan, requesting access to bridge monitor.	Фуан, прошу доступ к монитору мостика.	SP_Specia/H02-12-SP.wav		ok		
+51	H02	FA	H02-13-FA	H02-13-FA	1	1.18	0.9	あいよー	All yours.	Всё ваше.	FA_Fang/H02-13-FA.wav		ok		
+52	H02	MA	H02-16-MA	H02-16-MA	1	2.17	2.2	ちょっとなによ、どういうこと？	Wait, what is this?	Стоп, это что такое?	MA_Margaret/H02-16-MA.wav		ok		
+53	H02	FA	H02-17-FA	H02-17-FA	1	2.82	1.4	こりゃえらいこっちゃ	Well I’ll be darned.	Ну и дела.	FA_Fang/H02-17-FA.wav		ok		
+54	H02	SP	H02-18-SP	H02-18-SP	1	4.45	4.0	セブンティア全域に厳戒態勢が\n発動されています	All of Seventia has been\nput into high alert.	Вся Севентия переведена\nв режим повышенной готовности.	SP_Specia/H02-18-SP.wav		ok		
+55	H02	SP	H02-19-SP	H02-19-SP	1	5.82	6.2	セプトニウムの一件がネット上で拡散し\n各地でデモが起こっているようです	Protests are occurring all over after\nthe truth about septonium was leaked online.	Повсюду протесты: правда о септонии\nутекла в сеть.	SP_Specia/H02-19-SP.wav		ok		
+56	H02	TI	H02-20-TI H02-21-TI	H02-20-TI	2	7.40	7.6	あちゃー、もしかしてハッカー仲間\nみんなに手伝ってもらったから\nそこからばれちゃったのかな～	Whoops, maybe it was my hacker buddies.\nI got them all to help me out.\nMaybe they accidentally uploaded\nsome files somewhere, hee hee.	Ой, наверное, это мои приятели-хакеры.\nЯ их всех подключила к делу.\nМожет, они случайно куда-то\nвыложили файлы, хи-хи.	TI_Tiny/H02-20-TI.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+57	H02	MA	H02-22-MA	H02-22-MA	1	1.90	1.1	ティニィ～～～～	Tini!	Тини!	MA_Margaret/H02-22-MA.wav		ok		
+58	H02	TI	H02-23-TI	H02-23-TI	1	4.05	3.6	ごめんなさい～～\nボクそんなつもりじゃぁ～～	Sorryyy!\nI didn’t mean tooo!	Прости-и-и!\nЯ не специа-ально!	TI_Tiny/H02-23-TI.wav		ok		
+59	H02	AL	H02-24-AL	H02-24-AL	1	3.23	4.4	でもこれでセブンティアのみんなに\n知れ渡ったわけだろ？	So this means that everyone\non Seventia knows the truth?	То есть теперь вся Севентия\nзнает правду?	AL_Alex/H02-24-AL.wav		ok		
+60	H02	AL	H02-25-AL	H02-25-AL	1	3.28	4.2	ビリジアンの企みも、これで\n止められるんじゃないか？	We’ll be able to put an end\nto Viridian’s scheme with this, right?	Значит, замыслу Виридиана конец, да?	AL_Alex/H02-25-AL.wav		ok		
+61	H02	CE	H02-26-CE	H02-26-CE	1	3.81	4.1	しかしこれはマグニ社にとっても\n大きな痛手です	This must be quite the blow\nto Magni Corp.	Для «Магни» это, должно быть,\nсерьёзный удар.	CE_Ceram/H02-26-CE.wav		ok		
+62	H02	CE	H02-27-CE	H02-27-CE	1	2.70	3.6	そう簡単にはいかないのでは\n無いですかね	But I feel it won’t end that easily.	Но, чувствую, так просто это не кончится.	CE_Ceram/H02-27-CE.wav		ok		
+63	H02	MA	H02-28-MA	H02-28-MA	1	0.99	0.6	そうね	Right.	Верно.	MA_Margaret/H02-28-MA.wav		ok		
+64	H02	MA	H02-29-MA H02-30-MA	H02-29-MA	2	7.38	9.3	現に、デモが起きて厳戒態勢が\n敷かれていると言うことは\nマグニ社全体で隠蔽しようと\nしている可能性もあるわ	Right now there’s a widespread alert out\nbecause of the protests happening.\nThere’s a chance that Magni Corp.\nis doing all they can to hide this.	Сейчас объявлена общая тревога\nиз-за протестов.\nНе исключено, что «Магни»\nделает всё, чтобы это скрыть.	MA_Margaret/H02-29-MA.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+65	H02	AL	H02-31-AL	H02-31-AL	1	2.23	2.4	状況は好転してないって事か	Doesn’t seem like things\nhave improved much.	Похоже, не сильно\nчто-то улучшилось.	AL_Alex/H02-31-AL.wav		ok		
+66	H02	SP	H02-32-SP	H02-32-SP	1	2.58	2.8	ビリジアンの動きを察知しました	Viridian’s movements have been detected.	Зафиксированы перемещения Виридиана.	SP_Specia/H02-32-SP.wav		ok		
+67	H02	SP	H02-33-SP	H02-33-SP	1	5.54	6.9	ビリジアンは、建造中のセプトニウム\nエネルギーシステムを動作させるつもりです	Viridian wants to engange the\nas yet incomplete septonium energy system.	Виридиан намерен запустить\nнедостроенную систему энергии септония.	SP_Specia/H02-33-SP.wav		ok		
+68	H02	MA	H02-34-MA	H02-34-MA	1	1.19	1.0	なんですって？！	What’d you say?!	Что ты сказала?!	MA_Margaret/H02-34-MA.wav		ok		
+69	H02	AL	H02-35-AL	H02-35-AL	1	2.04	2.6	そんなことしたらどうなるんだ？	What’s that mean for us?	И чем это нам грозит?	AL_Alex/H02-35-AL.wav		ok		
+70	H02	SP	H02-36-SP H02-37-SP	H02-36-SP	2	7.54	9.0	不完全なセプトニウムエネルギー\nシステムで最大出力を出せば\nセブンティアごと崩壊する\n可能性があります	Well, if the incomplete septonium energy\nsystem activates at full capacity...\n... there's a chance that\nSeventia could be destroyed.	Если недостроенная система\nзаработает на полную мощность...\n...есть вероятность,\nчто Севентия будет уничтожена.	SP_Specia/H02-36-SP.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+71	H02	TI	H02-38-TI	H02-38-TI	1	2.73	1.1	ふぇぇ、そんなぁ～～	What the—?!	Чего-о?!	TI_Tiny/H02-38-TI.wav		ok		
+72	H02	MA	H02-39-MA	H02-39-MA	1	1.15	1.5	とにかく止めなきゃ	Either way, we must stop it.	В любом случае мы обязаны это остановить.	MA_Margaret/H02-39-MA.wav		ok		
+73	H02	AL	H02-40-AL	H02-40-AL	1	0.76	0.5	よっしゃ！	Right!	Верно!	AL_Alex/H02-40-AL.wav		ok		
+74	H02	SP	H02-41-SP	H02-41-SP	1	4.16	3.8	私はビリジアンの正確な位置を\n突き止めます	I will determine Viridian’s exact position.	Я определю точное местоположение Виридиана.	SP_Specia/H02-41-SP.wav		ok		
+75	H02	SP	H02-42-SP	H02-42-SP	1	2.57	2.1	ティニー、手伝ってください	Tini, will you assist me?	Тини, поможешь мне?	SP_Specia/H02-42-SP.wav		ok		
+76	H02	TI	H02-43-TI	H02-43-TI	1	0.90	0.7	わかった！	Sure thing!	Ещё бы!	TI_Tiny/H02-43-TI.wav		ok		
+77	H02	SP	H02-44-SP	H02-44-SP	1	3.09	3.4	セラムはハウンド1の武装をお願いします	Seram, please arm the Hound 1.	Серам, вооружите «Хаунд 1».	SP_Specia/H02-44-SP.wav		ok		
+78	H02	CE	H02-45-CE	H02-45-CE	1	1.70	1.3	お安いご用です	Of course.	Разумеется.	CE_Ceram/H02-45-CE.wav		ok		
+79	H02	SP	H02-46-SP	H02-46-SP	1	4.36	4.6	アレックスとマーガレットは\n出撃の準備をお願いします	Alex and Margaret,\nprepare for departure.	Алекс и Маргарет,\nготовьтесь к вылету.	SP_Specia/H02-46-SP.wav		ok		
+80	H02	AL	H02-47-AL	H02-47-AL	1	0.46	0.4	了解！	You got it!	Понял!	AL_Alex/H02-47-AL.wav		ok		
+81	H02	MA	H02-48-MA	H02-48-MA	1	0.80	0.6	了解よ！	Roger!	Принято!	MA_Margaret/H02-48-MA.wav		ok		
+82	H02	CE	H02-49-CE	H02-49-CE	1	3.77	4.2	どんな武装でも用意してありますよ\nどうしますか？	We’ve got every weaponry you could want standing by.\nWhich would you like?	В наличии любое оружие, какое пожелаете.\nЧто предпочтёте?	CE_Ceram/H02-49-CE.wav		ok		
+83	H03	VI	H03-02-VI	H03-02-VI	1	2.52	2.8	あんなやつらにしてやられるとは……	How could we let ourselves\nbe done in by such fools...	Как мы позволили\nтаким глупцам себя обойти...	VI_Viridian/H03-02-VI.wav		ok		
+84	H03	VI	H03-03-VI	H03-03-VI	1	2.35	2.6	もういい、すべて消し去ってやる	Well, we will be rid of them soon.	Впрочем, скоро мы от них избавимся.	VI_Viridian/H03-03-VI.wav		ok		
+85	H04	SP	H04-01-SP	H04-01-SP	1	3.46	3.8	ビリジアンの大まかな潜伏先が\n判明しました	I have a lock on Viridian’s rough location.	Я примерно определила местоположение Виридиана.	SP_Specia/H04-01-SP.wav		ok		
+86	H04	SP	H04-02-SP	H04-02-SP	1	4.38	4.1	第4区画にあるエネルギー伝送施設の\nどこかです	He is at the transmission facility\nin Sector 4.	Он на передающем объекте\nв четвёртом секторе.	SP_Specia/H04-02-SP.wav		ok		
+87	H04	SP	H04-03-SP	H04-03-SP	1	6.29	7.0	第4区画に行くための軌道エレベーター付近には\n多数の護衛艦が配置されています	An escort convoy has been deployed near the\norbital elevator that leads to Sector 4.	У орбитального лифта, ведущего в четвёртый сектор,\nразвёрнут конвой сопровождения.	SP_Specia/H04-03-SP.wav		ok		
+88	H04	SP	H04-04-SP	H04-05-SP	1	4.60	4.7	一戦交えることになると思われますが\n覚悟はいいですか？	You should expect resistance.\nAre you ready?	Ожидайте сопротивления.\nВы готовы?	SP_Specia/H04-05-SP.wav		ok		
+89	H04	AL	H04-05-AL	H04-06-AL	1	3.32	3.8	あたりまえだぜ！ここまで来て\n引き下がれねぇよ！	Ya even need to ask? We’ve come this far,\nno use in giving up now, right?	А то ты не знаешь? Мы столько прошли,\nглупо теперь сдаваться, верно?	AL_Alex/H04-06-AL.wav		ok		
+90	H04	MA	H04-06-MA	H04-07-MA	1	1.17	1.1	その通りだわ！	My thoughts exactly!	Полностью согласна!	MA_Margaret/H04-07-MA.wav		ok		
+91	H04	SP	H04-07-SP	H04-08-SP	1	1.57	1.1	了解しました	Understood.	Принято.	SP_Specia/H04-08-SP.wav		ok		
+92	H04	SP	H04-08-SP	H04-09-SP	1	3.07	2.5	それでは発進準備を行います	Proceeding with launch preparations.	Начинаю подготовку к старту.	SP_Specia/H04-09-SP.wav		ok		
+93	H04	TI	H04-09-TI	H04-10-TI	1	3.18	4.1	ビリジアンの正確な位置が分かったら\n連絡するね	We’ll let you know once we have a fix on Viridian’s location.	Как только точно засечём Виридиана, сообщим.	TI_Tiny/H04-10-TI.wav		ok		
+94	H04	MA	H04-10-MA	H04-11-MA	1	1.15	1.0	了解、ティニー	Understood, Tini.	Поняла, Тини.	MA_Margaret/H04-11-MA.wav		ok		
+95	H04	CE	H04-11-CE	H04-12-CE	1	4.37	4.5	武装は済ませておきましたよ\n機体の調子はどうですか？	Arming complete. How does your aircraft feel?	Вооружение установлено. Как машина?	CE_Ceram/H04-12-CE.wav		ok		
+96	H04	AL	H04-12-AL	H04-13-AL	1	1.81	2.1	今までになく絶好調だぜ！	Better than ever!	Лучше некуда!	AL_Alex/H04-13-AL.wav		ok		
+97	H04	FA	H04-13-FA	H04-14-FA	1	4.07	4.2	ほな気いつけてな。後方から\n出来るだけ支援するで	Be careful, alright?\nI’ll do my best to watch your back.	Осторожнее там, ладно?\nПостараюсь прикрыть вам спину.	FA_Fang/H04-14-FA.wav		ok		
+98	H04	MA	H04-14-MA	H04-15-MA	1	1.50	1.5	フアン、頼んだわね	We’re counting on you, Fuan!	Рассчитываем на вас, Фуан!	MA_Margaret/H04-15-MA.wav		ok		
+99	H04	MA	H04-15-MA	H04-16-MA	1	1.86	1.5	それじゃあ行くわよ！！	Let’s go!	Вперёд!	MA_Margaret/H04-16-MA.wav		ok		
+100	H04	AL	H04-16-AL	H04-17-AL	1	0.56	0.4	了解！	Gotcha!	Понял!	AL_Alex/H04-17-AL.wav		ok		
+101	H04	AL	H04-17-AL	H04-18-AL	1	1.63	1.2	ハウンド1、発進！	Hound 1, lifting off!	«Хаунд 1», взлетаю!	AL_Alex/H04-18-AL.wav		ok		
+102	H05	AL	H05-02-AL	H05-01-AL	1	2.51	2.6	さっそく大艦隊のお出ましだぜ！	Looks like a pretty large fleet is headed this way!	Похоже, сюда идёт немаленький флот!	AL_Alex/H05-01-AL.wav		ok		
+103	H05	MA	H05-03-MA	H05-02-MA	1	4.40	5.4	セブンティア全域の大混乱のおかげで\nこっちから注意がそれてるわ	Seems that with Seventia in such chaos,\nthe enemy hasn’t taken notice of us yet.	Видимо, в таком хаосе на Севентии\nнас пока не замечают.	MA_Margaret/H05-02-MA.wav		ok		
+104	H05	MA	H05-04-MA	H05-03-MA	1	2.10	2.3	一気に第4区画まで行くわよ！	Let’s hurry to Sector 4!	Скорее в четвёртый сектор!	MA_Margaret/H05-03-MA.wav		ok		
+105	H05	AL	H05-05-AL	H05-04-AL	1	2.14	1.2	よっしゃ！\n了解だぜ！！	Alright! Let’s do this!	Отлично! Погнали!	AL_Alex/H05-04-AL.wav		ok		
+106	H05	MA	H05-06-MA	H05-05-MA	1	4.10	6.7	あとはティニーたちが、ビリジアンの居場所を\n突き止めてくれることを祈りましょう	Let’s just hope Tini can figure out\nwhere Viridian is in time.	Будем надеяться, Тини успеет вычислить,\nгде Виридиан.	MA_Margaret/H05-05-MA.wav		ok		
+107	H05	AL	H05-07-AL	H05-06-AL	1	3.04	3.6	あいつらなら大丈夫さ\nみんなを信じようぜ！	No need to worry.\nLet’s have faith in the others.	Не волнуйся.\nДоверимся остальным.	AL_Alex/H05-06-AL.wav		ok		
+108	H05	MA	H05-08-MA	H05-07-MA	1	3.63	4.0	そうね、私たちは私たちの\n出来ることをしましょう！	You’re right.\nLet’s focus on what we can do ourselves!	Ты прав.\nСосредоточимся на своём деле!	MA_Margaret/H05-07-MA.wav		ok		
+109	H06	TI	H06-01-TI	H06-01-TI	1	1.09	1.2	こちらティニー	Tini here.	Тини на связи.	TI_Tiny/H06-01-TI.wav		ok		
+110	H06	TI	H06-02-TI	H06-02-TI	1	1.88	2.6	ビリジアンの位置が判明したよ！	We’ve located Viridian!	Мы нашли Виридиана!	TI_Tiny/H06-02-TI.wav		ok		
+111	H06	AL	H06-03-AL	H06-03-AL	1	1.09	1.4	でかした、ティニー	Great job, Tini!	Отличная работа, Тини!	AL_Alex/H06-03-AL.wav		ok		
+112	H06	SP	H06-04-SP	H06-04-SP	1	4.46	4.8	第9軌道エレベーターです\n何とかたどり着いてください	You need to make your way\nto the 9th orbital elevator.	Вам нужно добраться\nдо девятого орбитального лифта.	SP_Specia/H06-04-SP.wav		ok		
+113	H06	MA	H06-05-MA	H06-05-MA	1	0.62	0.4	了解！	Roger!	Принято!	MA_Margaret/H06-05-MA.wav		ok		
+114	H07	AL	H07-02-AL	H07-01-AL	1	2.26	2.7	第9軌道エレベーター、着いたぞ！	We’ve arrived at the 9th orbital elevator!	Мы у девятого орбитального лифта!	AL_Alex/H07-01-AL.wav		ok		
+115	H07	MA	H07-03-MA	H07-02-MA	1	2.27	2.3	無理矢理でも突入するわよ！	Let’s blast our way through!	Прорываемся!	MA_Margaret/H07-02-MA.wav		ok		
+116	H07	AL	H07-04-AL	H07-03-AL	1	2.29	1.7	よっしゃ！ うりゃぁーーー	Yeah! Take this!	Да! Получай!	AL_Alex/H07-03-AL.wav		ok		
+117	H08	SP	H08-02-SP	H08-01-SP	1	2.71	3.2	システムの起動まで\n時間がありません	The system is about to activate.	Система вот-вот запустится.	SP_Specia/H08-01-SP.wav		ok		
+118	H08	SP	H08-03-SP	H08-02-SP	1	1.52	1.3	急いでください	Please hurry.	Прошу, поспешите.	SP_Specia/H08-02-SP.wav		ok		
+119	H08	VI	H08-04-VI	H08-03-VI	1	4.83	3.8	まさかここまで来るとは……\nこざかしいやつらめ	How did they find me here?\nClever little insects...	Как они меня здесь нашли?\nХитрые насекомые...	VI_Viridian/H08-03-VI.wav		ok		
+120	H08	VI	H08-05-VI	H08-04-VI	1	2.01	2.8	この星もろとも吹き飛ばしてやる	I’ll destroy this planet along with them.	Уничтожу эту планету вместе с ними.	VI_Viridian/H08-04-VI.wav		ok		
+121	H08	VI	H08-06-VI	H08-05-VI	1	2.26	1.9	ディスペシア\n時間を稼げ	Despecia, buy me some time.	Деспесия, выиграй мне время.	VI_Viridian/H08-05-VI.wav		ok		
+122	H08	FS	H08-07-FS	H08-06-FS	1	2.51	2.0	了解しました、マスター	Understood, Master.	Принято, Хозяин.	FS_Specia_cutscene/H08-06-FS.wav		ok		
+123	H08	AL	H08-08-AL	H08-07-AL	1	1.11	0.8	スペシア？	Specia?	Спеша?	AL_Alex/H08-07-AL.wav		ok		
+124	H08	MA	H08-09-MA	H08-08-MA	1	1.58	1.4	まって、様子が変よ	Wait a second, she looks different.	Погоди, она выглядит иначе.	MA_Margaret/H08-08-MA.wav		ok		
+125	H08	AL	H08-10-AL	H08-09-AL	1	3.19	4.1	こいつが本物と入れ替わっていた\n偽のスペシアか！	That’s the fake Specia\nthat replaced the real one!	Это поддельная Спесия,\nкоторая заменила настоящую!	AL_Alex/H08-09-AL.wav		ok		
+126	H08	VI	H08-11-VI	H08-10-VI	1	3.39	2.4	よく分かったな\nほめてやろう	Well done. I commend you.	Неплохо. Признаю.	VI_Viridian/H08-10-VI.wav		ok		
+127	H08	VI	H08-12-VI	H08-11-VI	1	4.08	5.5	ここのセキュリティシステムは、まだ\nディスペシアの管理下にあるのだよ	The security system here is still\nunder Despecia’s control.	Здешняя система охраны всё ещё\nпод управлением Деспеши.	VI_Viridian/H08-11-VI.wav		ok		
+128	H08	VI	H08-13-VI	H08-12-VI	1	2.97	3.2	まあせいぜい、そいつと\n遊んでるんだな	Anyway, she might as well have some fun\nwith you while you’re here.	Впрочем, пусть развлечётся\nс вами, раз уж вы здесь.	VI_Viridian/H08-12-VI.wav		ok		
+129	H08	AL	H08-14-AL	H08-13-AL	1	0.65	0.3	くっ	Dammit!	Чёрт!	AL_Alex/H08-13-AL.wav		ok		
+130	H08	MA	H08-15-MA	H08-14-MA	1	1.92	2.6	なんとしてもあいつを止めなきゃ	We must do whatever it takes to stop him!	Мы обязаны остановить его любой ценой!	MA_Margaret/H08-14-MA.wav		ok		
+131	H09	AL	H09-01-AL	H09-01-AL	1	4.10	3.9	うわっ、こりゃ最大級の\nセプトニウム精製施設だな	Whoa, this is septonium purification facility\nis huge.	Ого, этот завод очистки септония\nпросто огромный.	AL_Alex/H09-01-AL.wav		ok		
+132	H09	MA	H09-02-MA	H09-02-MA	1	2.37	3.0	ビリジアンはたぶんこの先よ\n急いで！	Viridian is likely just up ahead.\nLet’s hurry!	Виридиан, скорее всего, прямо впереди.\nПоспешим!	MA_Margaret/H09-02-MA.wav		ok		
+133	H09	AL	H09-03-AL	H09-03-AL	1	0.52	0.5	よっしゃ！	Yeah!	Да!	AL_Alex/H09-03-AL.wav		ok		
+134	H10	VI	H10-03-VI	H10-03-VI	1	5.75	3.5	ディスペシア、何をしている？\nさっさと片付けろ！	What are you doing, Despecia?\nHurry up and get rid of them!	Что ты делаешь, Деспесия?\nБыстрее избавься от них!	VI_Viridian/H10-03-VI.wav		ok		
+135	H10	FS	H10-04-FS	H10-04-FS	1	4.19	2.7	了解、マスター\nここは通しません	Understood, Master.\nI will not let them pass.	Принято, Хозяин.\nЯ их не пропущу.	FS_Specia_cutscene/H10-04-FS.wav		ok		
+136	H10	AL	H10-05-AL	H10-05-AL	1	2.13	3.2	ここまできて足止めなんか\n食らうかよ！！	We’ve come this far,\nthere’s no way you’re stoppin’ us!	Мы столько прошли,\nты нас точно не остановишь!	AL_Alex/H10-05-AL.wav		ok		
+137	H10	MA	H10-06-MA	H10-06-MA	1	1.89	1.9	時間が無いわ\n急ぐのよ！	There’s no time left.\nWe have to hurry!	Времени не осталось.\nНадо спешить!	MA_Margaret/H10-06-MA.wav		ok		
+138	H11	FS	H11-02-FS		1		1.3	機能、停止します……	All functions shutting down...	Все системы отключаются...			без озвучки	реплика есть, оригинального клипа нет	
+139	H11	AL	H11-03-AL	H11-01-AL	1	0.65	0.5	よっしゃ！	Alright!	Есть!	AL_Alex/H11-01-AL.wav		ok		
+140	H11	VI	H11-04-VI	H11-02-VI	1	2.04	1.3	くそ、役立たずめ	Worthless imbecile.	Никчёмная бездарь.	VI_Viridian/H11-02-VI.wav		ok		
+141	H11	VI	H11-05-VI	H11-03-VI	1	2.90	3.3	だがもう起動シーケンスは\n開始された	No matter, the activation sequence\nhas already begun.	Впрочем, неважно: запуск\nуже начался.	VI_Viridian/H11-03-VI.wav		ok		
+142	H11	VI	H11-06-VI	H11-04-VI	1	2.81	1.9	すでに時遅しだよ、諸君	You are too late.	Вы опоздали.	VI_Viridian/H11-04-VI.wav		ok		
+143	H12	AL	H12-01-AL	H12-01-AL	1	1.82	1.2	くっ、まにあわねぇ！	Nngh, we’re not gonna make it!	Н-нет, мы не успеваем!	AL_Alex/H12-01-AL.wav		ok		
+144	H12	MA	H12-02-MA	H12-02-MA	1	1.25	1.3	なんてことなの……	This can’t be happening...	Этого не может быть...	MA_Margaret/H12-02-MA.wav		ok		

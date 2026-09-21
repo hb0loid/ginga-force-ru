@@ -1,0 +1,97 @@
+n	scene	char	keys	cue	lines	sec	expect_sec	ja	en	ru	wav	voiced	status	note	ru_draft
+1	C01	BR	C01-03-BR	C01-01-BR	1	3.39	4.1	テロリストと思われる人物から\n犯行声明が届いた	We just received communication from a terrorist\nthreatening to make an attack.	Нам поступило сообщение от террориста\nс угрозой нападения.	BR_Brown/C01-01-BR.wav		ok		
+2	C01	MA	C01-04-MA	C01-02-MA	1	2.65	3.0	ブラウン隊長直々とは珍しいですね	Captain Brown, it’s pretty unusual to hear from you directly.	Капитан Браун, нечасто вы выходите на связь лично.	MA_Margaret/C01-02-MA.wav		ok		
+3	C01	BR	C01-05-BR	C01-03-BR	1	1.65	1.9	今回は事が事だからな	Well, this situation calls for it.	Обстановка того требует.	BR_Brown/C01-03-BR.wav		ok		
+4	C01	BR	C01-06-BR	C01-04-BR	1	5.42	5.3	知っての通りこの人造湖は\n数ある取水施設の中でも重要な場所だ	As you know, among the numerous water intake facilities,\nthis artificial lake stands as one of the most important.	Как вы знаете, среди множества водозаборных станций\nэто искусственное озеро — одно из важнейших.	BR_Brown/C01-04-BR.wav		ok		
+5	C01	BR	C01-07-BR	C01-05-BR	1	5.67	7.1	犯人はマグニ社に個人的な恨みがあり\n怒りにまかせて施設を破壊するつもりのようだ	The culprit holds a grudge against Magni Corp.,\nand is hell-bent on destroying this facility.	Преступница имеет зуб на «Магни»\nи намерена уничтожить объект.	BR_Brown/C01-05-BR.wav		ok		
+6	C01	BR	C01-08-BR	C01-06-BR	1	4.08	4.8	もし破壊されれば、影響は\nセブンティア広域に及ぶことになる	If it were destroyed, a large area\nof Seventia would be affected.	Если его разрушат, пострадает\nобширная часть Севентии.	BR_Brown/C01-06-BR.wav		ok		
+7	C01	BR	C01-09-BR	C01-07-BR	1	2.80	3.5	そのような暴挙は絶対に許してはならない	This reckless act must not be allowed.	Допустить это безрассудство нельзя.	BR_Brown/C01-07-BR.wav		ok		
+8	C01	BR	C01-10-BR	C01-08-BR	1	1.85	1.7	以上だ\n現場に向かえ	That is all.\nProceed to the scene.	Это всё.\nВыдвигайтесь на место.	BR_Brown/C01-08-BR.wav		ok		
+9	C01	AL	C01-11-AL	C01-09-AL	1	0.48	0.4	了解	Roger.	Принято.	AL_Alex/C01-09-AL.wav		ok		
+10	C01	MA	C01-12-MA	C01-10-MA	1	0.99	1.1	了解しました	Roger that, sir.	Так точно, сэр.	MA_Margaret/C01-10-MA.wav		ok		
+11	C03	AL	C03-01-AL	C01-11-AL	1	3.36	3.4	いきなり小型ミサイルのオンパレードか	A barrage of small missiles right off the bat?!	Сразу залп малых ракет?!	AL_Alex/C01-11-AL.wav		ok		
+12	C03	MA	C03-02-MA	C01-12-MA	1	3.12	3.4	相手は相当な兵装よ\nアレックス、気をつけて	They’re armed to the teeth.\nBe careful, Alex.	Они вооружены до зубов.\nОсторожно, Алекс.	MA_Margaret/C01-12-MA.wav		ok		
+13	C03	AL	C03-03-AL	C01-13-AL	1	0.72	0.5	よっしゃ！	You got it!	Понял!	AL_Alex/C01-13-AL.wav		ok		
+14	C04	GH	C04-01-GH	C02-02-GH	1	3.91	3.9	覚悟しな！\nこれでマグニ社にひと泡吹かせてやる！	I hope you’re ready!\nMagni Corp. is in for a nice little surprise!	Надеюсь, вы готовы!\n«Магни» ждёт приятный сюрприз!	GH_Garna/C02-02-GH.wav		ok		
+15	C04	AL	C04-03-AL	C02-04-AL	1	3.08	3.4	こりゃまたでっけーミサイルを放ちやがった	She just launched a massive missile!	Она запустила огромную ракету!	AL_Alex/C02-04-AL.wav		ok		
+16	C04	NI	C04-05-NI	C02-06-NI	1	3.03	4.4	ミサイルはまっすぐ第一取水タワーへ\n向かっています	It’s headed straight for water intake tower No. 1!	Она идёт прямо на водозаборную башню 1!	NI_Nina/C02-06-NI.wav		ok		
+17	C04	BR	C04-06-BR	C02-07-BR	1	2.03	3.1	タワーの破壊は絶対に阻止するんだ！	Prevent that tower’s destruction at any cost.	Не допустите разрушения башни любой ценой.	BR_Brown/C02-07-BR.wav		ok		
+18	C04	AL	C04-07-AL	C02-08-AL	1	2.47	2.0	了解！\n追跡して撃破します！	Roger!\nGoing after the missile to take it down!	Принято!\nИду на перехват ракеты!	AL_Alex/C02-08-AL.wav		ok		
+19	C04	AL	C04-09-AL	C02-10-AL	1	4.41	5.8	相手はミサイルなのに、弾やら\n小型ミサイルやらがどんどん出てくるぞ	What kind of missile is this?\nIt’s sending out bullets and smaller missiles!	Что это за ракета?\nОна сыплет снарядами и мелкими ракетами!	AL_Alex/C02-10-AL.wav		ok		
+20	C04	MA	C04-10-MA	C02-11-MA	1	2.20	2.4	これは一筋縄じゃ行かないわね	This isn’t gonna be easy!	Легко не будет!	MA_Margaret/C02-11-MA.wav		ok		
+21	C04	MA	C04-11-MA	C02-12-MA	1	2.00	2.8	ミサイルの着弾まで時間が無いわ	We’re out of time! The missile’s gonna hit!	Времени нет! Ракета вот-вот попадёт!	MA_Margaret/C02-12-MA.wav		ok		
+22	C04	MA	C04-12-MA	C02-13-MA	1	2.40	3.0	攻撃をミサイル本体に集中するのよ	Concentrate all fire on the main body of the missile!	Весь огонь по корпусу ракеты!	MA_Margaret/C02-13-MA.wav		ok		
+23	C04	AL	C04-13-AL	C02-14-AL	1	0.58	0.4	了解！	Got it!	Понял!	AL_Alex/C02-14-AL.wav		ok		
+24	C05	MA	C05-01-MA	C02-16-MA	1	1.60	1.9	まずいわ、まにあわない！	This is bad. We’re not gonna make it!	Плохо дело. Мы не успеваем!	MA_Margaret/C02-16-MA.wav		ok		
+25	C06	MA	C06-01-MA	C03-01-MA	1	1.75	1.6	やった、ミサイル撃破！	We did it! Missile destroyed!	Получилось! Ракета уничтожена!	MA_Margaret/C03-01-MA.wav		ok		
+26	C06	GH	C06-02-GH	C03-02-GH	1	2.45	1.5	くそ、破壊されたか	Dammit! They took it down!	Чёрт! Они её сбили!	GH_Garna/C03-02-GH.wav		ok		
+27	C06	AL	C06-04-AL	C03-04-AL	1	2.21	1.6	まずはセーフだな！	Looks like we’re safe, for now.	Похоже, пока пронесло.	AL_Alex/C03-04-AL.wav		ok		
+28	C06	MA	C06-05-MA	C03-05-MA	1	0.83	0.6	そうね	Yeah.	Да.	MA_Margaret/C03-05-MA.wav		ok		
+29	C06	MA	C06-06-MA	C03-06-MA	1	2.96	3.3	まって、犯人が向きを変えたわ\n追いかけて！	Wait, the culprit changed course!\nAfter her!	Стой, преступница сменила курс!\nЗа ней!	MA_Margaret/C03-06-MA.wav		ok		
+30	C06	AL	C06-07-AL	C03-07-AL	1	2.76	2.2	了解！\n安心してる場合じゃねぇな！	Roger!\nNo time to relax. huh?	Принято!\nРасслабиться не дадут, да?	AL_Alex/C03-07-AL.wav		ok		
+31	C07	AL	C07-02-AL	C04-01-AL	1	2.06	1.5	くっ、やられちまった	Urgh, they got us!	А-а, попали!	AL_Alex/C04-01-AL.wav		ok		
+32	C07	GH	C07-03-GH	C04-02-GH	1	1.72	0.9	よし、いいぞ	Yes, that’s how I like it.	Да, вот так мне нравится.	GH_Garna/C04-02-GH.wav		ok		
+33	C07	BR	C07-04-BR	C04-04-BR	1	1.15	1.1	なんてことだ……	How could this be?	Как же так?	BR_Brown/C04-04-BR.wav		ok		
+34	C07	NI	C07-05-NI	C04-05-NI	1	2.20	2.2	犯人が進行方向を変えます	The culprit has changed course.	Преступница сменила курс.	NI_Nina/C04-05-NI.wav		ok		
+35	C07	GH	C07-06-GH	C04-06-GH	1	3.38	4.1	このまま第二取水タワーも\n木っ端微塵にしてやる！！	Just watch! I’m gonna blow tower No. 2\nto smithereens!	Смотрите! Сейчас я разнесу башню 2\nв клочья!	GH_Garna/C04-06-GH.wav		ok		
+36	C07	BR	C07-07-BR	C04-07-BR	1	5.50	6.1	いかん、第二取水タワーはなんとしても守れ\nアレックス、マーガレット、いいな？	Protect water intake tower No. 2, no matter what it takes.\nAlex, Margaret, do you copy?	Защитите водозаборную башню 2 любой ценой.\nАлекс, Маргарет, как поняли?	BR_Brown/C04-07-BR.wav		ok		
+37	C07	MA	C07-08-MA	C04-08-MA	1	0.70	0.4	了解！	Yes, sir!	Так точно, сэр!	MA_Margaret/C04-08-MA.wav		ok		
+38	C07	AL	C07-09-AL	C04-09-AL	1	0.48	0.4	了解！	Roger, sir!	Принято, сэр!	AL_Alex/C04-09-AL.wav		ok		
+39	C08	GH	C08-02-GH	C05-02-GH	1	1.39	0.9	もう一発だ！	Here comes another one!	А вот и ещё одна!	GH_Garna/C05-02-GH.wav		ok		
+40	C08	AL	C08-03-AL	C05-03-AL	1	1.22	0.6	またか	Again?!	Опять?!	AL_Alex/C05-03-AL.wav		ok		
+41	C08	MA	C08-04-MA	C05-04-MA	1	2.63	2.8	後ろからも小型ミサイル！\n注意して！	Incoming small missiles, 6 o’clock!\nLook out!	Малые ракеты сзади, на шести часах!\nБерегись!	MA_Margaret/C05-04-MA.wav		ok		
+42	C08	AL	C08-05-AL	C05-05-AL	1	1.86	1.5	うおっと、あぶねぇー	Whoa, there! Too close!	Ох, слишком близко!	AL_Alex/C05-05-AL.wav		ok		
+43	C08	MA	C08-07-MA	C05-07-MA	1	3.74	4.3	ちょっとそこのアンタ\n自分が何をしてるかわかってるの？	Hey, you!\nAre you even aware of what you’re doing?	Эй, ты!\nТы вообще понимаешь, что творишь?	MA_Margaret/C05-07-MA.wav		ok		
+44	C08	GH	C08-08-GH	C05-08-GH	1	2.51	3.0	いまさら説得しようったって\n無駄だよ	You really think you’re gonna change my mind\nthis late in the game?	Ты правда думаешь, что переубедишь меня\nна этом этапе?	GH_Garna/C05-08-GH.wav		ok		
+45	C08	GH	C08-09-GH	C05-09-GH	1	3.36	4.0	お前らなんかに\nアタシの恨みがわかってたまるか	You pigs couldn’t even begin to understand\nwhy I’m doing this.	Вам, легавым, вовек не понять,\nзачем я это делаю.	GH_Garna/C05-09-GH.wav		ok		
+46	C08	MA	C08-11-MA	C05-11-MA	1	3.86	4.4	アレックス、いい？\nミサイル本体に集中して攻撃するのよ？	Alex, listen.\nFocus all fire on the main body of the missile, okay?	Алекс, слушай.\nВесь огонь по корпусу ракеты, ясно?	MA_Margaret/C05-11-MA.wav		ok		
+47	C08	AL	C08-12-AL	C05-12-AL	1	3.38	2.4	了解、わかってるよ！\nやってやるぜ！	I know.\nI’ve got this!	Знаю.\nСделаю!	AL_Alex/C05-12-AL.wav		ok		
+48	C09	AL	C09-01-AL	C05-14-AL	1	1.76	1.2	くっ、まにあわねぇ！	Damn, we’re too late!	Чёрт, не успели!	AL_Alex/C05-14-AL.wav		ok		
+49	C10	AL	C10-01-AL	C06-01-AL	1	1.86	1.6	よっしゃ！\nミサイル撃破！	Wooo!\nMissile destroyed!	Есть!\nРакета уничтожена!	AL_Alex/C06-01-AL.wav		ok		
+50	C10	GH	C10-02-GH	C06-02-GH	1	2.15	0.9	くそ、失敗か	Dammit, it didn’t do it!	Проклятье, не вышло!	GH_Garna/C06-02-GH.wav		ok		
+51	C10	GH	C10-03-GH	C06-04-GH	1	4.48	3.7	まあいい、お前らだけでも\n湖の底に沈めてやる！	Screw it! At the very least I’ll send\nyou guys to the bottom of the lake!	Да и плевать! Хотя бы вас\nотправлю на дно озера!	GH_Garna/C06-04-GH.wav		ok		
+52	C10	MA	C10-05-MA	C06-06-MA	1	3.49	3.9	小型ミサイルに小型の敵機\n立て続けに来るわよ！	The small missiles and enemy aircraft\nare coming in droves!	Малые ракеты и вражеские машины\nидут волнами!	MA_Margaret/C06-06-MA.wav		ok		
+53	C10	AL	C10-06-AL	C06-07-AL	1	2.81	2.4	了解！\nこりゃあ息つく暇も無いぜ！	Roger!\nNo breaks today!	Принято!\nСегодня без передышки!	AL_Alex/C06-07-AL.wav		ok		
+54	C11	MA	C11-02-MA	C07-01-MA	1	2.54	2.0	まずい！\nああ、なんてことを……	This is bad!\nOh, no! I can’t believe it...	Плохо дело!\nО нет! Не может быть...	MA_Margaret/C07-01-MA.wav		ok		
+55	C11	GH	C11-03-GH	C07-02-GH	1	5.99		ふははは、いい眺めだ\nざまぁないな	Ha ha ha! Ah, what a view.\nUtterly pathetic!	Ха-ха-ха! Вот это шоу!\nПоделом вам!	GH_Garna/C07-02-GH.wav		ok	сверено на слух	
+56	C11	GH	C11-04-GH	C07-03-GH	1	3.13		これでもまだアタシを\n止められると思ってるのか？	Oh you don’t still think you can stop me,\ndo you?	Что, ещё думаете меня остановить?	GH_Garna/C07-03-GH.wav		ok	сверено на слух	
+57	C11	GH	C11-05-GH	C07-04-GH	1	3.47		お前らもここで\n湖の底に沈めてやる！	I’m sending you all the way down\nto the bottom of the lake!	Полетите прямиком ко дну!	GH_Garna/C07-04-GH.wav		ok	сверено на слух	
+58	C11	AL	C11-06-AL	C07-05-AL	1	2.61	1.8	くっ、そうはいかないぜ！	Urgh, I’d like to see you try!	А ты попробуй!	AL_Alex/C07-05-AL.wav		ok		
+59	C11	MA	C11-08-MA	C07-07-MA	1	3.28	3.9	小型ミサイルに小型の敵機\n立て続けに来るわよ！	The small missiles and enemy aircrafts\nare coming in droves!	Малые ракеты и вражеские машины\nидут волнами!	MA_Margaret/C07-07-MA.wav		ok		
+60	C11	AL	C11-09-AL	C07-08-AL	1	2.90	2.4	了解！\nこりゃあ息つく暇も無いな……	Roger!\nNo breaks today!	Принято!\nСегодня без передышки!	AL_Alex/C07-08-AL.wav		ok		
+61	C12	MA	C12-01-MA	C08-01-MA	1	1.27	1.5	まだまだくるわよ！	They’re still coming!	Они всё лезут!	MA_Margaret/C08-01-MA.wav		ok		
+62	C13	GH	C13-01-GH	C09-01-GH	1	2.56	2.0	ふん、予備の兵装じゃだめか	Huh, looks like the extra equipment isn’t gonna cut it!	Хм, похоже, навесным вооружением не обойтись!	GH_Garna/C09-01-GH.wav		ok		
+63	C13	GH	C13-02-GH	C09-02-GH	1	2.74	2.5	こうなったら直接相手してやる	I’m gonna have to take matters into my own hands!	Придётся браться за дело самой!	GH_Garna/C09-02-GH.wav		ok		
+64	C14	GH	C14-04-GH	C10-03-GH	1	2.52	3.0	魚の餌になりたかったら\nかかってきな！	You wanna know what it’s like to be fish bait?\nCome at me!	Хотите узнать, каково быть кормом для рыб?\nИдите сюда!	GH_Garna/C10-03-GH.wav		ok		
+65	C14	AL	C14-05-AL	C10-04-AL	1	1.33	1.1	望むところだ！	Bring it on!	Давай!	AL_Alex/C10-04-AL.wav		ok		
+66	C14	MA	C14-06-MA	C10-05-MA	1	3.35	4.4	アレックス、あまり熱くならないで\n油断せずに行くのよ	Alex, don’t let her get to you.\nProceed with caution!	Алекс, не поддавайся на провокации.\nОсторожнее!	MA_Margaret/C10-05-MA.wav		ok		
+67	C14	AL	C14-07-AL	C10-06-AL	1	1.03	0.7	了解だぜ！	I hear ya!	Слышу!	AL_Alex/C10-06-AL.wav		ok		
+68	C15	GH	C15-02-GH	C11-02-GH	1	2.55	1.8	くそっ、これでもくらえ！	Dammit! How about this?!	Чёрт! А как вам такое?!	GH_Garna/C11-02-GH.wav		ok		
+69	C15	AL	C15-03-AL	C11-03-AL	1	2.23	2.5	急に攻撃が激しくなりやがった	She’s really putting the pressure on now!	Она и правда давит!	AL_Alex/C11-03-AL.wav		ok		
+70	C15	GH	C15-04-GH	C11-04-GH	1	3.59	3.0	アタシの本気を甘く見るんじゃないよ	Oh, don’t sell me short now,\nyou ain’t seen nothing yet!	Не спеши меня хоронить,\nты ещё ничего не видел!	GH_Garna/C11-04-GH.wav		ok		
+71	C16	MA	C16-02-MA	C11-05-MA	1	4.07	4.6	挟み撃ちのガトリング砲に螺旋ビーム\n何でもありなの？	Gatling gun pincer attack, spiral beams,\nwhat else can she throw at us?	Пулемёты в клещи, спиральные лучи —\nчто она ещё припасла?	MA_Margaret/C11-05-MA.wav		ok		
+72	C16	AL	C16-03-AL	C11-06-AL	1	3.71	3.9	おいおいおい\nきっつい攻撃のオンパレードだな	Gimme a break!\nHow does she keep this kind of fire power coming?	Да сколько можно!\nОткуда у неё столько огневой мощи?	AL_Alex/C11-06-AL.wav		ok		
+73	C16	MA	C16-04-MA	C11-07-MA	1	1.60	1.0	ちょっと、大丈夫？	Hey! Are you okay?	Эй! Ты цел?	MA_Margaret/C11-07-MA.wav		ok		
+74	C16	AL	C16-05-AL	C11-08-AL	1	3.45	2.8	これぐらい、意地でも避けてやるぜ！	I don’t know how, but I’m getting us through this!	Не знаю как, но я нас вытащу!	AL_Alex/C11-08-AL.wav		ok		
+75	C17	GH	C17-03-GH		1		0.7	うぁーー	Waaaghhh!	А-а-а!			без озвучки	реплика есть, оригинального клипа нет	
+76	C17	MA	C17-04-MA	C12-01-MA	1	1.91	1.4	やったわ、完ぺきね	We did it! That was perfect!	Получилось! Идеально!	MA_Margaret/C12-01-MA.wav		ok		
+77	C17	AL	C17-05-AL	C12-02-AL	1	2.62	2.2	へへへ、まあこんなもんだろ	He he, you know it!	Хе-хе, а то!	AL_Alex/C12-02-AL.wav		ok		
+78	C17	MA	C17-06-MA	C12-03-MA	1	2.40	3.2	今回ばかりは\n褒めてあげてもいいわよ	Just this once,\nbut I will say, that was pretty good.	Только один раз скажу:\nэто было неплохо.	MA_Margaret/C12-03-MA.wav		ok		
+79	C17	NI	C17-07-NI	C12-04-NI	1	4.22	5.3	あらあら、珍しいですね\nマーガレットがアレックスを褒めるなんて	My, my, Margaret paying Alex a compliment?\nDon’t see that every day.	Надо же, Маргарет хвалит Алекса?\nТакое не каждый день увидишь.	NI_Nina/C12-04-NI.wav		ok		
+80	C17	NI	C17-08-NI	C12-05-NI	1	1.80	2.6	明日雪でも降るんじゃないかしら	Think it might snow tomorrow, too?	Может, завтра ещё и снег пойдёт?	NI_Nina/C12-05-NI.wav		ok		
+81	C17	MA	C17-09-MA	C12-06-MA	1	3.28	4.3	いくらなんでもセブンティアに\n雪なんて降らないわよ	I know, right? But that’s definitely not happening.\nThere’s no snow on Seventia.	Вот-вот. Но этого точно не будет.\nНа Севентии снега не бывает.	MA_Margaret/C12-06-MA.wav		ok		
+82	C17	AL	C17-10-AL	C12-07-AL	1	2.71	2.6	おいおい、なんて話してるんだよ	What are you two talking about?	О чём вы вообще?	AL_Alex/C12-07-AL.wav		ok		
+83	C17	MA	C17-11-MA	C12-08-MA	1	3.47	3.4	でも、ちょっと見てみたいかな\n雪が降るところ	But you know, it’d be really nice\nto see snow fall some day.	А знаешь, было бы здорово\nоднажды увидеть снегопад.	MA_Margaret/C12-08-MA.wav		ok		
+84	C18	GH	C18-03-GH		1		0.7	うぁーー	Waaaghhh!	А-а-а!			без озвучки	реплика есть, оригинального клипа нет	
+85	C18	AL	C18-04-AL	C13-01-AL	1	2.20	1.2	ふう、やっとだぜ	Phew, I did it.	Уф, сделал.	AL_Alex/C13-01-AL.wav		ok		
+86	C18	MA	C18-05-MA	C13-02-MA	1	4.44	5.0	タワーひとつ破壊されちゃったわね\n隊長に合わせる顔が無いわ……	We let one of the towers get destroyed...\nHow will we ever face the captain again?	Мы всё-таки дали разрушить одну башню...\nКак теперь смотреть капитану в глаза?	MA_Margaret/C13-02-MA.wav		ok		
+87	C18	BR	C18-06-BR	C13-03-BR	1	0.71	0.6	ゴホン	Ahem.	Кхм.	BR_Brown/C13-03-BR.wav		ok		
+88	C18	MA	C18-07-MA	C13-04-MA	1	1.25	0.7	た、隊長っ	Captain!	Капитан!	MA_Margaret/C13-04-MA.wav		ok		
+89	C18	BR	C18-08-BR	C13-05-BR	1	2.88	3.3	タワーを一つ破壊されたが\n致し方ない	One of the towers was destroyed, yes,\nbut there’s nothing we can do about that now.	Да, одну башню потеряли,\nно сделать с этим уже ничего нельзя.	BR_Brown/C13-05-BR.wav		ok		
+90	C18	BR	C18-09-BR	C13-06-BR	1	4.58	5.0	最小限の被害で済んだという事で\n後始末は私が何とかしよう	I’ll lay it out that we got the job done\nwith the smallest possible amount of damage.	Я подам это так, что задание выполнено\nс минимально возможным ущербом.	BR_Brown/C13-06-BR.wav		ok		
+91	C18	MA	C18-10-MA	C13-07-MA	1	3.23	3.2	本当にすみません\n私たちの力不足です……	I truly apologize.\nIt was our lack of skill...	Искренне прошу прощения.\nЭто наша недоработка...	MA_Margaret/C13-07-MA.wav		ok		
+92	C18	BR	C18-11-BR	C13-08-BR	1	3.85	4.0	いいんだ、良くやってくれた\n今後も期待しているよ	That’s enough. You both did well.\nI’m certain you’ll continue to do so.	Довольно. Вы оба справились.\nУверен, так будет и впредь.	BR_Brown/C13-08-BR.wav		ok		
+93	C19	GH	C19-03-GH		1		0.7	うぁーー	Waaaghhh!	А-а-а!			без озвучки	реплика есть, оригинального клипа нет	
+94	C19	MA	C19-04-MA	C14-01-MA	1	2.68	3.0	なんとか、犯人だけは確保できたわね	Looks like the only thing we managed to do properly was capture the culprit.	Похоже, единственное, что мы сделали как надо, — задержали преступницу.	MA_Margaret/C14-01-MA.wav		ok		
+95	C19	MA	C19-05-MA	C14-02-MA	1	1.78	1.8	帰ったら始末書かしら……	Time for another formal apology...	Опять писать объяснительную...	MA_Margaret/C14-02-MA.wav		ok		
+96	C19	AL	C19-06-AL	C14-03-AL	1	1.71	1.1	うう、面目ない	This is embarrassing.	Стыдоба.	AL_Alex/C14-03-AL.wav		ok		

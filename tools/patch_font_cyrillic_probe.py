@@ -104,7 +104,14 @@ def encode_argb4444_level(image: Image.Image) -> bytes:
 
 
 def rgb_to_565(r: int, g: int, b: int) -> int:
-    return (((r * 31 + 127) // 255) << 11) | (((g * 31 + 127) // 255) << 5) | (
+    """Pack a colour into RGB565.
+
+    Green gets SIX bits, not five. Scaling it to 31 made white encode as 0xFBFF,
+    which unpacks to (255, 125, 255): every glyph written into a DXT5 atlas came
+    out magenta. It stayed hidden until a DXT5 font finally had Cyrillic on
+    screen, because the shipped blocks were never re-encoded.
+    """
+    return (((r * 31 + 127) // 255) << 11) | (((g * 63 + 127) // 255) << 5) | (
         (b * 31 + 127) // 255
     )
 

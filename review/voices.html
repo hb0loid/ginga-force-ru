@@ -1,0 +1,541 @@
+<meta charset="utf-8">
+<title>Ginga Force — озвучка</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;
+         background:#0f1319; color:#e2e8f2; }
+  header { position:sticky; top:0; z-index:5; background:#141a23;
+           border-bottom:1px solid #253044; padding:10px 14px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  button, select, input[type=text] {
+    background:#1d2634; color:#e2e8f2; border:1px solid #33415a; border-radius:5px;
+    padding:5px 10px; font:inherit; cursor:pointer; }
+  button:hover { background:#26324a; }
+  button.primary { background:#2f855a; border-color:#48a97a; }
+  button:disabled { opacity:.4; cursor:default; }
+  input[type=text] { cursor:text; }
+  .hint { color:#8593a8; font-size:12px; }
+  .ok  { color:#6fbf8f; }
+  .warn{ color:#e0b050; }
+  #stat { margin-left:auto; font-variant-numeric:tabular-nums; }
+  #bar { height:4px; background:#253044; border-radius:2px; overflow:hidden; margin-top:8px; }
+  #bar i { display:block; height:100%; background:#48a97a; width:0; transition:width .2s; }
+  main { padding:8px 14px 64px; }
+  table { border-collapse:collapse; width:100%; }
+  th { text-align:left; font-weight:600; color:#8593a8; font-size:12px;
+       padding:6px 8px; border-bottom:1px solid #253044; position:sticky; top:78px;
+       background:#0f1319; z-index:2; }
+  td { padding:6px 8px; border-bottom:1px solid #1b2330; vertical-align:top; }
+  tr.done td { background:#12211a; }
+  tr.scene td { background:#182231; color:#8fa8c8; font-weight:600; letter-spacing:.04em; }
+  tr.drop td { background:#1d3350; }
+  .idx { color:#59677e; font:11px ui-monospace,Consolas,monospace; white-space:nowrap; }
+  .who { font:11px ui-monospace,Consolas,monospace; white-space:nowrap; color:#9ab0cc; }
+  .ja { color:#c9b8a0; width:24%; }
+  .en { color:#a8b6c8; width:22%; font-size:13px; }
+  .ru { color:#9fd7b4; width:26%; }
+  .ru textarea { width:100%; min-height:2.6em; resize:vertical; margin-bottom:4px;
+    background:#0c1016; color:#dff0e6; border:1px solid #2b3648; border-radius:4px;
+    padding:4px 6px; font:inherit; }
+  .ru textarea:focus { outline:none; border-color:#4a90e2; }
+  .partkey { font:10px ui-monospace,Consolas,monospace; color:#6f7f96; margin-bottom:2px; }
+  .cell-play { white-space:nowrap; width:1%; }
+  .out { width:20%; }
+  .out .box { border:1px dashed #33415a; border-radius:5px; padding:6px;
+              text-align:center; color:#6f7f96; font-size:12px; }
+  .out .box.has { border-style:solid; border-color:#48a97a; color:#9fd7b4; }
+  body.dragging .out .box { border-color:#4a90e2; color:#9cc6f5; background:#16233a; }
+  .nl::after { content:'↵'; color:#5b6b82; }
+  .tag { font-size:11px; padding:1px 6px; border-radius:9px; white-space:nowrap; }
+  .t-склеено { background:#3a2f13; color:#e0b050; }
+  .t-проверить { background:#3a2213; color:#e08a50; }
+  .t-без { background:#3a1620; color:#e07090; }
+  audio { display:none; }
+  footer { position:fixed; bottom:0; left:0; right:0; background:#141a23;
+           border-top:1px solid #253044; padding:7px 14px; font-size:12px; color:#8593a8; }
+</style>
+
+<header>
+  <div class="row">
+    <button id="pick">Открыть таблицу…</button>
+    <button id="pickSrc">Папка с оригиналами…</button>
+    <button id="pickOut">Папка для русской озвучки…</button>
+    <button class="primary" id="save" disabled>Сохранить</button>
+    <select id="scene"><option value="">— вся глава —</option></select>
+    <select id="filt">
+      <option value="all">все реплики</option>
+      <option value="todo">без озвучки</option>
+      <option value="done">озвучено</option>
+      <option value="flag">требуют внимания</option>
+    </select>
+    <input type="text" id="q" placeholder="поиск по тексту или ключу" size="22">
+    <span id="stat" class="hint">таблица не загружена</span>
+  </div>
+  <div id="bar"><i></i></div>
+</header>
+
+<main><table id="tbl">
+  <thead><tr>
+    <th style="width:1%">№</th>
+    <th style="width:1%">кто</th>
+    <th class="ja">оригинал (японский)</th>
+    <th class="en">английский</th>
+    <th class="ru">русский текст</th>
+    <th style="width:1%">ориг.</th>
+    <th class="out">русская озвучка</th>
+  </tr></thead>
+  <tbody id="body"></tbody>
+</table></main>
+
+<footer id="foot">
+  Перетащите готовый файл озвучки на правую ячейку — он сохранится в выбранную папку
+  под именем реплики. Пробел — проиграть оригинал выделенной строки, Ctrl+S — сохранить.
+</footer>
+
+<audio id="player"></audio>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let rows = [], handle = null, srcDir = null, outDir = null, dirty = false;
+let outFiles = new Map();          // имя файла -> FileSystemFileHandle
+let cur = -1;
+
+/* ---------- что было открыто в прошлый раз ----------
+   Ручки на файл и папки переживают перезагрузку только в IndexedDB: в
+   localStorage кладётся лишь строка, а тут нужен сам объект доступа.
+   Права браузер после перезагрузки всё равно спрашивает заново, поэтому
+   восстановление висит на кнопке — один щелчок вместо трёх диалогов. */
+const DB = 'gingaVoices', ST = 'handles';
+function idb(mode, fn) {
+  return new Promise((res, rej) => {
+    const q = indexedDB.open(DB, 1);
+    q.onupgradeneeded = () => q.result.createObjectStore(ST);
+    q.onerror = () => rej(q.error);
+    q.onsuccess = () => {
+      const tx = q.result.transaction(ST, mode);
+      const r = fn(tx.objectStore(ST));
+      tx.oncomplete = () => res(r && r.result);
+      tx.onerror = () => rej(tx.error);
+    };
+  });
+}
+const remember = (k, h) => idb('readwrite', s => s.put(h, k)).catch(() => {});
+const recall = k => idb('readonly', s => s.get(k)).catch(() => null);
+
+async function allowed(h, mode) {
+  if (!h) return false;
+  try { return (await h.queryPermission({ mode })) === 'granted'; } catch (e) { return false; }
+}
+async function ask(h, mode) {
+  if (!h) return false;
+  try {
+    if (await allowed(h, mode)) return true;
+    return (await h.requestPermission({ mode })) === 'granted';
+  } catch (e) { return false; }
+}
+
+/* ---------- TSV ---------- */
+const HEAD = ['n','scene','char','keys','cue','lines','sec','expect_sec',
+              'ja','en','ru','wav','voiced','status','note'];
+function parseTSV(text) {
+  const lines = text.replace(/\r\n/g, '\n').split('\n').filter(l => l.length);
+  const head = lines.shift().split('\t');
+  return lines.map(l => {
+    const c = l.split('\t'), o = {};
+    head.forEach((h, i) => o[h] = c[i] === undefined ? '' : c[i]);
+    return o;
+  });
+}
+function toTSV(rs) {
+  const esc = v => (v == null ? '' : String(v)).replace(/\t/g, ' ').replace(/\r?\n/g, '\\n');
+  return HEAD.join('\t') + '\n' + rs.map(r => HEAD.map(h => esc(r[h])).join('\t')).join('\n') + '\n';
+}
+
+/* Имя файла озвучки: всегда по ключу реплики, а не по клипу.
+   У склеенных клипов одна запись озвучивает две-три реплики, и общее имя
+   затирало бы соседнюю; ключ уникален для каждой строки. */
+const outName = r => (r.cue || r.keys.split(' ')[0]) + '.wav';
+
+/* ---------- проигрывание ----------
+   Папку обходим целиком и запоминаем файлы по имени, а не идём по пути из
+   таблицы: так неважно, выбрали вы extracted/voices, extracted или папку
+   одного персонажа — клип найдётся в любом случае. */
+let srcFiles = new Map();
+
+async function indexDir(dir, into, depth) {
+  for await (const [name, h] of dir.entries()) {
+    if (h.kind === 'file') { if (!into.has(name)) into.set(name, h); }
+    else if (depth > 0) await indexDir(h, into, depth - 1);
+  }
+  return into;
+}
+
+/* Когда страница отдана локальным сервером из корня проекта, оригиналы лежат
+   по постоянному адресу и никакой выбор папки не нужен -- играем напрямую.
+   Выбор папки остаётся только для запуска двойным щелчком по файлу. */
+const SERVED = location.protocol === 'http:' || location.protocol === 'https:';
+const SRC_URL = '../extracted/voices/';
+
+async function playPath(path) {
+  if (!path) return;
+  if (SERVED) { playURL(SRC_URL + path, path.split('/').pop()); return; }
+  // щелчок по ▶ -- это жест пользователя, так что папку можно спросить прямо тут
+  if (!srcDir) { await pickSrc(); }
+  if (!srcDir) { note('чтобы слушать оригиналы, выберите папку extracted/voices'); return; }
+  const name = path.split('/').pop();
+  const h = srcFiles.get(name);
+  if (!h) { note('в папке ' + srcDir.name + ' нет файла ' + name); return; }
+  playBlob(await h.getFile(), name);
+}
+async function playOut(r) {
+  const h = outFiles.get(outName(r));
+  if (h) playBlob(await h.getFile(), outName(r));
+}
+function playBlob(b, name) { playURL(URL.createObjectURL(b), name); }
+
+function playURL(url, name) {
+  const p = $('player');
+  if (p.src && p.src.startsWith('blob:')) URL.revokeObjectURL(p.src);
+  p.src = url;
+  // play() отказывает молча, если его не поймать -- а тогда непонятно,
+  // не нашёлся файл или браузер не дал звук
+  p.play().then(() => note('играет ' + name),
+                e => note('не удалось проиграть ' + name + ': ' + e.message));
+}
+
+/* ---------- рендер ---------- */
+function visible() {
+  const s = $('scene').value, f = $('filt').value, q = $('q').value.trim().toLowerCase();
+  return rows.filter(r => {
+    if (s && r.scene !== s) return false;
+    const done = !!(r.voiced || '').trim();
+    if (f === 'todo' && done) return false;
+    if (f === 'done' && !done) return false;
+    if (f === 'flag' && r.status === 'ok') return false;
+    if (q && !((r.ja + ' ' + r.en + ' ' + r.ru + ' ' + r.keys + ' ' + r.cue)
+               .toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+/* Значок переноса рисуется через CSS, а не текстом: символ в разметке
+   уезжает вместе с текстом при копировании -- один такой уже попал в
+   перевод и стал бы в игре знаком вопроса. */
+const show = s => (s || '').replace(/\\n/g, '<span class="nl"></span><br>');
+
+/* Русский текст правится по одной реплике, даже когда их в записи три.
+   Берём его не из склеенной ячейки этой таблицы -- разобрать её обратно на
+   реплики можно только по переносам, а именно там правка и разъезжается с
+   ключами, -- а прямо из all.tsv, который и есть источник правды. */
+let lines = new Map();               // '#A01-03-BR' -> текст с \n как двумя символами
+const edits = {};                    // что изменено в этот заход
+
+async function loadLines() {
+  try {
+    const r = await fetch('all.tsv', { cache: 'no-store' });
+    if (!r.ok) return false;
+    for (const t of parseTSV(await r.text()))
+      if (t.file === 'story') lines.set(t.key, (t.final || '').trim() || t.ru);
+    return true;
+  } catch (e) { return false; }
+}
+
+function fillRu(td, r) {
+  const keys = (r.keys || '').split(' ').filter(Boolean);
+  if (!keys.length) { td.innerHTML = '<span class="hint">нет реплики</span>'; return; }
+  for (const k of keys) {
+    const id = '#' + k;
+    if (keys.length > 1) {
+      const lab = document.createElement('div');
+      lab.className = 'partkey';
+      lab.textContent = k;
+      td.appendChild(lab);
+    }
+    const ta = document.createElement('textarea');
+    ta.rows = 2;
+    ta.value = (lines.get(id) || '').replace(/\\n/g, '\n');
+    ta.addEventListener('input', () => {
+      const v = ta.value.replace(/\n/g, '\\n');
+      lines.set(id, v);
+      edits[id] = v;
+      r.ru = keys.map(kk => lines.get('#' + kk) || '').join('\\n');
+      dirty = true; stat();
+    });
+    td.appendChild(ta);
+  }
+}
+
+function render() {
+  const list = visible(), body = $('body');
+  body.textContent = '';
+  const frag = document.createDocumentFragment();
+  let scene = null;
+  for (const r of list) {
+    if (r.scene !== scene) {
+      scene = r.scene;
+      const h = document.createElement('tr');
+      h.className = 'scene';
+      h.innerHTML = '<td colspan="7">сцена ' + scene + '</td>';
+      frag.appendChild(h);
+    }
+    const tr = document.createElement('tr');
+    const has = !!(r.voiced || '').trim();
+    if (has) tr.className = 'done';
+    const tag = r.status === 'ok' ? ''
+      : '<span class="tag t-' + (r.status.startsWith('без') ? 'без' : r.status) + '">'
+        + r.status + (r.lines > 1 ? ' ' + r.lines : '') + '</span>';
+    tr.innerHTML =
+      '<td class="idx">' + r.n + '</td>' +
+      '<td class="who">' + r.char + '<br>' + tag + '</td>' +
+      '<td class="ja">' + show(r.ja) + '</td>' +
+      '<td class="en">' + show(r.en) + '</td>' +
+      '<td class="ru"></td>' +
+      '<td class="cell-play">' + (r.wav
+        ? '<button class="src">▶</button><div class="hint">' + r.sec + ' с</div>' : '') + '</td>' +
+      '<td class="out"><div class="box' + (has ? ' has' : '') + '">' +
+        (has ? '▶ ' + r.voiced : 'перетащите файл') + '</div></td>';
+    if (r.note) tr.title = r.note;
+
+    fillRu(tr.querySelector('.ru'), r);
+
+    const b = tr.querySelector('.src');
+    if (b) b.onclick = () => { cur = rows.indexOf(r); playPath(r.wav); };
+    const box = tr.querySelector('.box');
+    box.onclick = () => { if ((r.voiced || '').trim()) playOut(r); };
+    box.addEventListener('dragover', e => { e.preventDefault(); tr.classList.add('drop'); });
+    box.addEventListener('dragleave', () => tr.classList.remove('drop'));
+    box.addEventListener('drop', async e => {
+      e.preventDefault(); tr.classList.remove('drop');
+      const f = e.dataTransfer.files[0];
+      if (f) await saveVoice(r, f);
+    });
+    frag.appendChild(tr);
+  }
+  body.appendChild(frag);
+  stat(list.length);
+}
+
+/* Файл кладём в выбранную папку сами: так он сразу получает правильное имя,
+   и ни таблица, ни будущая сборка не зависят от того, как его назвал генератор. */
+async function saveVoice(r, file) {
+  // бросок файла -- это жест пользователя, значит папку можно спросить прямо
+  // здесь; иначе первое перетаскивание молча пропадало бы
+  if (!outDir) await pickOut();
+  if (!outDir) { note('файл не сохранён: не выбрана папка для русской озвучки'); return; }
+  const name = outName(r);
+  try {
+    const h = await outDir.getFileHandle(name, { create: true });
+    const w = await h.createWritable();
+    await w.write(await file.arrayBuffer());
+    await w.close();
+    outFiles.set(name, h);
+    r.voiced = name;
+    dirty = true;
+    note('сохранено ' + name);
+    render();
+  } catch (e) { note('не удалось записать ' + name + ': ' + e.message); }
+}
+
+function stat(shown) {
+  const done = rows.filter(r => (r.voiced || '').trim()).length;
+  const pct = rows.length ? Math.round(100 * done / rows.length) : 0;
+  $('bar').firstElementChild.style.width = pct + '%';
+  $('stat').textContent = rows.length
+    ? 'озвучено ' + done + ' из ' + rows.length + ' (' + pct + '%)'
+      + (shown !== undefined ? ' · показано ' + shown : '')
+      + (dirty ? ' · есть несохранённое' : '')
+    : 'таблица не загружена';
+}
+const note = t => $('foot').textContent = t;
+
+/* ---------- файлы ---------- */
+async function openTable() {
+  let h;
+  try {
+    [h] = await window.showOpenFilePicker({
+      id: 'gingaVoices',
+      types: [{ description: 'Таблица озвучки', accept: { 'text/tab-separated-values': ['.tsv'] } }],
+    });
+  } catch (e) { return; }
+  await remember('table', h);
+  await loadTable(h);
+}
+
+function fillScenes() {
+  const sel = $('scene');
+  sel.innerHTML = '<option value="">— вся глава —</option>';
+  for (const s of [...new Set(rows.map(r => r.scene))]) {
+    const o = document.createElement('option');
+    o.value = s; o.textContent = 'сцена ' + s;
+    sel.appendChild(o);
+  }
+  $('save').disabled = false;
+  dirty = false;
+}
+
+async function loadTable(h) {
+  handle = h;
+  rows = parseTSV(await (await h.getFile()).text());
+  fillScenes();
+  render();
+  note('загружено строк: ' + rows.length);
+}
+
+async function pickSrc() {
+  try { srcDir = await window.showDirectoryPicker({ id: 'gingaVoiceSrc' }); }
+  catch (e) { return; }
+  await remember('src', srcDir);
+  await scanSrc();
+}
+
+async function scanSrc() {
+  note('читаю папку ' + srcDir.name + '…');
+  srcFiles = await indexDir(srcDir, new Map(), 3);
+  note('оригиналы: ' + srcDir.name + ' · файлов ' + srcFiles.size);
+}
+async function pickOut() {
+  try { outDir = await window.showDirectoryPicker({ id: 'gingaVoiceOut', mode: 'readwrite' }); }
+  catch (e) { return; }
+  await remember('out', outDir);
+  await scanOut();
+}
+
+async function scanOut() {
+  outFiles = new Map();
+  for await (const [name, h] of outDir.entries())
+    if (h.kind === 'file') outFiles.set(name, h);
+  // отмечаем то, что уже лежит в папке: таблица могла потеряться, файлы нет
+  let found = 0;
+  for (const r of rows) {
+    const n = outName(r);
+    if (outFiles.has(n) && r.voiced !== n) { r.voiced = n; dirty = true; found++; }
+  }
+  render();
+  note('папка озвучки: ' + outDir.name + ' · файлов ' + outFiles.size
+       + (found ? ' · отмечено по файлам: ' + found : ''));
+}
+
+/* По http таблицу читаем сразу по адресу -- открывать её вручную незачем.
+   Ручка на файл нужна только чтобы записать правки обратно, и спрашивается
+   она один раз, при первом сохранении. */
+let tableName = 'voices_A.tsv';
+
+async function autoLoad() {
+  if (!SERVED) return false;
+  tableName = new URLSearchParams(location.search).get('t') || tableName;
+  try {
+    const r = await fetch(tableName, { cache: 'no-store' });
+    if (!r.ok) return false;
+    rows = parseTSV(await r.text());
+    const ok = await loadLines();
+    fillScenes();
+    render();
+    note('открыто ' + tableName + (ok ? ' · текст берётся из all.tsv' : '')
+         + ' · правки уходят туда же по кнопке «Сохранить»');
+    return true;
+  } catch (e) { return false; }
+}
+
+/* Через сервер: одна правка ложится сразу в две таблицы -- в эту и в all.tsv,
+   откуда собирается текст для игры. Диалогов с выбором файлов при этом нет. */
+async function saveServed(name) {
+  const r = await fetch('/api/save', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ table: 'review/' + name, head: HEAD, rows, edits }),
+  });
+  const j = await r.json();
+  if (!j.ok) { note('не сохранилось: ' + j.error); return; }
+  for (const k of Object.keys(edits)) delete edits[k];
+  dirty = false; stat();
+  note('сохранено ' + new Date().toLocaleTimeString()
+       + ' · строк ' + j.rows
+       + (j.synced ? ' · в all.tsv обновлено реплик: ' + j.synced : '')
+       + (j.missing && j.missing.length ? ' · НЕ НАШЁЛ КЛЮЧИ: ' + j.missing.join(' ') : ''));
+}
+
+async function save() {
+  if (SERVED) { await saveServed(tableName); return; }
+  if (!handle) {
+    try {
+      [handle] = await window.showOpenFilePicker({
+        id: 'gingaVoices',
+        types: [{ description: 'Таблица озвучки', accept: { 'text/tab-separated-values': ['.tsv'] } }],
+      });
+      await remember('table', handle);
+    } catch (e) { note('сохранение отменено'); return; }
+  }
+  try {
+    let p = await handle.queryPermission({ mode: 'readwrite' });
+    if (p !== 'granted') p = await handle.requestPermission({ mode: 'readwrite' });
+    if (p !== 'granted') { note('нет доступа на запись'); return; }
+    const w = await handle.createWritable();
+    await w.write(toTSV(rows)); await w.close();
+    dirty = false; stat();
+    note('сохранено в ' + handle.name + ' · ' + new Date().toLocaleTimeString());
+  } catch (e) { note('не удалось записать: ' + e.message); }
+}
+
+$('pick').onclick = openTable;
+$('pickSrc').onclick = pickSrc;
+$('pickOut').onclick = pickOut;
+$('save').onclick = save;
+$('scene').onchange = render;
+$('filt').onchange = render;
+let t = null;
+$('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 150); });
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.ctrlKey && e.code === 'KeyS') { e.preventDefault(); if (!$('save').disabled) save(); }
+  if (e.code === 'Space' && cur >= 0) { e.preventDefault(); playPath(rows[cur].wav); }
+});
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* Пока файл тащат над страницей, подсвечиваем все ячейки-приёмники, а промах
+   гасим: без этого браузер по умолчанию открыл бы бро́шенный файл вместо
+   страницы, и несохранённые отметки пропали бы. */
+const dragging = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+addEventListener('dragover', e => {
+  if (!dragging(e)) return;
+  e.preventDefault();
+  document.body.classList.add('dragging');
+});
+addEventListener('dragleave', e => {
+  if (!e.relatedTarget) document.body.classList.remove('dragging');
+});
+addEventListener('drop', e => {
+  e.preventDefault();
+  document.body.classList.remove('dragging');
+  if (!e.target.closest('.out .box'))
+    note('файл надо бросать на правую ячейку нужной строки');
+});
+
+/* Восстановление после перезагрузки. Если браузер ещё помнит разрешение —
+   открываем молча; если нет, показываем кнопку с именем, чтобы вернуться
+   одним щелчком (запрашивать доступ можно только по действию пользователя). */
+(async function restore() {
+  const auto = await autoLoad();
+  const [th, sh, oh] = await Promise.all([recall('table'), recall('src'), recall('out')]);
+  if (th && !auto && await allowed(th, 'read')) await loadTable(th);
+  if (th && !handle && auto) handle = (await allowed(th, 'readwrite')) ? th : null;
+  if (!SERVED && sh && await allowed(sh, 'read')) { srcDir = sh; await scanSrc(); }
+  if (oh && await allowed(oh, 'readwrite')) { outDir = oh; await scanOut(); }
+  const need = [];
+  if (th && !handle && !auto) need.push('таблицу ' + th.name);
+  if (!SERVED && sh && !srcDir) need.push('оригиналы');
+  if (oh && !outDir) need.push('папку озвучки');
+  if (!need.length) return;
+
+  const b = document.createElement('button');
+  b.textContent = 'Открыть снова: ' + need.join(', ');
+  b.className = 'primary';
+  b.onclick = async () => {
+    if (th && !handle && !auto && await ask(th, 'read')) await loadTable(th);
+    if (!SERVED && sh && !srcDir && await ask(sh, 'read')) { srcDir = sh; await scanSrc(); }
+    if (oh && !outDir && await ask(oh, 'readwrite')) { outDir = oh; await scanOut(); }
+    b.remove();
+  };
+  $('pick').parentNode.insertBefore(b, $('pick'));
+})();
+</script>

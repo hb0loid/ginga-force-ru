@@ -1,0 +1,73 @@
+n	scene	char	keys	cue	lines	sec	expect_sec	ja	en	ru	wav	voiced	status	note	ru_draft
+1	B01	TI	B01-03-TI	B01-01-TI	1	2.21	2.1	これでよしっと、ちょろいちょろい	There we go. Easy peasy.	Вот так. Проще простого.	TI_Tiny/B01-01-TI.wav		ok		
+2	B01	TI	B01-04-TI	B01-02-TI	1	4.12	4.4	こんな警備じゃ盗んでくださいって\n言ってるようなものだよ～	With security this light\nthey might as well have a sign\nsaying, “Please rob us!”	С такой охраной впору повесить\nтабличку:\n«Пожалуйста, ограбьте нас!»	TI_Tiny/B01-02-TI.wav		ok		
+3	B01	MA	B01-06-MA	B01-04-MA	1	2.45	2.7	こちらハウンド1\n現場に到着しました	This is Hound 1,\nwe’ve arrived at the scene.	Это «Хаунд 1»,\nмы прибыли на место.	MA_Margaret/B01-04-MA.wav		ok		
+4	B01	NI	B01-07-NI	B01-05-NI	1	4.36	5.7	容疑者がターミナルへ不正アクセスを行っています\n直ちに確保してください！	The suspect is attempting\nunauthorized access into the terminal.\nPlease secure the target at once!	Подозреваемый пытается\nвзломать терминал.\nНемедленно задержите цель!	NI_Nina/B01-05-NI.wav		ok		
+5	B01	AL	B01-08-AL	B01-06-AL	1	0.49	0.3	了解！！	Understood!	Понял!	AL_Alex/B01-06-AL.wav		ok		
+6	B01	TI	B01-10-TI	B01-08-TI	1	5.11	4.4	うそ、みつかっちゃった？\nちゃんとセキュリティー解除したはずなのに～	Busted?! No way!\nI could’ve sworn\nI disengaged security.	Спалили?! Да ну!\nЯ же вроде\nотключила охрану.	TI_Tiny/B01-08-TI.wav		ok		
+7	B01	MA	B01-11-MA	B01-09-MA	1	3.85	4.9	セキュリティシステムはごまかせても、\nわたしの目はごまかせないわよ！	You may fool the security system,\nbut you won’t fool me!	Систему охраны ты обманула,\nа меня не обманешь!	MA_Margaret/B01-09-MA.wav		ok		
+8	B02	TI	B02-03-TI	B02-02-TI	1	3.30	4.0	こんなこともあろうかと\nいろいろ用意してきたんだ～	It’s a good thing\nI made a few little preparations\njust in case something like this happened.	Хорошо, что я\nкое-что подготовила\nкак раз на такой случай.	TI_Tiny/B02-02-TI.wav		ok		
+9	B02	TI	B02-04-TI	B02-03-TI	1	1.87	1.8	ボクをみつけられるかな？？	I wonder if you can find me now.	Интересно, найдёте вы меня теперь?	TI_Tiny/B02-03-TI.wav		ok		
+10	B02	AL	B02-06-AL	B02-05-AL	1	0.93	0.5	消えた！？	She vanished!	Она исчезла!	AL_Alex/B02-05-AL.wav		ok		
+11	B02	MA	B02-07-MA	B02-06-MA	1	2.90	2.7	たぶん光学迷彩ね！\n並の機体じゃないわ	It’s probably adaptive camouflage!\nThat’s not your average aircraft.	Скорее всего, адаптивная маскировка!\nЭто не обычная машина.	MA_Margaret/B02-06-MA.wav		ok		
+12	B02	TI	B02-08-TI	B02-07-TI	1	2.46	2.5	ほい、ぽちっとな～\nこっちもあげるね	Aaand we press this little button.\nSpecial delivery!	И-и-и жмём вот эту кнопочку.\nСпецдоставка!	TI_Tiny/B02-07-TI.wav		ok		
+13	B02	NI	B02-09-NI	B02-08-NI	1	2.57	2.8	周辺のセキュリティシステムに\nウィルス反応	The area’s security system\nis showing signs\nof a virus infection.	Система охраны района\nпоказывает признаки\nзаражения вирусом.	NI_Nina/B02-08-NI.wav		ok		
+14	B02	NI	B02-10-NI	B02-09-NI	1	2.88	3.7	何が起こるかわかりません\n十分注意してください	It’s unclear what could happen.\nProceed with caution, please.	Что будет дальше, неясно.\nДействуйте осторожно.	NI_Nina/B02-09-NI.wav		ok		
+15	B02	AL	B02-11-AL	B02-10-AL	1	4.08	3.9	注意するも何も、セキュリティメカが\n俺らを襲ってきてるぞ	Caution, shmaution!\nThe security mecha\nare all gunning right for us!	Какая уж тут осторожность!\nВсе охранные машины\nпрут прямо на нас!	AL_Alex/B02-10-AL.wav		ok		
+16	B02	MA	B02-12-MA	B02-11-MA	1	3.38	4.0	これだけ数がいたら\n避けて通るわけにはいかないわね	There’s no way we can\navoid them all to get through.\nLook how many there are!	Всех их не обойти,\nчтобы прорваться.\nПосмотри, сколько их!	MA_Margaret/B02-11-MA.wav		ok		
+17	B02	AL	B02-13-AL	B02-12-AL	1	2.30	1.8	こんなもん、叩きゃ直るだろ！！	Times like these, you just gotta\nbang the sense back into them!	В такие моменты остаётся только\nвбить в них немного разума!	AL_Alex/B02-12-AL.wav		ok		
+18	B02	MA	B02-14-MA	B02-13-MA	1	2.31	1.8	ちょっとアレックス\nあんたねぇ……	Now wait just a minute!\nYou’re not gonna...	Так, стоп!\nТы же не собираешься...	MA_Margaret/B02-13-MA.wav		ok		
+19	B02	NI	B02-15-NI	B02-14-NI	1	4.33	5.1	アレックスの言う通り、衝撃を与えれば\n無効化できる可能性があります	Actually, Alex is on to something here.\nA strong enough impact could disengage them.	Вообще-то Алекс прав.\nДостаточно сильный удар может их отключить.	NI_Nina/B02-14-NI.wav		ok		
+20	B02	MA	B02-16-MA	B02-15-MA	1	1.92	1.4	ええっ？\nそれ本当なの？？	Really?\nAre you sure about that?	Правда?\nТы уверена?	MA_Margaret/B02-15-MA.wav		ok		
+21	B02	AL	B02-17-AL	B02-16-AL	1	1.05	0.7	ほれみろ！	A-ha! See?	Ага! Видала?	AL_Alex/B02-16-AL.wav		ok		
+22	B02	AL	B02-18-AL	B02-17-AL	1	2.23	2.3	それじゃあ遠慮なくやってやるぜ！	Alright then, no holding back!	Ну тогда без церемоний!	AL_Alex/B02-17-AL.wav		ok		
+23	B02	NI	B02-19-NI	B02-18-NI	1	3.73	4.7	衝撃を与えてもいいですけど、\nなるべく破壊しないでくださいね	I said a strong enough impact.\nTry not to obliterate them, please.	Я сказала «достаточно сильный».\nПостарайтесь не разнести их в клочья.	NI_Nina/B02-18-NI.wav		ok		
+24	B02	AL	B02-20-AL	B02-19-AL	1	1.28	0.6	えっ、マジ？	Seriously?	Серьёзно?	AL_Alex/B02-19-AL.wav		ok		
+25	B02	NI	B02-21-NI	B02-21-NI	1	3.21	4.3	正常化したメカは\nセンサーライトが青く見えるはずです	Once the mecha are back to normal,\nthe sensor light will turn a bluish color.	Когда машина придёт в норму,\nеё датчик загорится голубым.	NI_Nina/B02-21-NI.wav		ok		
+26	B02	MA	B02-22-MA	B02-22-MA	1	3.15	4.1	青くなったのを目安にすれば\n破壊せずに止められそうね	You can use the blue light as an indicator\nso that you stop short of destroying them.	По голубому огоньку и поймёшь,\nкогда пора остановиться.	MA_Margaret/B02-22-MA.wav		ok		
+27	B02	AL	B02-23-AL	B02-23-AL	1	4.72	4.6	そんな難しいことすんのかよ……\n手加減するのだって大変なんだぜ？	You might be overestimating me a little...\nIt’s hard enough trying to go easy on these things.	Вы меня, кажется, переоцениваете...\nМне и так нелегко бить вполсилы.	AL_Alex/B02-23-AL.wav		ok		
+28	B02	MA	B02-24-MA	B02-24-MA	1	2.72	1.3	え？なに、聞こえない	What was that? I couldn’t hear you.	Что-что? Я не расслышала.	MA_Margaret/B02-24-MA.wav		ok		
+29	B02	AL	B02-25-AL	B02-25-AL	1	1.53	1.8	なんだよその言いぐさは！	Why you gotta be that way?	Ну зачем ты так?	AL_Alex/B02-25-AL.wav		ok		
+30	B02	MA	B02-26-MA	B02-26-MA	1	3.70	3.6	冗談よ、冗談\nできるだけ壊すな、って事で良いでしょう？	I’m kidding. I’m kidding.\nAt least try not to destroy them. How’s that?	Шучу, шучу.\nХотя бы постарайся их не уничтожать. Идёт?	MA_Margaret/B02-26-MA.wav		ok		
+31	B02	AL	B02-27-AL	B02-27-AL	1	1.64	0.7	は～、了解。	Fiiine. Roger.	Ла-адно. Принято.	AL_Alex/B02-27-AL.wav		ok		
+32	B03	AL	B03-01-AL	B03-01-AL	1	1.45	2.0	ようやく落ち着いてきたか？	Is it finished, finally?	Ну что, наконец всё?	AL_Alex/B03-01-AL.wav		ok		
+33	B03	MA	B03-02-MA	B03-02-MA	1	4.80	5.6	まって、この先の探知システムまで感染してる！\nセンサーの光に当たっちゃだめよ！	Wait, the detection system ahead\nhas been contaminated!\nDon’t get caught in the lights!	Стой, система обнаружения впереди\nзаражена!\nНе попадай в лучи!	MA_Margaret/B03-02-MA.wav		ok		
+34	B03	AL	B03-03-AL	B03-03-AL	1	4.80	3.9	おっとっと、そうは言ってもこの数じゃ\nかなり無茶があるぞ	Whoa there! I get what you’re saying but do you see how many there are?\nThis is a bit much.	Эй! Я понял, но ты видишь, сколько их?\nЭто уже перебор.	AL_Alex/B03-03-AL.wav		ok		
+35	B03	MA	B03-05-MA	B03-05-MA	1	4.11	4.3	ここはセブンティアの監視AI「スペシア」\nが稼働している場所ね	This is where Specia, Seventia’s monitoring AI,\nis being run from.	Отсюда работает Спесия,\nнаблюдающий ИИ Севентии.	MA_Margaret/B03-05-MA.wav		ok		
+36	B03	AL	B03-06-AL	B03-06-AL	1	3.99	4.5	ああ、地球連邦からセブンティアの監視を\nまかされているAIだっけ？	Ooh, was that the AI that the Earth Federation\nleft in charge of observing Seventia?	О, это тот самый ИИ, которому Земная Федерация\nпоручила следить за Севентией?	AL_Alex/B03-06-AL.wav		ok		
+37	B03	MA	B03-07-MA	B03-07-MA	1	0.89	0.5	そうよ	Yep.	Он самый.	MA_Margaret/B03-07-MA.wav		ok		
+38	B03	MA	B03-08-MA B03-09-MA	B03-08-MA	2	7.90	9.1	マグニ社は私たちの惑星セブンティアを\n一社で統治する代わりに、\n地球連邦から、スペシアの稼働を\n義務づけられているのよね	Instead of letting Magni Corp.\ngovern the entire planet of Seventia\nas a single corporation,\nthe Earth Federation required them to run Specia.	Вместо того чтобы отдать всю Севентию\nпод управление одной корпорации «Магни»,\nЗемная Федерация обязала их запустить Спешу.	MA_Margaret/B03-08-MA.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+39	B03	NI	B03-10-NI	B03-10-NI	1	3.12	3.5	おふたりさん、無駄話している\n場合じゃ無いですよ	Sorry to interrupt you two,\nbut this isn’t the time for idle chatter.	Простите, что перебиваю,\nно сейчас не время для болтовни.	NI_Nina/B03-10-NI.wav		ok		
+40	B03	AL	B03-11-AL	B03-11-AL	1	3.47	2.1	おっと、そうだった\n集中集中っと	Oops, you’re right.\nFocus, focus...	Упс, твоя правда.\nСоберись, соберись...	AL_Alex/B03-11-AL.wav		ok		
+41	B04	TI	B04-01-TI	B04-01-TI	1	2.70	2.7	あれ～～\nあんまり効いてないのかな	Heyyy!\nIt’s not working, is it?	Эй!\nНе выходит, да?	TI_Tiny/B04-01-TI.wav		ok		
+42	B04	TI	B04-02-TI	B04-02-TI	1	3.02	3.0	でもまだまだあるよ\nこっちもいっちゃえ～～	But I’ve still got a lot of goodies!\nTake this, too!	А у меня ещё много вкусненького!\nДержите и это!	TI_Tiny/B04-02-TI.wav		ok		
+43	B04	AL	B04-03-AL	B04-03-AL	1	1.03	0.8	また来たぞ	Here they come again.	Опять они лезут.	AL_Alex/B04-03-AL.wav		ok		
+44	B04	MA	B04-04-MA	B04-04-MA	1	3.73	3.9	今度はスキャン能力が高いタイプね\nしかも数も多いわ	This time they’re high-level scanner types,\nand a ton of them!	На этот раз сканеры высокого класса,\nи их куча!	MA_Margaret/B04-04-MA.wav		ok		
+45	B04	TI	B04-05-TI	B04-05-TI	1	3.50	4.4	ボクの組んだかんぺきなアルゴリズムに\nかなうわけないよ	I put together the most perfectest little algorithm.\nYou’ll never beat iiiiit.	Я собрала самый идеальнейший алгоритм.\nВам его ни за что не обойти-и-и.	TI_Tiny/B04-05-TI.wav		ok		
+46	B04	MA	B04-06-MA	B04-06-MA	1	3.79	3.4	遊びじゃないのよ\n自分が何してるか分かってるの？	Hey, this isn’t a game!\nDo you even realize what you’re doing?	Эй, это тебе не игра!\nТы вообще понимаешь, что творишь?	MA_Margaret/B04-06-MA.wav		ok		
+47	B04	TI	B04-07-TI	B04-07-TI	1	1.62	1.0	へへへへ～～	Tee hee hee!	Хи-хи-хи!	TI_Tiny/B04-07-TI.wav		ok		
+48	B04	AL	B04-08-AL	B04-08-AL	1	2.90		こりゃ捕まえた方が早いな	I think we’ll have better luck just capturing her.	Маскировка слабеет? \nМашину снова становится видно.	AL_Alex/B04-08-AL.wav		ok	сверено на слух	
+49	B04	AL	B04-09-AL	B04-09-AL	1	5.27		心なしか光学迷彩が薄くなって\n見えてきたような？	Is it just me or is the active camouflage weakening?\nI can kind of see the ship again.	Думаю её будет проще поймать.	AL_Alex/B04-09-AL.wav		ok	сверено на слух	
+50	B04	NI	B04-10-NI	B04-10-NI	1	4.00	4.9	ウィルスと光学迷彩は、なにかしら\nリンクしているのかもしれません	The virus and the active camouflage\nmight be connected somehow.	Возможно, вирус и маскировка\nкак-то связаны.	NI_Nina/B04-10-NI.wav		ok		
+51	B04	MA	B04-11-MA	B04-11-MA	1	4.18	4.4	まずはウィルス退治、もとい\nセキュリティの正常化を進めましょうか	Let’s start by eliminating this virus and\ngetting the security system back to normal.	Начнём с того, что вычистим вирус и\nвернём систему охраны в норму.	MA_Margaret/B04-11-MA.wav		ok		
+52	B04	AL	B04-12-AL	B04-12-AL	1	2.44	1.6	よっしゃ！\nどんどんいくぞ！	Don’t have to tell me twice!\nBring it on!	Дважды повторять не надо!\nПогнали!	AL_Alex/B04-12-AL.wav		ok		
+53	B05	MA	B05-03-MA	B05-02-MA	1	2.90	3.1	やっと光学迷彩が切れたわ！\nつかまえるわよ！！	The camouflage is down!\nWe’ve got you now!	Маскировка спала!\nТеперь ты наша!	MA_Margaret/B05-02-MA.wav		ok		
+54	B05	TI	B05-04-TI	B05-03-TI	1	1.46	0.6	むきー	Grrr!	Р-р-р!	TI_Tiny/B05-03-TI.wav		ok		
+55	B05	TI	B05-05-TI	B05-05-TI	1	3.04	2.8	せっかく仕込んだボクのウイルスがぁ～	I worked really hard on that virus, you know!	Я над этим вирусом так старалась!	TI_Tiny/B05-05-TI.wav		ok		
+56	B05	TI	B05-06-TI	B05-06-TI	1	3.79	4.3	天才ハッカー ティニーさまは\nこんなことじゃ負けないんだぞ！	Genius Hacker Tini\nwill not go down this easy!	Гениальная хакерша Тини\nтак просто не сдастся!	TI_Tiny/B05-06-TI.wav		ok		
+57	B05	AL	B05-07-AL	B05-07-AL	1	4.49	5.0	おいおい、あんな子どもがどこから\nこんなもの持ち出してきたんだよ	Hold on a sec, how did a little kid\nmanage to get all this stuff?	Погоди, откуда у мелкой\nстолько всего?	AL_Alex/B05-07-AL.wav		ok		
+58	B06	TI	B06-02-TI	B05-08-TI	1	1.45	0.9	それ、それー	Take that, and that!	Вот тебе, и вот!	TI_Tiny/B05-08-TI.wav		ok		
+59	B06	MA	B06-03-MA	B05-09-MA	1	2.92	3.3	子どもだからって甘く見てたら\nやられるわよ！	She may be a kid but she’s gonna take us down\nif we don’t take her seriously.	Она ребёнок, но если не воспринимать её всерьёз,\nона нас собьёт.	MA_Margaret/B05-09-MA.wav		ok		
+60	B06	AL	B06-04-AL	B05-10-AL	1	2.46	2.5	その通りだぜ！\n気合い入れていくぞ！	Dammit, you’re right!\nGonna have to give it all I’ve got!	Чёрт, ты права!\nПридётся выложиться!	AL_Alex/B05-10-AL.wav		ok		
+61	B06	TI	B06-05-TI	B05-11-TI	1	3.32	2.4	やーん、つかまりたくないよ～～	Nooo! I don’t wanna get caught!	Не-ет! Не хочу попадаться!	TI_Tiny/B05-11-TI.wav		ok		
+62	B07	MA	B07-01-MA	B05-12-MA	1	1.01	1.0	もうすこしよ！	Just a little more!	Ещё немного!	MA_Margaret/B05-12-MA.wav		ok		
+63	B07	TI	B07-02-TI	B05-13-TI	1	2.64	2.3	まだだよ、まだおわりじゃないよっ！	No! We’re not finished until I say we’re finished!	Нет! Всё кончится, когда я скажу!	TI_Tiny/B05-13-TI.wav		ok		
+64	B08	TI	B08-02-TI B08-04-TI	B06-01-TI	2	2.55	2.7	うわぁぁーー\nはうー\nつかまっちゃったー	Eeeeep!\nAw maaan,\nI can’t believe they got me.	И-и-и!\nНу во-от,\nне верится, что меня поймали.	TI_Tiny/B06-01-TI.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+65	B08	MA	B08-05-MA	B06-02-MA	1	1.65	1.8	いいかげん観念しなさい	You think about what you’ve done!	Подумай над своим поведением!	MA_Margaret/B06-02-MA.wav		ok		
+66	B08	TI	B08-06-TI	B06-03-TI	1	1.38	0.7	うわ～ん	Waaahhh!	У-у-у!	TI_Tiny/B06-03-TI.wav		ok		
+67	B08	MA	B08-07-MA	B06-04-MA	1	3.54	4.4	だいたいアンタみたいなのが\nいったい何をしようとしてたの？	So, what exactly was someone like you\nplanning on doing here?	Ну и что же такая, как ты,\nсобиралась здесь делать?	MA_Margaret/B06-04-MA.wav		ok		
+68	B08	TI	B08-08-TI	B06-05-TI	1	5.27	5.4	ここにあるデータを使えば、スペシアの\nクローンが作れるって聞いたから……	I heard if I used the data stored here\nI could make a clone of Specia.	Я слышала, что из здешних данных\nможно сделать копию Спеши.	TI_Tiny/B06-05-TI.wav		ok		
+69	B08	AL	B08-09-AL	B06-06-AL	1	4.93	5.0	おいおい、一線級のAIのクローンを\nそんな簡単に作れるわけ無いだろ	No way! You can’t just clone\na top-tier AI like that.	Да ну! Нельзя просто взять и скопировать\nИИ такого уровня.	AL_Alex/B06-06-AL.wav		ok		
+70	B08	TI	B08-10-TI B08-11-TI	B06-07-TI	2	8.50	7.4	でもでも、いま動いてるスペシアは\n偽物じゃないかって\nハッカー仲間では有名な噂だし\nもしかしたらって……	But, but, there’s a popular rumor\namong my hacker buddies\nthat the Specia that’s running right now\nmight be a fake.\nSo I thought...	Но-но, среди моих приятелей-хакеров\nходит слух,\nчто Спесия, который работает сейчас,\nможет быть подделкой.\nВот я и подумала...	TI_Tiny/B06-07-TI.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+71	B08	AL	B08-12-AL	B06-08-AL	1	1.17	0.9	まさかなー	No way that’s right.	Быть такого не может.	AL_Alex/B06-08-AL.wav		ok		
+72	B08	MA	B08-13-MA	B06-09-MA	1	3.01	3.3	そうねー、それはさすがに\n無いんじゃないかな？	Yeah, that seems pretty far-fetched,\nif you ask me.	Да, звучит как-то надуманно,\nпо-моему.	MA_Margaret/B06-09-MA.wav		ok		

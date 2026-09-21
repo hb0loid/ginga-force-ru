@@ -1,0 +1,3151 @@
+key	ja
+FontName_MessageCn	Message
+FontName_Message	Message
+FontName_J4DialogMessage	J4DialogMessage
+Check_New	 New!
+GalleryForm.GuidebookNewLabel.Caption	New!
+GalleryForm.MoviesNewLabel.Caption	New!
+GalleryForm.ProfileNewLabel.Caption	New!
+ShopForm.ColorNewLabel.Caption	New!
+ShopForm.EngineNewLabel.Caption	New!
+ShopForm.ExtraNewLabel.Caption	New!
+ShopForm.MainNewLabel.Caption	New!
+ShopForm.SpecialNewLabel.Caption	New!
+ShopForm.SubNewLabel.Caption	New!
+StoryForm.ShopNewLabel.Caption	New!
+TopMenuForm.GalleryNewLabel.Caption	New!
+Color_R	R
+Color_G	G
+Color_B	B
+ALL	ALL
+Budget	部隊予算
+Chapter	CHAPTER
+ClearRatio	クリア率
+CR	CR
+Easy	EASY
+Normal	NORMAL
+Hard	HARD
+Info_Colluped	※※ データが破損しています ※※
+Info_NoData	-- NO DATA --
+Item_Locked	－－－－－－
+LV	LV
+LVDot	LV.
+Page_View	Page %d / %d
+Param_AttackPower	攻撃力
+Param_AttackRange	攻撃範囲
+Param_Economy	燃費
+Param_EffectiveRange	有効範囲
+Param_Power	パワー
+Param_Rapid	連射性
+Speed_1	SPEED 1
+Speed_2	SPEED 2
+Speed_3	SPEED 3
+Total	TOTAL
+TrClear_BonusScore	BONUS SCORE
+TrClear_PlusCR_d	+%d CR
+TrStart_Level_d	LEVEL %02d
+TypeA	TYPE-A
+TypeB	TYPE-B
+TypeC	TYPE-C
+.BackGuideButton.Caption	戻る
+.DecideGuideButton.Caption	決定
+.DeleteGuideButton.Caption	データ削除
+Guidebook_01_Title	惑星セブンティアの開拓①
+Guidebook_01_Text	遥かな未来、人類はすでに太陽系外に進出していた。\nこれまでに6つの星が開拓され、多くの人々が移住していた。\n\nそのころ、7番目となる地球型惑星『セブンティア』が発見される。\n\nセブンティアは、十分な時間を掛けてテラフォーミングすれば人間が住むのに適した星と考えられた。\nまた、有用なエネルギー新物質『セプトニウム』が多量に存在することが、調査により明らかになった。\n
+Guidebook_02_Title	惑星セブンティアの開拓②
+Guidebook_02_Text	6番目の惑星までの開拓で、人口増加への対策は解決しており、すでに人々から新惑星開拓の熱気は失せ、積極的な移住計画は起こらなかった。\n\nそこへ、セプトニウムに目をつけたエネルギー企業『MAGNIFICENCE ENERGY CORPORATION』（通称マグニ社）が中心となって、エネルギー資源を求めて少数が移り住んでいった。\n
+Guidebook_03_Title	惑星セブンティアの現在
+Guidebook_03_Text	人々がセブンティアへ移住して、約300年が経過。\n\nマグニ社はセブンティアのテラフォーミングに成功し、惑星には人間社会が生まれ、いくつかの大型都市を構えるようになっていた。\n
+Guidebook_04_Title	マグニ社
+Guidebook_04_Text	エネルギー企業『MAGNIFICENCE ENERGY CORPORATION』（通称マグニ社）\n\nセブンティアに住む人々の大部分がマグニ社関係の人間であり、惑星はマグニ社が統治している。\n\n地球連邦の要請により、統治の条件として、適正な運営を監視するためのAI『スペシア』の稼動が義務付けられている。\n
+Guidebook_05_Title	セブンティアの治安
+Guidebook_05_Text	開拓直後はマグニ社が直接統治していたが、最近は民間の警備会社に委託するようになっている。\n\nそのため現在は、民間警備会社が惑星全体の警察のような役割を果たしている。\n
+Guidebook_06_Title	MSS
+Guidebook_06_Text	『MITSURUGI SECURITY SERVICE』（通称\nMSS）は、セブンティアの65％を担当する警備会社であり、またマグニ社の専属警備会社でもある。\n
+Guidebook_07_Title	SMC
+Guidebook_07_Text	『Seventier Military Corporation』（通称\nSMC）\nマグニ社やMSSに軍用機や警備用機体を提供している会社。\nセブンティアで軍事兵器の製造を許されているのは、マグニ社とSMC社のみである。\n
+Guidebook_08_Title	監視AI スペシア
+Guidebook_08_Text	正式名称: インスペクション・システム『スペシア』\n\nマグニ社のセブンティア統治の条件として、地球連邦から監視AIであるスペシアの稼動が義務付けられている。\n\nスペシアのホログラムイメージは、地球連邦のマスコット的存在になっており、セブンティア人に広く知られている。\n
+Guidebook_09_Title	セプトニウム
+Guidebook_09_Text	セブンティアで発見された高エネルギー鉱物。\n次世代エネルギーを担うことを期待されている。\n\nセブンティアは、惑星のマントル近くの地層ほとんどがセプトニウムによって出来ており、事実上無制限にエネルギーを生産できると考えられている。\n
+Guidebook_10_Title	セプトニウムエネルギー開発
+Guidebook_10_Text	セプトニウムエネルギーによって、惑星のエネルギーは自給できるようになっていた。\nマグニ社の次の目標は、外星系へのエネルギー送信であり、そのための施設建設は70%ほど進んでいる。\n\n施設建設の概要は、地殻のセプトニウムからエネルギーを取り出す大型プラントと、衛星軌道上に星系間エネルギー伝達用の巨大アンテナの配置である。\n
+Guidebook_11_Title	セントラルシティ
+Guidebook_11_Text	首都 セントラルシティ\n\nセブンティア最大の都市。\n\n円形になっており、中心部上層が行政区、下層が公共施設機関区、その周囲を東西南北に居住区、商業区、工業区、ターミナル区、さらにその外周に環状高速、その先には建設中の新しい地区、街の外へ出るゲートがある。
+Guidebook_12_Title	クレイシティ
+Guidebook_12_Text	データセンター街 クレイシティ\n\nセントラルシティから100kmほど離れた土地に建設された研究都市。\n\n街のほとんどを占める巨大なサーバー群には、首都機能の分散型サーバーや、監視AIスペシアの中核サーバーなどがある。\n研究施設も多数存在しており、マグニ社、SMC社、MSS等の研究開発部もここにあり、研究開発が盛んに行われている。\n
+Guidebook_13_Title	ナイアデス
+Guidebook_13_Text	水源管理区 ナイアデス\n\n巨大な人造湖ルサルカ湖とその周辺地域。\n地下に眠る大水源のくみ上げと精製を行う施設が数多く点在している。\n\nテラフォーミングされた惑星セブンティアにとって、水資源確保のための非常に重要な施設である。\n
+Guidebook_14_Title	アルセイデス
+Guidebook_14_Text	管理緑地化計画区 アルセイデス\n\n遺伝子操作でセブンティア環境に最適化された地球由来の植物を植え、テラフォーミングの実験を行っている施設。\n気候の好条件でこの地域が選ばれたが、強い磁場の影響により、無線通信が極めて困難な土地。\nほぼ無人化されていて、研究関係者以外の立ち入りが禁止されている。\n
+Guidebook_15_Title	オレアイデス
+Guidebook_15_Text	資源採掘地区 オレアイデス\n\nセブンティアの主要産業であるセプトニウム採掘や、その他の鉄鉱石などの金属類や希少土類の採掘が行われている地区。\nなかでもセプトニウムの採掘場は圧巻の巨大さを誇る。\n
+Guidebook_16_Title	セブンティア上空
+Guidebook_16_Text	セブンティア上空には、主に資源空輸のためのシャトルが多数運航している。\nこれらの貨物シャトルは無人化が進められているため、基本的に自動操縦である。\n\n最近、シャトルが突如行方不明になる事件が発生しており、運送会社の頭痛の種となっている。\n
+Guidebook_17_Title	軌道エレベーター
+Guidebook_17_Text	セブンティア各地に設置、増設中の大気圏離脱、再突入用の輸送カタパルト。\n
+Guidebook_18_Title	アステロイドベルト
+Guidebook_18_Text	セブンティアを取り巻く小惑星帯。\n小惑星の密度が高いエリアは、レーダーや各種センサーの死角となり、隠れるのに最適である。\n
+Guidebook_19_Title	セプトニウム精製施設
+Guidebook_19_Text	セプトニウムを精製してエネルギー原料とするための施設。\n\n第4区画、第9軌道エレベータからつながるセプトニウム精製施設には、使用されなくなった旧型の精製施設があり、そこを利用してビリジアンが多数の兵器を密造していた。
+Guidebook_20_Title	旧式カタパルト
+Guidebook_20_Text	ビリジアンが秘密裏に利用していた、旧型の精製施設には、運送のために使われていた旧式カタパルトがある。\nビリジアンが星間アンテナ施設に向かうために利用しようとする。\n
+GalleryMode_UnlockCondition	解除条件: 
+MovieData_Credits_Desc	エンディング スタッフロール
+MovieData_Credits_Original_Desc	エンディング スタッフロール (オリジナル版)
+MovieData_Credits_Unlock	ストーリーモード いずれかの難易度をクリアで解除
+MovieData_CreditsNT_Desc	エンディング スタッフロール ノンテロップVer.
+MovieData_CreditsNT_Unlock	ストーリーモード HARDクリアで解除
+MovieData_EDEasy_Desc	エンディング（EASY）
+MovieData_EDEasy_Unlock	ストーリーモード EASYクリアで解除
+MovieData_EDHard_Desc	エンディング（HARD）
+MovieData_EDHard_Unlock	ストーリーモード HARDクリアで解除
+MovieData_EDNormal_Desc	エンディング（NORMAL）
+MovieData_EDNormal_Unlock	ストーリーモード NORMALクリアで解除
+MovieData_OP_Desc	オープニング
+MovieData_OP_Unlock	最初から鑑賞可能
+MovieData_OP_Original_Desc	オープニング (オリジナル版)
+MovieData_OPNT_Desc	オープニング ノンテロップVer.
+MovieData_OPNT_Unlock	ストーリーモード NORMALクリアで解除
+Profile_Alex_Title	アレックス
+Profile_Alex_Text	アレックス・ヒートバーン\n21歳、身長172cm\n\nパイロット適正は高いが、実務経験は無く、判断力に欠ける。\n戦闘シミュレータでの試験は最高点をマーク。\n\n性格は正義感が強く、熱血タイプ。\n勉強が嫌いで事前に知識を蓄えようとせず、ぶっつけ本番で体で覚える性格。\n\n搭乗機：FV-G27  エンフォーサー\nコールネーム：ハウンド1\n種別：警備用（MSS）\n
+Profile_Brow_Title	ブラウン隊長
+Profile_Brow_Text	エドワード・ブラウン\n40歳、身長183cm\n\n元々は第５惑星のエリートだったが、現在はセブンティアに勤務。\n優れた洞察力を持っており、独特な雰囲気を漂わせている。\n他惑星生まれはMSSには珍しく、そのためもあってか他の部隊から距離を置かれることが多い。 \nマーガレットのことを強く信頼している。\n
+Profile_Fuan_Title	フアン
+Profile_Fuan_Text	ジョン・フアン\n56歳、身長129.3cm\n\n別荘や自家用スペースシャトルなど沢山持っている大金持ち。\n金目の物には目が無い。\n情報につられて、輸送シャトルをハイジャックする。\n\n搭乗機：GT-D620  ヘラクレス\n種別：戦闘用\n
+Profile_Genz_Title	ゲンゾウ
+Profile_Genz_Text	ゲンゾウ・シゲタ\n52歳、身長160cm\n\nセプトニウム採掘現場の主任だったが、仕事熱心すぎて問題を起こし操業停止にされた。\n\n搭乗機：EV-V05  フライングモール\n種別：一般作業用\n
+Profile_Ghan_Title	ガーナ
+Profile_Ghan_Text	ガーナ・フリーマン\n29歳、身長169cm\n\nマグニ社に一矢報いるのが目的で、テロを決行する。\nどうやらマグニ社に個人的な恨みがあるようだ。\n\n搭乗機：FG-I07  オルカ\n種別：戦闘用\n
+Profile_Jack_Title	ジャック
+Profile_Jack_Text	ジャック・アンダーソン\n26歳、身長174cm\n\n武装した作業用メカを使用し、強盗事件を起こ\nす。\n\n搭乗機：EV-H18  ライノ（通称ハンガー）\n種別：一般作業用\n
+Profile_Marg_Title	マーガレット
+Profile_Marg_Text	マーガレット・ホワイトテール\n24歳、身長161cm\n\n頭脳明せき、判断力に優れるが、パイロットとしての腕は二流。\nアレックスのパートナーかつ教育係。アレックスとは元々知り合いである。\n\nアレックスのパートナーになる前は、ブラウン隊長の下で副パイロットをしており、優秀な成果を挙げて一目置かれている。\n\n搭乗機：FV-G27  エンフォーサー\nコールネーム：ハウンド1\n種別：警備用（MSS）\n
+Profile_Nats_Title	ナツキ
+Profile_Nats_Text	ナツキ・スギウラ\n24歳、身長157cm\n\nMSS即応連隊の隊員。\n非常に真面目で、何があっても上層部の命令に従う。\nMSSの命令に逆らうハウンド1を止めに来る。\n\n搭乗機：FG-G21  ガルム\n種別：警備用（MSS）\n
+Profile_Nina_Title	ニーナ
+Profile_Nina_Text	ニーナ・リン\n23歳、身長157cm\n\nMSS特殊部隊のオペレーター。\nマーガレットとは同期。\n\n任務中はテキパキと仕事をこなすが、普段はおっとりした性格である。\n
+Profile_Sera_Title	セラム
+Profile_Sera_Text	セラム・ターンホイール\n43歳、身長178cm\n\nミラーシールド インダストリー社の社長。\nマグニ社の一社寡占状態には疑問を抱いており、マグニ社をライバル視している。\n\n表向きには堅実なビジネスマンだが、裏家業として兵器密売を行っている。\nこれは、マグニ社のお墨付きであるSMC社にも対抗意識を燃やしているためである。\n\n搭乗機：DD-C173  キラーモス\n種別：一般作業用\n
+Profile_Spec_Title	スペシア
+Profile_Spec_Text	インスペクション・システム『スペシア』\n\nマグニ社のセブンティア統治の条件として、地球連邦から監視AI“スペシア”の稼動が義務付けられている。\nビリジアンの手によって、幽閉されていた。\nアレックス達が保護し、小型のストレージに納められた状態で行動を共にする。\n\nスペシアのホログラムイメージは、地球連邦のマスコット的存在になっており、セブンティア人に広く知られている。\n
+Profile_Tinn_Title	ティニー
+Profile_Tinn_Text	ティニー・メモリル\n11歳、身長135cm\n\n幼くして天才ハッカー。\nデータセンターのハッキングをおこなう。\nコンピューターやネットワークの知識は特筆すべきものがあるが、そのほかについては年相応。\n\n根っからのかわいい物好き。\n\n搭乗機：CV-A103  フラミンゴ\n種別：実証試験機\n
+Profile_Viri_Title	ビリジアン
+Profile_Viri_Text	ビリジアン・テイラー\n42歳、身長189cm\n\nマグニ社幹部の一人であり、セプトニウムエネルギー開発を推し進めている。\nセプトニウムエネルギーの危険性を隠蔽し、私利私欲のために、惑星セブンティアの人々を危険に陥れる。\n\n搭乗機：CU-A23  ブリューナク\n種別：戦闘用\n
+Chapter_01_Subtitle	～初出動！～
+Chapter_01_text_01	武装した犯人による強盗事件が発生。
+Chapter_01_text_02	直ちに現場に急行せよ。
+Chapter_02_Subtitle	～年少ハッカー ティニー参上！～
+Chapter_02_text_01	データセンターのターミナルよりハッキング行為を検知。
+Chapter_02_text_02	速やかに容疑者を確保せよ。
+Chapter_03_Subtitle	～人造湖 取水施設の攻防～
+Chapter_03_text_01	テロリストと思われる人物より取水施設の破壊予告あり。
+Chapter_03_text_02	全力で阻止せよ。
+Chapter_04_Subtitle	～武器密売現場を押さえろ！～
+Chapter_04_text_01	通信不能な緑化エリアにて、武器密売が行われるという情報あり。
+Chapter_04_text_02	現場を捜索せよ。
+Chapter_05_Subtitle	～暴走を止めろ！～
+Chapter_05_text_01	セプトニウム採掘施設にあるコンピューターシステムが暴走した。
+Chapter_05_text_02	現場に向かい、暴走の原因を突き止めろ。
+Chapter_06_Subtitle	～輸送シャトルを守れ！～
+Chapter_06_text_01	起動エレベーターへ向かう輸送シャトルが襲撃を受けている。
+Chapter_06_text_02	シャトルの防衛および犯人の確保を行え。
+Chapter_07_Subtitle	～真実の幕開け～
+Chapter_07_text_01	制御を失ったハウンド1が向かった先にあるものとは……
+Chapter_07_text_02	
+Chapter_08_Subtitle	～スペシア共同戦線～
+Chapter_08_text_01	明らかになったセブンティアとマグニ社の真実。
+Chapter_08_text_02	スペシアの指示する先には、いったい何が待ち受けているのか？
+Chapter_09_Subtitle	～決死の抑制～
+Chapter_09_text_01	ビリジアンの手によって起動シーケンスは開始されてしまった。
+Chapter_09_text_02	何としても止めなければ、セブンティアに未来は無い。
+Chapter_0X_Subtitle	JUDGEMENT FORCE: TIGER
+Chapter_0X_text_01	トレーニングシミュレーター Type-X
+Chapter_0X_text_02	規定の装備を使用してトレーニングを行います。
+Chapter_0Y_Subtitle	JUDGEMENT FORCE: DRAGON
+Chapter_0Y_text_01	トレーニングシミュレーター Model-Y
+Chapter_0Y_text_02	規定の装備を使用してトレーニングを行います。
+Chapter_10_Subtitle	～最終決戦～
+Chapter_10_text_01	戦艦を阻止したものの、ビリジアンは止められない。
+Chapter_10_text_02	果たして戦いの行方は……
+Chapter_CHDot	CH.
+ChapterSelect_Max	MAX
+ShopListForm_Main	MAIN WEAPON SHOP
+ShopListForm_Sub	SUB WEAPON SHOP
+ShopListForm_Special	SPECIAL WEAPON SHOP
+ShopListForm_Engine	ENGINE SHOP
+ShopListForm_Extra	EXTRA ITEM SHOP
+ShopListForm_Color	COLOR CUSTOMIZE SHOP
+ShopListForm_EquipConfirm	「{0}」を\nすぐに装備しますか？
+ShopListForm_Item_Locked	----
+ShopListForm_Item_Secret	?
+ChapterScore	- CHAPTER SCORE -
+CreditsForm.Title.Caption	CREDITS
+DataLoadForm.ListBox.HintText	ロードするセーブデータを選んでください。
+DataLoadForm.Title.Caption	DATA LOAD
+DataLoadForm_Date	[DATE] 
+DataLoadForm_Debug_UnlockAll	＜＜デバッグ用 全解放DATA＞＞
+DataLoadForm_PlayTime	[PLAY~TIME]%3d:%02d'%02d"%02d 
+DataLoadForm_TotalScore	[TOTAL~SCORE]%12.0f
+Equipment_Hint_Info	装備するアイテムを選択してください。
+Equipment_Select_Color	COLOR SELECT
+Equipment_Select_Engine	ENGINE SELECT
+Equipment_Select_Extra	EXTRA ITEM SELECT
+Equipment_Select_Main	MAIN WEAPON SELECT
+Equipment_Select_Special	SPECIAL WEAPON SELECT
+Equipment_Select_Sub	SUB WEAPON SELECT
+EquipmentForm.ColorButton.Caption	   COLOR CUSTOMIZE
+EquipmentForm.ColorButton.HintText	機体カラーを変更します。
+EquipmentForm.EngineButton.Caption	   ENGINE
+EquipmentForm.EngineButton.HintText	エンジンを変更します。
+EquipmentForm.Extra1Button.Caption	   EXTRA SLOT 1
+EquipmentForm.Extra1Button.HintText	追加アイテム1を変更します。
+EquipmentForm.Extra2Button.Caption	   EXTRA SLOT 2
+EquipmentForm.Extra2Button.HintText	追加アイテム2を変更します。
+EquipmentForm.Extra3Button.Caption	   EXTRA SLOT 3
+EquipmentForm.Extra3Button.HintText	追加アイテム3を変更します。
+EquipmentForm.Label2.Caption	FV-G27  ENFORCER
+EquipmentForm.Label3.Caption	CALLNAME: HOUND1
+EquipmentForm.MainButton.Caption	   MAIN WEAPON
+EquipmentForm.MainButton.HintText	メインウェポンを変更します。
+EquipmentForm.SpareButton.Caption	   SPARE SHIPS
+EquipmentForm.SpareButton.HintText	残機数を変更します。決定ボタンで最大値に戻します。
+EquipmentForm.SpecialButton.Caption	   SPECIAL WEAPON
+EquipmentForm.SpecialButton.HintText	スペシャルウェポンを変更します。
+EquipmentForm.StartButton.Caption	   START
+EquipmentForm.StartButton.HintText	出撃します。
+EquipmentForm.SubButton.Caption	   SUB WEAPON
+EquipmentForm.SubButton.HintText	サブウェポンを変更します。
+EquipmentForm.Title.Caption	EQUIPMENT
+EquipmentListForm_EquipedOtherSlot	 [別SLOTで装備中]
+ExtraSlotSelectForm.Caption	EXTRA SLOT SELECT
+ExtraSlotSelectForm.Extra1Button.Caption	   EXTRA SLOT 1
+ExtraSlotSelectForm.Extra1Button.HintText	追加アイテム1を変更します。
+ExtraSlotSelectForm.Extra2Button.Caption	   EXTRA SLOT 2
+ExtraSlotSelectForm.Extra2Button.HintText	追加アイテム2を変更します。
+ExtraSlotSelectForm.Extra3Button.Caption	   EXTRA SLOT 3
+ExtraSlotSelectForm.Extra3Button.HintText	追加アイテム3を変更します。
+ExtraSlotSelectForm.Label1.Caption	装備するスロットを選択してください。
+FighterSelectForm.Title.Caption	TYPE SELECT
+FighterSelectForm.TypeAButton.Caption	TYPE-A
+FighterSelectForm.TypeAButton.HintText	TYPE-A装備で出撃します。
+FighterSelectForm.TypeBButton.Caption	TYPE-B
+FighterSelectForm.TypeBButton.HintText	TYPE-B装備で出撃します。
+FighterSelectForm.TypeCButton.Caption	TYPE-C
+FighterSelectForm.TypeCButton.HintText	TYPE-C装備で出撃します。
+GalleryForm.CreditsButton.Caption	   CREDITS
+GalleryForm.CreditsButton.HintText	スタッフクレジットを閲覧します。
+GalleryForm.ExitButton.Caption	   EXIT TO MAIN MENU
+GalleryForm.ExitButton.HintText	終了してメインメニューへ戻ります。
+GalleryForm.GuidebookButton.Caption	   GUIDE OF SEVENTIA
+GalleryForm.GuidebookButton.HintText	セブンティアの資料を閲覧します。
+GalleryForm.MoviesButton.Caption	   MOVIES
+GalleryForm.MoviesButton.HintText	ゲーム中で再生されたムービーを鑑賞します。
+GalleryForm.ProfileButton.Caption	   CHARACTER PROFILES
+GalleryForm.ProfileButton.HintText	キャラクタープロフィールを閲覧します。
+GalleryForm.ReplayButton.Caption	   REPLAY THEATER
+GalleryForm.ReplayButton.HintText	リプレイを鑑賞します。
+GalleryForm.TitleLabel.Caption	GALLERY MODE
+GalleryGuidebookForm.ListBox.HintText	方向キー上下で閲覧する資料を選択します。
+GalleryGuidebookForm.Title.Caption	GUIDE OF SEVENTIA
+GalleryMovieForm.ListBox.HintText	方向キー上下で閲覧する資料を選択します。
+GalleryMovieForm.Title.Caption	MOVIES
+GalleryProfileForm.ListBox.HintText	方向キー上下で閲覧する資料を選択します。
+GalleryProfileForm.Title.Caption	CHARACTER PROFILES
+GameResult_BonusTotal	BONUS TOTAL
+GameResult_ChapterCR	チャプター合計
+GameResult_ClearBonus	クリアボーナス
+GameResult_FirstBonus	初回ボーナス
+GameResult_GetCR	回収したCR
+GameResult_Hint_01_01	敵を数多く倒すと1UPアイテムが出現！\n取得すると、チャプターで使える残機も増える。\n何度でも再挑戦しよう！
+GameResult_Hint_01_02	スペシャルウェポンは時間で回復する。惜しまずどんどん使おう！
+GameResult_Hint_01_03	ボスはパーツを剥がされると、反撃が激しくなる場合もある。弱点だけを狙うのも手だ。
+GameResult_Hint_02_01	攻撃目標が複数あるときは、一箇所だけを集中して狙うのが効果的だ。
+GameResult_Hint_02_02	敵弾に囲まれたときは、動かずにシールドを張るのも得策だ。落ち着いて対処しよう。
+GameResult_Hint_02_03	チャプター2～5は、好きな順にプレイ可能だ！\n行き詰まったときは、他のチャプターをプレイしてみよう！
+GameResult_Hint_03_01	遠くの小さな目標にダメージを与える場合は、\nレーザーが効果的だ。
+GameResult_Hint_03_02	シールドやチャージボムは、早めに強化しておこう。
+GameResult_Hint_03_03	ボスとの決戦にさえ勝利すれば、クリアは可能だ。\n大型ミサイルは後でじっくり攻略しよう。
+GameResult_Hint_04_01	CRが不足している場合は、別の難易度や、トレーニングシミュレーターをプレイしてみよう。
+GameResult_Hint_04_02	それぞれの武器には死角もある。チャプターにあわせて装備のバランスを考慮しよう。
+GameResult_Hint_04_03	敵を数多く倒すと1UPアイテムが出現！\n取得すると、チャプターで使える残機も増える。\n何度でも再挑戦しよう！
+GameResult_Hint_05_01	新たに解禁された武器は、次のチャプターで有効な場合が多いぞ。
+GameResult_Hint_05_02	CRが不足している場合は、別の難易度や、トレーニングシミュレーターをプレイしてみよう。
+GameResult_Hint_05_03	「ターゲットマーカー」は重要なアイテムだ。\n弱点を把握するまでは積極的に装備しよう！
+GameResult_Hint_06_01	貫通系の武器は、大きな敵やパーツが密集した敵に対して有効だ。
+GameResult_Hint_06_02	チャージボムは連射が可能だ！\n固い敵に対して大ダメージを叩き出せるぞ！
+GameResult_Hint_06_03	敵を数多く倒すと1UPアイテムが出現！\n取得すると、チャプターで使える残機も増える。\n何度でも再挑戦しよう！
+GameResult_Hint_07_01	トレーニングシミュレーターをクリアすると……
+GameResult_Hint_07_02	ボスの発射する青いナパームは、ショットを当てると真下に進む特性がある。
+GameResult_Hint_07_03	敵を数多く倒すと1UPアイテムが出現！\n取得すると、チャプターで使える残機も増える。\n何度でも再挑戦しよう！
+GameResult_Hint_08_01	眼下の戦艦を破壊すると全ての敵弾が消せる。\nうまく利用しよう！
+GameResult_Hint_08_02	キャノン系は威力は絶大だが隙も大きい。サブウェポンで補おう。
+GameResult_Hint_08_03	それぞれの武器には死角もある。チャプターにあわせて装備のバランスを考慮しよう。
+GameResult_Hint_09_01	スローの使用は、自機の行動速度が上がることにもな\nる。目標の破壊を急ぐときにも使えるぞ。
+GameResult_Hint_09_02	「ターゲットマーカー」は重要なアイテムだ。\n弱点を把握するまでは積極的に装備しよう！
+GameResult_Hint_09_03	巨大戦艦は、破壊するエンジンの箇所によって、次に\n進む場所が変わる。\n詰まったときは別のエンジンを狙ってみよう。
+GameResult_Hint_0X_01	装備タイプは一通り使ってみて、特性を把握しよう。
+GameResult_Hint_0X_02	トレーニングシミュレーターでは、装備や初期残機は固定だが1UPが出やすい。
+GameResult_Hint_0X_03	スローの使用は、自機の行動速度が上がることにもな\nる。目標の破壊を急ぐときにも使えるぞ。
+GameResult_Hint_0Y_01	装備タイプは一通り使ってみて、特性を把握しよう。
+GameResult_Hint_0Y_02	トレーニングシミュレーターでは、装備や初期残機は固定だが1UPが出やすい。
+GameResult_Hint_0Y_03	スローの使用は、自機の行動速度が上がることにもな\nる。目標の破壊を急ぐときにも使えるぞ。
+GameResult_Hint_10_01	ここまで来たらもう何も言うことは無い！\n倒せるまで再挑戦だ！
+GameResult_Hint_10_02	ここまで来たらもう何も言うことは無い！\n倒せるまで再挑戦だ！
+GameResult_Hint_10_03	ここまで来たらもう何も言うことは無い！\n倒せるまで再挑戦だ！
+GameResult_MissionScore	MISSION SCORE
+GameResult_PossessCR	合計所持CR
+GameResult_Title_ChapterClear	CHAPTER %s CLEARED
+GameResult_Title_MissionFailed	MISSION FAILED
+GameResult_Title_TraningResult	TRAINING RESULT
+GameTutorialForm.Label1.Caption	メインウェポン
+GameTutorialForm.Label2.Caption	サブウェポン
+GameTutorialForm.Label3.Caption	スペシャルウェポン
+GameTutorialForm.Label4.Caption	スピード変更
+LBListForm_Filter_Friends	Friends
+LBListForm_Filter_MyScore	My Score
+LBListForm_Filter_Overall	Overall
+LeaderboardListForm.Button1.Caption	プロフィール
+LeaderboardListForm.Button2.Caption	戻る
+LeaderboardListForm.Button3.Caption	リプレイデータ
+LeaderboardListForm.Button5.Caption	フィルタ切替
+LeaderboardListForm.Label1.Caption	ACCESSING...
+LeaderboardListForm.Title.Caption	LEADERBOARDS
+LeaderboardSelectForm.ChapterLabel.Caption	   CHAPTER
+LeaderboardSelectForm.ChapterLabel.HintText	チャプターを選択します。
+LeaderboardSelectForm.DifficultyLabel.Caption	   DIFFICULTY
+LeaderboardSelectForm.DifficultyLabel.HintText	難易度を選択します。
+LeaderboardSelectForm.ExitButton.Caption	   EXIT
+LeaderboardSelectForm.ExitButton.HintText	終了します。
+LeaderboardSelectForm.SearchButton.Caption	   SEARCH
+LeaderboardSelectForm.SearchButton.HintText	選択された条件でスコアランキングを表示します。
+LeaderboardSelectForm.Title.Caption	LEADERBOARDS
+LeaderboardSelectForm.TypeLabel.Caption	   PLAYER TYPE
+LeaderboardSelectForm.TypeLabel.HintText	機体の種類を選択します。
+LoadingForm.LoadingLabel.Caption	NOW LOADING...
+OptionsForm.CancelLabel.Caption	   BACK
+OptionsForm.CancelLabel.HintText	「戻る」ボタンを変更します。
+OptionsForm.ControllerButton.Caption	   CONTROLS
+OptionsForm.ControllerButton.HintText	ボタンの割り当てを変更します。
+OptionsForm.ControllerDefaultButton.Caption	   LOAD PRESET
+OptionsForm.ControllerDefaultButton.HintText	プリセットを読み込みます。方向キー左右で選んで決定ボタンで呼び出します。
+OptionsForm.ControllerExitButton.Caption	   EXIT
+OptionsForm.ControllerExitButton.HintText	設定を終了します。
+OptionsForm.ControllerMenuButton.Caption	   CONTROLS (MENU)
+OptionsForm.ControllerMenuButton.HintText	ボタンの割り当て(メニュー操作)を変更します。
+OptionsForm.ControllerMenuExitButton.Caption	   EXIT
+OptionsForm.ControllerMenuExitButton.HintText	設定を終了します。
+OptionsForm.DeleteLabel.Caption	   DELETE
+OptionsForm.DeleteLabel.HintText	削除ボタンを変更します。
+OptionsForm.DepthOfFieldLabel.Caption	   DEPTH OF FIELD
+OptionsForm.DepthOfFieldLabel.HintText	被写界深度の有無を選択します。
+OptionsForm.DisplayButton.Caption	   DISPLAY
+OptionsForm.DisplayButton.HintText	ディスプレイ設定を変更します。
+OptionsForm.DisplaySettingsApplyButton.Caption	   APPLY
+OptionsForm.DisplaySettingsApplyButton.HintText	選択した設定を反映します。
+OptionsForm.FullscreenLabel.Caption	   SCREEN MODE
+OptionsForm.FullscreenLabel.HintText	フルスクリーンまたはウィンドウ表示を選択します。
+OptionsForm.FXAALabel.Caption	   FXAA
+OptionsForm.FXAALabel.HintText	アンチエイリアス(FXAA)の設定を変更します。
+OptionsForm.GraphicsButton.Caption	   GRAPHICS QUALITY
+OptionsForm.GraphicsButton.HintText	グラフィッククオリティ設定を変更します。
+OptionsForm.KeyboardButton.Caption	   KEYBOARD
+OptionsForm.KeyboardButton.HintText	キーボードのキー割り当てを変更します。
+OptionsForm.KeyboardExitButton.Caption	   EXIT
+OptionsForm.KeyboardExitButton.HintText	キーボードの設定を終了します。
+OptionsForm.KeyMainWeaponLabel.Caption	   MAIN WEAPON
+OptionsForm.KeyMainWeaponLabel.HintText	メインウェポンのキーを変更します。
+OptionsForm.KeySpecialWeaponLabel.Caption	   SPECIAL WEAPON
+OptionsForm.KeySpecialWeaponLabel.HintText	スペシャルウェポンのキーを変更します。
+OptionsForm.KeySpeedChangeLabel.Caption	   SPEED CHANGE
+OptionsForm.KeySpeedChangeLabel.HintText	スピード変更のキーを変更します。
+OptionsForm.KeySubweaponLabel.Caption	   SUB WEAPON
+OptionsForm.KeySubweaponLabel.HintText	サブウェポンのキーを変更します。
+OptionsForm.Label1.Caption	   VOICE VOLUME
+OptionsForm.Label1.HintText	音声のボリュームを変更します。
+OptionsForm.Label11.Caption	DISPLAY
+OptionsForm.Label2.Caption	   SIDE PANEL BRIGHTNESS
+OptionsForm.Label2.HintText	サイドパネルの明るさを変更します。
+OptionsForm.Label3.Caption	   ANISO FILTER
+OptionsForm.Label3.HintText	テクスチャの異方性フィルタを設定します。
+OptionsForm.Label4.Caption	   S.E. VOLUME
+OptionsForm.Label4.HintText	効果音のボリュームを変更します。
+OptionsForm.Label5.Caption	   VIBRATION FUNCTION
+OptionsForm.Label5.HintText	振動機能のON/OFFを設定します。
+OptionsForm.Label6.Caption	CONTROLS
+OptionsForm.Label7.Caption	SOUND
+OptionsForm.Label8.Caption	SCREEN
+OptionsForm.Label9.Caption	ボタン変更
+OptionsForm.MainWeaponLabel.Caption	   MAIN WEAPON
+OptionsForm.MainWeaponLabel.HintText	メインウェポンのボタンを変更します。
+OptionsForm.MSAALabel.Caption	   MSAA
+OptionsForm.MSAALabel.HintText	アンチエイリアス設定を変更します。
+OptionsForm.MusicVolumeLabel.Caption	   MUSIC VOLUME
+OptionsForm.MusicVolumeLabel.HintText	音楽のボリュームを変更します。
+OptionsForm.OkLabel.Caption	   ENTER
+OptionsForm.OkLabel.HintText	「決定」ボタンを変更します。
+OptionsForm.PostProcessLabel.Caption	   POST PROCESS
+OptionsForm.PostProcessLabel.HintText	ポストプロセスの有効・無効を変更します。
+OptionsForm.ReplayLabel.Caption	   REPLAY
+OptionsForm.ReplayLabel.HintText	リプレイボタンを変更します。
+OptionsForm.ResolutionLabel.Caption	   RESOLUTION
+OptionsForm.ResolutionLabel.HintText	画面解像度を選択します
+OptionsForm.ScreenButton.Caption	   SCREEN
+OptionsForm.ScreenButton.HintText	画面表示内容の設定を変更します。
+OptionsForm.ScreenDefaultButton.Caption	   DEFAULT
+OptionsForm.ScreenDefaultButton.HintText	デフォルト設定に戻します。
+OptionsForm.ShadowLabel.Caption	   SHADOW
+OptionsForm.ShadowLabel.HintText	影の有無を選択します。
+OptionsForm.SoundButton.Caption	   SOUND
+OptionsForm.SoundButton.HintText	サウンド設定を変更します。
+OptionsForm.SoundDefaultButton.Caption	   DEFAULT
+OptionsForm.SoundDefaultButton.HintText	デフォルト設定に戻します。
+OptionsForm.SpecialWeaponLabel.Caption	   SPECIAL WEAPON
+OptionsForm.SpecialWeaponLabel.HintText	スペシャルウェポンのボタンを変更します。
+OptionsForm.SpeedChangeLabel.Caption	   SPEED CHANGE
+OptionsForm.SpeedChangeLabel.HintText	スピード変更のボタンを変更します。
+OptionsForm.StorageButton.Caption	   SELECT STORAGE
+OptionsForm.StorageButton.HintText	使用するストレージを選択します。
+OptionsForm.SubtitlesLabel.Caption	   SUBTITLES
+OptionsForm.SubtitlesLabel.HintText	字幕表示のON/OFFを変更します。
+OptionsForm.SubWeaponLabel.Caption	   SUB WEAPON
+OptionsForm.SubWeaponLabel.HintText	サブウェポンのボタンを変更します。
+OptionsForm.Title.Caption	OPTIONS
+OptionsForm.VsyncLabel.Caption	   V-SYNC
+OptionsForm.VsyncLabel.HintText	垂直同期を設定します。
+Popup_Title_Confirm	CONFIRM
+Popup_Title_Message	MESSAGE
+PopupDialog.CancelButton.Caption	Cancel 
+PopupDialog.ConfirmButton.Caption	OK     
+PopupDialog.OkButton.Caption	OK     
+RankingForm.Button1.Caption	Next      
+RankingForm.Caption	SCORE REPORT
+RankingForm.Label1.Caption	SCORE
+RankingForm.Label4.Caption	HIGH SCORE
+ReplayForm.Title.Caption	REPLAY LIST
+ReplayForm_Hint_Load	ロードするリプレイデータを選択してください。
+ReplayForm_Hint_Save	リプレイデータの保存先を選択してください。
+ReplayForm_Info_Chapter	CHAPTER %s
+ReplayForm_Info_Score	SCORE
+ReplayForm_Info_Time	[TIME] 
+ReplayForm_Info_TrChapter	CHAPTER %s-%d
+ReplayForm_Info_TrChapterAll	CHAPTER %s-ALL
+ReplayForm_Info_WrongVersion	※※ リプレイバージョンが異なります ※※
+ReplayForm_Title_Load	LOAD REPLAY
+ReplayForm_Title_Save	SAVE REPLAY
+Report_ChapterN	 Chapter%2s
+Report_ScoreAttack	REPORT: SCORE ATTACK
+Report_Sortie	 出撃回数:
+Report_StoryMode	REPORT: STORY MODE
+ReportForm.PageHorizontalSelector.HintText	プレイレポートです。方向キー左右で閲覧するページを変更できます。
+ResultForm.Button1.Caption	Retry
+ResultForm.Button2.Caption	Exit
+ResultForm.Button3.Caption	Skip
+ResultForm.Button4.Caption	Save Replay
+ResultForm.Button5.Caption	Next
+ResultForm.Label1.Caption	CONFIRM
+ResultForm.Label3.Caption	リトライしますか？
+ResultForm.Label4.Caption	SCORE~REPORT
+ResultForm.Label5.Caption	CR~REPORT
+ScoreAttackForm.ExitButton.Caption	   EXIT TO MAIN MENU
+ScoreAttackForm.ExitButton.HintText	スコアアタックを終了して、メインメニューへ戻ります。
+ScoreAttackForm.LeaderboardsButton.Caption	   LEADERBOARDS
+ScoreAttackForm.LeaderboardsButton.HintText	スコアランキングを表示します。
+ScoreAttackForm.OptionsButton.Caption	   OPTIONS
+ScoreAttackForm.OptionsButton.HintText	設定を変更します。
+ScoreAttackForm.ReportButton.Caption	   REPORT
+ScoreAttackForm.ReportButton.HintText	レポートを表示します。
+ScoreAttackForm.ResetRecordButton.Caption	   RESET RECORDS
+ScoreAttackForm.ResetRecordButton.HintText	スコアアタックの記録を初期化します。
+ScoreAttackForm.StartButton.Caption	   START
+ScoreAttackForm.StartButton.HintText	スコアアタックを開始します。
+ScoreAttackForm.SubTitleLabel.Caption	- SCORE ATTACK -
+ShopForm.ColorButton.HintText	機体カラーを購入します。
+ShopForm.EngineButton.HintText	エンジンを購入します。
+ShopForm.ExtraButton.HintText	追加アイテムを購入します。
+ShopForm.Label4.Caption	部隊予算
+ShopForm.MainButton.HintText	メインウェポンを購入します。
+ShopForm.SpecialButton.HintText	スペシャルウェポンを購入します。
+ShopForm.SubButton.HintText	サブウェポンを購入します。
+ShopForm.Title.Caption	PARTS SHOP
+ShopForm_Msg_CE_1	なにをご用意いたしましょうか？
+ShopForm_Msg_CE_2	どんな武器でも揃っていますよ
+ShopForm_Msg_CE_3	費用はしっかり頂きますよ
+ShopForm_Msg_CE_4	これもビジネスというやつでしてね
+ShopForm_Msg_NI_1	ここでは装備を購入できます
+ShopForm_Msg_NI_2	何を購入しましょうか？
+ShopForm_UnlockCondition_BuyItem	- {0}を購入済み
+ShopForm_UnlockCondition_ChapterClear	- {0}でチャプター{1}クリア
+ShopForm_UnlockCondition_ChapterClearOver	- {0}以上でチャプター{1}クリア
+ShopForm_UnlockCondition_Eschatos	- ESCHATOSのいずれかの実績を解除(エスカトス実績特典)
+ShopForm_UnlockCondition_PlayTime	- プレイ時間{0}時間以上
+ShopForm_UnlockCondition_Secret	?
+ShopForm_UnlockCondition_Title	[解除条件]\n
+ShopListForm.Label4.Caption	部隊予算
+ShopListForm.StatusLabel.Caption	購入する装備を選択してください。
+ShopListForm.Title.Caption	LIST
+StageSelectForm.EasyLabel.Caption	EASY
+StageSelectForm.HardLabel.Caption	HARD
+StageSelectForm.Label4.Caption	CHAPTER SELECT
+StageSelectForm.Label5.Caption	CHAPTER SELECT
+StageSelectForm.NormalLabel.Caption	NORMAL
+StageSelectForm.StatusLabel.Caption	チャプターを選択してください。
+StageSelectForm.Title.Caption	CHAPTER SELECT
+StoryForm.ExitButton.Caption	   EXIT TO MAIN MENU
+StoryForm.ExitButton.HintText	ストーリーモードを終了して、メインメニューへ戻ります。
+StoryForm.Label1.Caption	部隊予算
+StoryForm.Label5.Caption	STATUS
+StoryForm.Label7.Caption	クリア率
+StoryForm.MissionStartButton.Caption	   MISSION START
+StoryForm.MissionStartButton.HintText	ミッションを開始します。
+StoryForm.OptionsButton.Caption	   OPTIONS
+StoryForm.OptionsButton.HintText	設定を変更します。
+StoryForm.ReportButton.Caption	   REPORT
+StoryForm.ReportButton.HintText	レポートを表示します。
+StoryForm.ShopButton.Caption	   PARTS SHOP
+StoryForm.ShopButton.HintText	パーツショップへ移動します。
+StoryForm.Title.Caption	STORY MODE
+TopMenuForm.AchievementsButton.Caption	   ACHIEVEMENTS
+TopMenuForm.AchievementsButton.HintText	実績を表示します。
+TopMenuForm.ArcadeModeButton.Caption	   SCORE ATTACK
+TopMenuForm.ArcadeModeButton.HintText	スコアアタックを開始します。
+TopMenuForm.ExitButton.Caption	   EXIT
+TopMenuForm.ExitButton.HintText	ゲームを終了します。
+TopMenuForm.GalleryButton.Caption	   GALLERY MODE
+TopMenuForm.GalleryButton.HintText	ギャラリーモードへ移動します。
+TopMenuForm.MarketplaceButton.Caption	   STEAM STORE
+TopMenuForm.MarketplaceButton.HintText	Steam ストアを表示します。
+TopMenuForm.OptionsButton.Caption	   OPTIONS
+TopMenuForm.OptionsButton.HintText	オプション設定を行います。
+TopMenuForm.StoryModeButton.Caption	   STORY MODE
+TopMenuForm.StoryModeButton.HintText	ストーリーモードを開始します。
+TopMenuForm.TitleLabel.Caption	MAIN MENU
+Cinema.J4Opening.A1	虹の数を流れて　降り立った世界　そこは
+Cinema.J4Opening.A2	夢の果て　交わされた約束の大地
+Cinema.J4Opening.A3	振り返ることもなく　目指した未来が
+Cinema.J4Opening.A4	悪意の暗い雲に　覆われる
+Cinema.J4Opening.B1	音のない世界で　響くこの意志(こえ)
+Cinema.J4Opening.B2	星の願いに似て
+Cinema.J4Opening.B3	繋がった想いは　守る力へ
+Cinema.J4Opening.B4	そして　強く　飛び立つ
+Cinema.J4Opening.C1	Fearless　絆感じ　銀河を広がれば
+Cinema.J4Opening.C2	闇に翔ける　熱い刃　きっと明日が見える
+Cinema.J4Opening.C3	伸ばした手の先に　掴む希望(もの)があれば
+Cinema.J4Opening.C4	迷わない　僕は行ける
+GameScreenForm.TimeCaptionLabel.Caption	TIME
+GameScreenForm.CreditCaptionLabel.Caption	CR
+GameScreenForm.ScoreCaptionLabel.Caption	SCORE
+GameScreenForm.SpeedCaptionLabel.Caption	SPEED
+GameScreenForm.SpShield	SHIELD
+GameScreenForm.SpCharge	CHARGE
+GameScreenForm.SpSlow	SLOW
+GameScreenForm.SpStop	STOP
+.DecideGuideButton.FontName	Message
+.BackGuideButton.FontName	Message
+.DeleteGuideButton.FontName	Message
+.ReplayGuideButton.FontName	Message
+EquipmentForm.ColorButton.FontName	J4ButtonMedium
+EquipmentForm.Extra1Button.FontName	J4ButtonMedium
+EquipmentForm.Extra2Button.FontName	J4ButtonMedium
+EquipmentForm.Extra3Button.FontName	J4ButtonMedium
+ResultForm.Button4.FontName	J4ButtonMediumCn
+ReplayForm_Info_UGCLocked	※※ 制限されています ※※
+Off	OFF
+On	ON
+Windowed	Windowed
+FullScreen	Full Screen
+Number_Samples	%d Samples
+LeaderboardListForm.NoEntryLabel.Caption	- NO ENTRY -
+ScoreAttackForm.CaptionLabel.Caption	- SCORE ATTACK -
+LeaderboardListForm.Label2.Caption	Filter:
+ResultForm.Label2.Caption	HINT
+ResultForm.ResultLabel.FontName	YuukiexTechnoLarge
+ResultForm.Button1.FontName	J4ButtonSmall
+ResultForm.Button2.FontName	J4ButtonSmall
+OptionsForm.Label5.FontName	J4ButtonMedium
+LeaderboardSelectForm.DifficultyLabel.FontName	J4ButtonMedium
+OptionsForm.Label13.Caption	GRAPHICS QUALITY
+OptionsForm.Label17.Caption	CONTROLS (MENU)
+OptionsForm.Label16.Caption	KEYBOARD
+OptionsForm.Label4.FontName	J4ButtonMedium
+OptionsForm.GraphicsQualityDefaultButton.Caption	   DEFAULT
+OptionsForm.GraphicsQualityDefaultButton.HintText	デフォルト設定に戻します。
+OptionsForm.ControllerMenuDefaultButton.Caption	   DEFAULT
+OptionsForm.ControllerMenuDefaultButton.HintText	デフォルト設定に戻します。
+OptionsForm.KeyboardDefaultButton.Caption	   DEFAULT
+OptionsForm.KeyboardDefaultButton.HintText	デフォルト設定に戻します。
+#A01-03-BR	初出動での機体の調子は\nどうかね、アレックス？
+#A01-04-AL	はい、問題ありません
+#A01-05-BR	よし、ではすでに知っていると思うが\n改めて説明しよう
+#A01-06-BR	今日からアレックスには、我々の警備会社である\n「ミツルギ・セキュリティー・サービス」
+#A01-07-BR	通称「MSS」の特殊部隊に所属してもらう
+#A01-08-BR	言うまでもないがMSSは、親会社であり\nここ惑星セブンティアを統治している、
+#A01-09-BR	マグニ社の専属警備会社だ
+#A01-10-BR	つまり、警察も同様と言うことになる
+#A01-11-BR	その意識を常に持って行動してくれ
+#A01-13-BR	パートナーの副パイロットは\n君の横にいるマーガレットだ
+#A01-14-BR	マーガレット、アレックスの\nアシストをよろしく頼む
+#A01-15-MA	了解です、ブラウン隊長！
+#A01-17-BR	君のパイロットとしての腕は\n折り紙付きと聞いている
+#A01-18-BR	期待しているよ
+#A01-19-AL	ありがとうございます！\n期待に添えるよう頑張ります！
+#A01-20-NI	アレックス、オペレータ担当のニーナです\nよろしくおねがいしますね
+#A01-21-AL	こちらこそよろしく！
+#A01-22-NI	早速ですが、セントラル通りにて\n強盗事件が発生中です
+#A01-23-NI	現場に急行してください
+#A01-24-MA	了解、現場に向かいます
+#A01-25-AL	大したこと無さそうだな\n初任務は楽勝だな
+#A01-27-MA	パートナーが知ってる顔だからって\nいきなりくだけすぎだわ
+#A01-28-MA	もっと気を引き締めなさい！
+#A01-29-AL	へいへい\n分かってますよ
+#A02-03-MA	それじゃあ出撃するわよ！
+#A02-04-AL	よっしゃ！\n気合い入れていくぜ！
+#A02-06-AL	えーっと、武器は……
+#A02-07-MA	メインウェポンとサブウェポンの\n２種類よ
+#A02-08-MA	ってそんなことで大丈夫なの？
+#A02-09-AL	分かってる分かってる\n大丈夫だって！
+#A02-10-MA	いまのうちに操縦方法を\n確認しておきなさいよ
+#A02-11-MA	スペシャルウェポンの使い方も\n忘れてないでしょうね？
+#A03-02-MA	目標を確認\nさっさと捕まえて帰るわよ！
+#A03-03-AL	了解！\nさくっとお仕舞いにしてやるぜ！
+#A03-04-JA	ふん、俺に追いつけるかな？
+#A03-05-AL	ふざけやがって！\n挑発のつもりか？
+#A03-06-MA	強盗犯といっても\n相手は汎用の作業機よ
+#A03-07-MA	落ち着いて対処すれば問題ないわ
+#A03-08-AL	了解っ！
+#A04-01-JA	ちっ、横につけられたか\n捕まるかよ！
+#A05-01-AL	よし、ブースターを一丁破壊！
+#A05-02-MA	すこしは楽になるかしら
+#A05-03-AL	なんだ？\nスピードを上げやがった！
+#A05-04-AL	あのブースターは飾りか？
+#A05-05-MA	ちょっと怒らせちゃったかもね\nほら、早く追いかけましょう
+#A05-06-NI	多数の小型機が接近中
+#A05-07-AL	ちんまいのがうざったいな\nこれじゃスピードを上げられねぇ
+#A05-08-AL	いったいどこから出てきてるんだ？
+#A06-02-AL	くっ！\nスピードを上げやがった！
+#A06-03-AL	これじゃ離される！
+#A06-04-MA	ちょっと怒らせちゃったかもね\nほら、早く追いかけなさい！
+#A06-05-NI	多数の小型機が接近中
+#A06-06-AL	ちんまいのがうざったいな\nこれじゃスピードを上げられねぇ
+#A06-07-AL	いったいどこから出てきてるんだ？
+#A07-01-AL	いくら倒してもキリがないぜ
+#A07-02-MA	おそらく作業用の無人機を\n改造したものよ
+#A07-03-AL	いったいどれだけいるんだ？
+#A08-01-MA	前方に一般車両\n注意して！
+#A08-02-AL	ちょっとまて\n上に砲台が乗っかってるぞ
+#A08-03-MA	どういうこと？\n相手はただの強盗犯じゃないの？
+#A08-05-MA	トンネルに入ったわ\n高速に向かうつもりね
+#A09-02-MA	やっと追いついたわね
+#A09-03-JA	おっと、どこで遊んでたんだ？\n捕まえる気が無いならさっさと帰るんだな
+#A09-04-AL	あいつ、どれだけなめてやがるんだ！
+#A09-05-MA	目標がアームで小型機を捕獲\nどういうつもり？！
+#A09-06-AL	面白くなってきやがった
+#A09-07-MA	ちょっと、余裕かましてる場合じゃないわよ
+#A10-01-MA	アーム小型機の破壊を確認
+#A10-02-MA	少しは大人しくしてくれないかしら
+#A11-01-AL	また別のをつかんだぞ
+#A11-02-MA	アームを破壊するしか無さそうね
+#A11-03-AL	よっしゃ！やってやるぜ！
+#A12-02-AL	やった！
+#A12-03-MA	アームの破壊を確認
+#A13-01-MA	またスピードを上げたわ
+#A14-02-AL	なに！？\n交差点に突っ込む気か？
+#A14-03-MA	ぶつかるわっ！！
+#A14-05-MA	きゃっ
+#A14-07-MA	何て事するのよ！！
+#A15-01-NI	下方から小型機接近
+#A15-02-MA	気をつけて！
+#A15-03-AL	こんなところでドンパチやりやがって！\n初日から始末書ものじゃねえか！！
+#A16-02-MA	前方に再び交差点！
+#A16-04-AL	またかよ！！
+#A16-11-AL	くっ、容赦ない野郎だ\nひやっとしたぜ
+#A16-12-MA	また離されるわ\n追いつける？
+#A16-13-AL	やれやれだぜ！
+#A17-01-NI	後方から小型機が高速接近中
+#A17-02-AL	休ませてはくれないみたいだな
+#A18-01-AL	あいつもシールドを張ってやがる
+#A18-02-AL	作業用の機体をどこまで\nカスタムしてやがるんだよ
+#A18-03-MA	なかなかしぶといわね
+#A18-04-MA	そろそろ捕まってくれないかしら？
+#A19-01-JA	くそっ、シールドが切れたか
+#A19-02-MA	相手のシールドが解除されたわ\n今よ！ブースターを破壊して
+#A20-02-NI	ブースターの破壊を確認しました
+#A21-02-MA	今度はどこに行く気？
+#A22-02-NI	犯人は高速下の側溝へ向かっています！！
+#A22-03-AL	下か？！
+#A22-04-MA	早く追いかけて！！
+#A22-05-AL	よっしゃ！
+#A23-01-MA	え？ 今度はキャノン砲を付けてるわ
+#A23-02-MA	こんなところに隠してたなんて……
+#A23-03-JA	ふん、振り切るつもりがとんだ誤算だ
+#A23-04-JA	これで地獄に送ってやる
+#A23-05-AL	くっ、あぶねぇ
+#A23-06-AL	こっちは初日なんだから\nもっとお手柔らかに頼むぜ
+#A23-07-MA	そんなこと言っても\n犯人には通用しないわよ
+#A24-01-AL	よし！キャノン砲一つ破壊したぜ！
+#A24-02-JA	ちっ、片方がもってかれちまったか
+#A24-03-JA	だがまだだ！
+#A24-04-MA	こっちに突っ込んでくるわ\nよけて！！
+#A24-05-AL	うぉっとっと、あぶねえって！
+#A25-01-AL	キャノン砲全部破壊！\nもう諦めて捕まりやがれ！
+#A25-02-JA	ちっ、これくらいで終わったと思うな
+#A25-03-JA	これでも食らえ！
+#A25-04-MA	また突っ込んでくるわ
+#A25-05-AL	は、速い！
+#A26-01-JA	くそ、捕まるくらいなら\n一緒に地獄に送ってやる！
+#A26-02-AL	諦める気、全く無しだな
+#A26-03-MA	もうちょっとよ\n攻撃を続けて！
+#A26-04-AL	了解だぜ！
+#A27-02-JA	うおぉーー
+#A27-03-NI	目標の沈黙を確認\n別部隊が身柄を確保します
+#A27-04-AL	よっしゃー！
+#A27-05-MA	ようやく任務完了ね\n長い一日だったわ
+#A27-06-NI	おつかれさまでした\n帰還してください
+#B01-03-TI	これでよしっと、ちょろいちょろい
+#B01-04-TI	こんな警備じゃ盗んでくださいって\n言ってるようなものだよ～
+#B01-06-MA	こちらハウンド1\n現場に到着しました
+#B01-07-NI	容疑者がターミナルへ不正アクセスを行っています\n直ちに確保してください！
+#B01-08-AL	了解！！
+#B01-10-TI	うそ、みつかっちゃった？\nちゃんとセキュリティー解除したはずなのに～
+#B01-11-MA	セキュリティシステムはごまかせても、\nわたしの目はごまかせないわよ！
+#B02-03-TI	こんなこともあろうかと\nいろいろ用意してきたんだ～
+#B02-04-TI	ボクをみつけられるかな？？
+#B02-06-AL	消えた！？
+#B02-07-MA	たぶん光学迷彩ね！\n並の機体じゃないわ
+#B02-08-TI	ほい、ぽちっとな～\nこっちもあげるね
+#B02-09-NI	周辺のセキュリティシステムに\nウィルス反応
+#B02-10-NI	何が起こるかわかりません\n十分注意してください
+#B02-11-AL	注意するも何も、セキュリティメカが\n俺らを襲ってきてるぞ
+#B02-12-MA	これだけ数がいたら\n避けて通るわけにはいかないわね
+#B02-13-AL	こんなもん、叩きゃ直るだろ！！
+#B02-14-MA	ちょっとアレックス\nあんたねぇ……
+#B02-15-NI	アレックスの言う通り、衝撃を与えれば\n無効化できる可能性があります
+#B02-16-MA	ええっ？\nそれ本当なの？？
+#B02-17-AL	ほれみろ！
+#B02-18-AL	それじゃあ遠慮なくやってやるぜ！
+#B02-19-NI	衝撃を与えてもいいですけど、\nなるべく破壊しないでくださいね
+#B02-20-AL	えっ、マジ？
+#B02-21-NI	正常化したメカは\nセンサーライトが青く見えるはずです
+#B02-22-MA	青くなったのを目安にすれば\n破壊せずに止められそうね
+#B02-23-AL	そんな難しいことすんのかよ……\n手加減するのだって大変なんだぜ？
+#B02-24-MA	え？なに、聞こえない
+#B02-25-AL	なんだよその言いぐさは！
+#B02-26-MA	冗談よ、冗談\nできるだけ壊すな、って事で良いでしょう？
+#B02-27-AL	は～、了解。
+#B03-01-AL	ようやく落ち着いてきたか？
+#B03-02-MA	まって、この先の探知システムまで感染してる！\nセンサーの光に当たっちゃだめよ！
+#B03-03-AL	おっとっと、そうは言ってもこの数じゃ\nかなり無茶があるぞ
+#B03-05-MA	ここはセブンティアの監視AI「スペシア」\nが稼働している場所ね
+#B03-06-AL	ああ、地球連邦からセブンティアの監視を\nまかされているAIだっけ？
+#B03-07-MA	そうよ
+#B03-08-MA	マグニ社は私たちの惑星セブンティアを\n一社で統治する代わりに、
+#B03-09-MA	地球連邦から、スペシアの稼働を\n義務づけられているのよね
+#B03-10-NI	おふたりさん、無駄話している\n場合じゃ無いですよ
+#B03-11-AL	おっと、そうだった\n集中集中っと
+#B04-01-TI	あれ～～\nあんまり効いてないのかな
+#B04-02-TI	でもまだまだあるよ\nこっちもいっちゃえ～～
+#B04-03-AL	また来たぞ
+#B04-04-MA	今度はスキャン能力が高いタイプね\nしかも数も多いわ
+#B04-05-TI	ボクの組んだかんぺきなアルゴリズムに\nかなうわけないよ
+#B04-06-MA	遊びじゃないのよ\n自分が何してるか分かってるの？
+#B04-07-TI	へへへへ～～
+#B04-08-AL	こりゃ捕まえた方が早いな
+#B04-09-AL	心なしか光学迷彩が薄くなって\n見えてきたような？
+#B04-10-NI	ウィルスと光学迷彩は、なにかしら\nリンクしているのかもしれません
+#B04-11-MA	まずはウィルス退治、もとい\nセキュリティの正常化を進めましょうか
+#B04-12-AL	よっしゃ！\nどんどんいくぞ！
+#B05-03-MA	やっと光学迷彩が切れたわ！\nつかまえるわよ！！
+#B05-04-TI	むきー
+#B05-05-TI	せっかく仕込んだボクのウイルスがぁ～
+#B05-06-TI	天才ハッカー ティニーさまは\nこんなことじゃ負けないんだぞ！
+#B05-07-AL	おいおい、あんな子どもがどこから\nこんなもの持ち出してきたんだよ
+#B06-02-TI	それ、それー
+#B06-03-MA	子どもだからって甘く見てたら\nやられるわよ！
+#B06-04-AL	その通りだぜ！\n気合い入れていくぞ！
+#B06-05-TI	やーん、つかまりたくないよ～～
+#B07-01-MA	もうすこしよ！
+#B07-02-TI	まだだよ、まだおわりじゃないよっ！
+#B08-02-TI	うわぁぁーー
+#B08-04-TI	はうー\nつかまっちゃったー
+#B08-05-MA	いいかげん観念しなさい
+#B08-06-TI	うわ～ん
+#B08-07-MA	だいたいアンタみたいなのが\nいったい何をしようとしてたの？
+#B08-08-TI	ここにあるデータを使えば、スペシアの\nクローンが作れるって聞いたから……
+#B08-09-AL	おいおい、一線級のAIのクローンを\nそんな簡単に作れるわけ無いだろ
+#B08-10-TI	でもでも、いま動いてるスペシアは\n偽物じゃないかって
+#B08-11-TI	ハッカー仲間では有名な噂だし\nもしかしたらって……
+#B08-12-AL	まさかなー
+#B08-13-MA	そうねー、それはさすがに\n無いんじゃないかな？
+#C01-03-BR	テロリストと思われる人物から\n犯行声明が届いた
+#C01-04-MA	ブラウン隊長直々とは珍しいですね
+#C01-05-BR	今回は事が事だからな
+#C01-06-BR	知っての通りこの人造湖は\n数ある取水施設の中でも重要な場所だ
+#C01-07-BR	犯人はマグニ社に個人的な恨みがあり\n怒りにまかせて施設を破壊するつもりのようだ
+#C01-08-BR	もし破壊されれば、影響は\nセブンティア広域に及ぶことになる
+#C01-09-BR	そのような暴挙は絶対に許してはならない
+#C01-10-BR	以上だ\n現場に向かえ
+#C01-11-AL	了解
+#C01-12-MA	了解しました
+#C03-01-AL	いきなり小型ミサイルのオンパレードか
+#C03-02-MA	相手は相当な兵装よ\nアレックス、気をつけて
+#C03-03-AL	よっしゃ！
+#C04-01-GH	覚悟しな！\nこれでマグニ社にひと泡吹かせてやる！
+#C04-03-AL	こりゃまたでっけーミサイルを放ちやがった
+#C04-05-NI	ミサイルはまっすぐ第一取水タワーへ\n向かっています
+#C04-06-BR	タワーの破壊は絶対に阻止するんだ！
+#C04-07-AL	了解！\n追跡して撃破します！
+#C04-09-AL	相手はミサイルなのに、弾やら\n小型ミサイルやらがどんどん出てくるぞ
+#C04-10-MA	これは一筋縄じゃ行かないわね
+#C04-11-MA	ミサイルの着弾まで時間が無いわ
+#C04-12-MA	攻撃をミサイル本体に集中するのよ
+#C04-13-AL	了解！
+#C05-01-MA	まずいわ、まにあわない！
+#C06-01-MA	やった、ミサイル撃破！
+#C06-02-GH	くそ、破壊されたか
+#C06-04-AL	まずはセーフだな！
+#C06-05-MA	そうね
+#C06-06-MA	まって、犯人が向きを変えたわ\n追いかけて！
+#C06-07-AL	了解！\n安心してる場合じゃねぇな！
+#C07-02-AL	くっ、やられちまった
+#C07-03-GH	よし、いいぞ
+#C07-04-BR	なんてことだ……
+#C07-05-NI	犯人が進行方向を変えます
+#C07-06-GH	このまま第二取水タワーも\n木っ端微塵にしてやる！！
+#C07-07-BR	いかん、第二取水タワーはなんとしても守れ\nアレックス、マーガレット、いいな？
+#C07-08-MA	了解！
+#C07-09-AL	了解！
+#C08-02-GH	もう一発だ！
+#C08-03-AL	またか
+#C08-04-MA	後ろからも小型ミサイル！\n注意して！
+#C08-05-AL	うおっと、あぶねぇー
+#C08-07-MA	ちょっとそこのアンタ\n自分が何をしてるかわかってるの？
+#C08-08-GH	いまさら説得しようったって\n無駄だよ
+#C08-09-GH	お前らなんかに\nアタシの恨みがわかってたまるか
+#C08-11-MA	アレックス、いい？\nミサイル本体に集中して攻撃するのよ？
+#C08-12-AL	了解、わかってるよ！\nやってやるぜ！
+#C09-01-AL	くっ、まにあわねぇ！
+#C10-01-AL	よっしゃ！\nミサイル撃破！
+#C10-02-GH	くそ、失敗か
+#C10-03-GH	まあいい、お前らだけでも\n湖の底に沈めてやる！
+#C10-05-MA	小型ミサイルに小型の敵機\n立て続けに来るわよ！
+#C10-06-AL	了解！\nこりゃあ息つく暇も無いぜ！
+#C11-02-MA	まずい！\nああ、なんてことを……
+#C11-03-GH	ふははは、いい眺めだ\nざまぁないな
+#C11-04-GH	これでもまだアタシを\n止められると思ってるのか？
+#C11-05-GH	お前らもここで\n湖の底に沈めてやる！
+#C11-06-AL	くっ、そうはいかないぜ！
+#C11-08-MA	小型ミサイルに小型の敵機\n立て続けに来るわよ！
+#C11-09-AL	了解！\nこりゃあ息つく暇も無いな……
+#C12-01-MA	まだまだくるわよ！
+#C13-01-GH	ふん、予備の兵装じゃだめか
+#C13-02-GH	こうなったら直接相手してやる
+#C14-04-GH	魚の餌になりたかったら\nかかってきな！
+#C14-05-AL	望むところだ！
+#C14-06-MA	アレックス、あまり熱くならないで\n油断せずに行くのよ
+#C14-07-AL	了解だぜ！
+#C15-02-GH	くそっ、これでもくらえ！
+#C15-03-AL	急に攻撃が激しくなりやがった
+#C15-04-GH	アタシの本気を甘く見るんじゃないよ
+#C16-02-MA	挟み撃ちのガトリング砲に螺旋ビーム\n何でもありなの？
+#C16-03-AL	おいおいおい\nきっつい攻撃のオンパレードだな
+#C16-04-MA	ちょっと、大丈夫？
+#C16-05-AL	これぐらい、意地でも避けてやるぜ！
+#C17-03-GH	うぁーー
+#C17-04-MA	やったわ、完ぺきね
+#C17-05-AL	へへへ、まあこんなもんだろ
+#C17-06-MA	今回ばかりは\n褒めてあげてもいいわよ
+#C17-07-NI	あらあら、珍しいですね\nマーガレットがアレックスを褒めるなんて
+#C17-08-NI	明日雪でも降るんじゃないかしら
+#C17-09-MA	いくらなんでもセブンティアに\n雪なんて降らないわよ
+#C17-10-AL	おいおい、なんて話してるんだよ
+#C17-11-MA	でも、ちょっと見てみたいかな\n雪が降るところ
+#C18-03-GH	うぁーー
+#C18-04-AL	ふう、やっとだぜ
+#C18-05-MA	タワーひとつ破壊されちゃったわね\n隊長に合わせる顔が無いわ……
+#C18-06-BR	ゴホン
+#C18-07-MA	た、隊長っ
+#C18-08-BR	タワーを一つ破壊されたが\n致し方ない
+#C18-09-BR	最小限の被害で済んだという事で\n後始末は私が何とかしよう
+#C18-10-MA	本当にすみません\n私たちの力不足です……
+#C18-11-BR	いいんだ、良くやってくれた\n今後も期待しているよ
+#C19-03-GH	うぁーー
+#C19-04-MA	なんとか、犯人だけは確保できたわね
+#C19-05-MA	帰ったら始末書かしら……
+#C19-06-AL	うう、面目ない
+#D01-03-NI	その付近で、兵器の密売が行われている\nという情報が入りました
+#D01-04-NI	そこは特殊な磁場の影響により通信不能に\nなるエリアが広がっています
+#D01-05-NI	犯人はそれを利用して秘密裏に\n取引を行っているようです
+#D01-06-MA	通信不能な緑化エリア……\n密売にはぴったりの場所ね
+#D01-07-NI	情報によれば取引の時間はもうまもなくです
+#D01-08-NI	もう少し進むと通信が出来なくなります\n十分注意してください
+#D01-09-MA	了解\nニーナ、また後でね
+#D01-10-NI	はい、気をつけてくださいね
+#D01-11-MA	でもスタンドアローンなんて\nちょっと不安だわ
+#D01-12-AL	大丈夫だって！ 何が出てきたって\n俺が叩きのめしてやるぜ
+#D01-13-MA	まったく、その自信は\nどこから来てるのよ……
+#D02-02-MA	見つけたわ！\n接近して！
+#D02-03-CE	おやおや、MSSの方が\n何のご用ですか
+#D02-04-AL	しらばっくれてんじゃねー
+#D02-05-AL	ここで武器の密売をしているのは\nお見通しなんだよ
+#D02-06-CE	あなた方には関係の無いことです\nお引き取り願えませんか？
+#D02-07-AL	関係アリアリだ！ 見逃すとでも\n思ったのか？
+#D02-08-CE	やれやれ、ヒーローごっこですか？\nもっと大人なビジネスをしましょう
+#D02-09-CE	そもそも貴方の機体と私の機体では\n火力の差は歴然です
+#D02-10-CE	まともにやり合っても\n勝負になるようには思えません
+#D02-11-CE	ここはひとつ\n取引といきませんか？
+#D02-12-MA	取引ですって？ そんな手が\n通じると思ってるの？
+#D02-13-CE	致し方ありませんね
+#D02-14-CE	それでは諦めるまで、お相手して\n差し上げましょう
+#D02-15-AL	相手にとって不足は無い！\nその鼻へし折ってやるぜ！
+#D02-17-MA	普段見つからない場所だとはいえ\nなんて派手な装備よ
+#D02-18-MA	アレックス、大丈夫？
+#D02-19-AL	このくらい大丈夫だ\nそんなにヤワじゃないって
+#D02-20-CE	私の武器が欲しいようでしたら\nお売りいたしますよ？
+#D02-21-CE	ちょっとお高いかもしれませんが……
+#D02-22-AL	だれがお前なんかから買うか！\nこっちはMSSなんだぞ？
+#D02-23-CE	それは残念です
+#D02-24-CE	つくづくお話が通じない方々ですね
+#D02-25-CE	大体マグニ社も、幹部クラスはあんなに\n腐敗しているというのに
+#D02-26-CE	MSSのそれも末端となると\nまじめな方々もいたものですね
+#D02-27-MA	腐敗してるとか末端とか\nひどい言われようね
+#D02-28-AL	言わせておけよ
+#D02-29-AL	武器を密売してるような連中から言われても\nちっとも心に響かないぜ
+#D03-01-CE	しつこい方々ですね
+#D03-02-CE	それではこれで\n退いて頂けませんか？
+#D03-04-AL	なんだあのちっこいのは！
+#D03-05-AL	ちいさいくせにすげぇ弾幕だぜ！
+#D03-06-MA	後ろの本体からも来るわよ\n気をつけて！
+#D03-07-AL	了解だぜ！
+#D04-01-CE	まだまだありますよ
+#D04-02-CE	このまま戦ったところで\nどうにもなりませんよ
+#D04-03-CE	そろそろ諦めて、ご退散\n頂けないでしょうかね？
+#D04-05-MA	あきらめろってさ、どうする？
+#D04-06-AL	そんなことを言われて\n諦めるわけないだろ？
+#D04-07-MA	そりゃあそうよねー
+#D05-01-AL	よっしゃ！ 身ぐるみ\n剥がしてやったぜ
+#D05-04-CE	こんな機体一機に兵装ユニットを\n剥がされるとは……
+#D05-05-CE	私はあなた方には興味は無いのです\n放っておいては頂けないのですか？
+#D05-06-CE	大体、私はマグニ社のやり方が\n大変気に食わないのですよ
+#D05-07-CE	あなた方はマグニ社が\n何をしでかしているか
+#D05-08-CE	分かっているのですか？
+#D05-10-CE	おっと、これは口が滑りました\n今の発言は忘れてください
+#D06-03-CE	うあっ
+#D06-04-AL	よっしゃ！\n一丁上がり！
+#D06-05-MA	よかった、ほっとしたわ
+#D06-06-MA	こんなところで撃墜されたら
+#D06-07-MA	骨を拾ってもらうことすら\n出来なそうだもんね
+#D06-08-MA	そういえばあいつ、マグニ社が\n何かしでかすとか言ってたけど
+#D06-09-MA	一体なんのことかしら？
+#D06-10-AL	あんな野郎の言うことなんか\n気にする必要ないだろ？
+#D06-11-MA	そうかもしれないけど\n何か引っかかるわ……
+#E01-03-NI	操業停止中のセプトニウム採掘場で\n採掘メカが暴走しています
+#E01-04-NI	採掘場に向かい、暴走した原因を\n突き止めてください
+#E01-06-AL	原因ったってなー
+#E01-07-AL	そんなんちょっと行ったところで\n分かるもんなのか？
+#E01-08-MA	これも任務よ、行くだけ\n行ってみましょう
+#E02-02-AL	さっそくお出迎えか！
+#E02-03-MA	採掘施設のメカだから\nなるべく壊したくないけど
+#E02-04-MA	これじゃしょうがないかしら
+#E03-01-AL	トロッコまで暴走してるな
+#E03-02-MA	何か貨物を載せてるみたいね
+#E03-03-NI	トロッコに積載されているのは\n高純度のセプトニウム鉱石のようです
+#E03-04-NI	価値の高いものなので\nなるべく壊さずに回収してください
+#E03-05-AL	回収ったって\nどうすりゃいいんだよ
+#E03-06-MA	荷台のトロッコは壊さずに\n動力車だけ壊したらどうかしら？
+#E03-07-NI	名案ですね\nそれでいきましょう
+#E03-08-AL	よっしゃ\nやってみるぜ
+#E03-10-NI	暴走メカのほかに\n何者かの生体反応があります
+#E03-11-AL	そいつがメカを暴走させてるのか？
+#E03-12-NI	わかりません
+#E04-02-GE	おまえらここで\nなにをしとるんぢゃー！
+#E04-03-MA	きゃっ、なに！？
+#E04-04-AL	さてはおまえが\nメカを暴走させた犯人か！？
+#E04-05-GE	なにをいっとるんだ？
+#E04-06-GE	ああ、ワシの採掘メカ達が\nこんなになってしまって……
+#E04-07-MA	採掘場の作業員かしら？
+#E04-08-GE	も、もしや、ワシの採掘場を\n荒らしているのは
+#E04-09-GE	おまえらかぁ～～～
+#E04-10-AL	おいおい、こっちは\n止めに来てやったっていうのに
+#E04-11-MA	ちょっとアンタ！\n人の話を聞きなさいよ！
+#E04-12-GE	うるさい、そんな攻撃が\n当たるものか？
+#E05-01-GE	ワシの仕事場を荒らすやつは\nさっさと出て行け～～！
+#E05-03-NI	さきほどの人物の素性が判明しました
+#E05-04-NI	ここ第6セプトニウム採掘場の現場主任\nシゲタ・ゲンゾウ です
+#E05-05-NI	どうやら、採掘現場への執着が強すぎて\nいろいろ問題を起こしていたようです
+#E05-06-NI	そのため操業停止になっていましたが\n相当未練があったようですね
+#E05-07-MA	仕事熱心も度を過ぎると問題だわ
+#E05-08-AL	まったくだぜ
+#E05-09-AL	あいつまで暴走してるんじゃないか？
+#E05-10-MA	まさかね……
+#E05-11-NI	ひとまずこのまま、施設下部に進み\n調査を続行してください
+#E05-12-AL	了解
+#E06-01-MA	下方向からロックオン反応\n注意して！
+#E06-02-NI	おそらく掘削用のレーザーです
+#E06-03-NI	もし当たったら\n溶けちゃいますよ？
+#E06-04-AL	溶けちゃいますよ？
+#E06-05-AL	じゃない！！
+#E06-06-AL	こっちの身にもなれって
+#E06-07-NI	冗談ですよ\n気をつけてくださいね
+#E07-01-GE	おまえら～～\nユルさんぞ～～
+#E07-02-MA	きゃっ！
+#E07-03-AL	また出た！！
+#E07-04-MA	油断ならないわね
+#E08-01-MA	またトロッコよ\nさっきより数が多いわ
+#E08-02-NI	数が多いからって\nやけにならないでくださいね
+#E08-03-AL	わかってるよ\nどっかの暴走オヤジとは違うぜ
+#E08-04-AL	動力車だけ破壊すればいいんだよな
+#E08-05-MA	分かってるなら\nさっさと手を動かして
+#E08-06-AL	へいへい、手厳しいこと
+#E09-01-GE	おまえらまだワシのメカ達を\n苦しめるつもりか～
+#E09-02-AL	だから止めに来たんだって\n言ってるだろ！
+#E09-03-GE	うるさい、さっさとワシの\n採掘場から出て行け～
+#E10-03-GE	出て行かないというのなら\nこうしてやる！！
+#E10-05-MA	きゃっ、何て攻撃！？
+#E10-06-AL	うぉい、あれホントに\nただのシーリングマシンか？
+#E10-07-MA	ニーナ、あのマシンのスペックは？
+#E10-08-NI	型式番号 EV-V05\n通称 フライングモール
+#E10-09-NI	セプトニウムエネルギー開発の\n要として投入されたマシンですが
+#E10-10-NI	掘削機としての性能が非常に高く\n戦闘用にも転用されかねないとして
+#E10-11-NI	現場投入時に議論を呼んだ機体です
+#E10-12-NI	結局はエネルギー開発推進派の\nマグニ社幹部により
+#E10-13-NI	半ば強引に現場に投入されています
+#E10-14-AL	物騒なもんを物騒なヤツが\n使ってやがるぜ！
+#E11-01-GE	どうだ、ワシに付いてこれるか？
+#E11-02-AL	くっ、岩石を掘り進んでやがる！
+#E11-03-MA	あとを付いて行ける？
+#E11-04-AL	マジかよ？
+#E11-05-AL	うおぉーー！！
+#E12-01-GE	くっ、まだ付いてくる気か
+#E12-02-AL	ひゃー、埋まるかと思ったぜ
+#E12-03-MA	あらっ？キレイな光……\nセプトニウム鉱石ね
+#E12-04-AL	そんなこと言ってる場合かよ\nどんどん攻撃が激しくなってるぞ
+#E13-02-MA	また突っ込んでくるわ
+#E13-04-GE	ここの鉱石は全部\nワシのもんじゃ～～
+#E13-06-MA	むちゃくちゃ言ってるわね
+#E13-07-MA	早く捕まえちゃいましょう
+#E13-08-AL	わかってるって
+#E14-03-GE	ひゃぁぁぁーーー
+#E14-04-AL	よっしゃ
+#E14-05-GE	ううぅ……\nワシの職場を返せぇ……
+#E14-06-MA	ご愁傷様ね
+#E14-07-MA	ニーナ、何か暴走の原因は掴めた？
+#E14-08-NI	やはりゲンゾウは、メカの暴走には\n関係ないようですね
+#E14-09-NI	えっと、情報部から情報が来ています
+#E14-10-NI	採掘場の管理システムに、何者かの\n不正アクセスを確認したとのことです
+#E14-11-NI	採掘場の深層部まで来ても、物理的な\n原因は見つかりませんでしたから
+#E14-12-NI	以降はMSS情報部が調査を\n行うことになります
+#E14-13-AL	なんだ、結局無駄足だったのかよ
+#E14-14-AL	しかもあんな暴走オヤジと\nやり合う羽目になるし
+#E14-15-MA	まああのゲンゾウっていう男は\n放っておいてもいずれ大問題を
+#E14-16-MA	引き起こしていたでしょうから\n無駄じゃ無かったんじゃない？
+#E14-17-AL	まあ、そう言うことにしておくか
+#F01-03-NI	マグニ社の輸送シャトルが、所属不明の\n歩行メカに襲われています
+#F01-04-NI	シャトルは無人ですが、もし破壊\nされたりしたら被害は甚大です
+#F01-05-NI	シャトルを守りつつ\n犯人を確保してください
+#F01-07-FA	ぐふふふ、このシャトルは\nわいのもんや！
+#F02-02-AL	シャトルの後方に接近
+#F02-03-MA	きゃっ、歩行メカってアレなの？
+#F02-04-AL	シャトルの上に虫みたいなメカが\nウヨウヨしてるぞ
+#F02-05-NI	無人の小型機を護衛に付けている\nみたいですね
+#F02-06-MA	気持ち悪いわ、アレックス、\nさっさと何とかして！！
+#F02-08-NI	多数の小型機によって、シャトルの\nコントロールが奪われているようです
+#F02-09-NI	放置したらシャトルごと\n墜落してしまいます
+#F02-10-NI	さきに小型のメカを\n排除してください
+#F02-11-AL	了解
+#F03-01-AL	おっと、中型機もいるのか
+#F03-02-MA	きゃー、あんなのもいるの？
+#F03-03-FA	ふっふっふ
+#F03-04-FA	後ろで遊んでる間に金目のもんは\n全部いただいてまうでー
+#F04-02-AL	尾翼の下にもびっしり固まってやがるぜ
+#F05-02-AL	このちっこいの、\n自力で飛行も出来るのか
+#F05-03-FA	どうや、こいつらかわいいやろ？
+#F05-04-MA	やーん、ありえないわ
+#F06-02-MA	アレックス、上！
+#F06-04-AL	おう、びっくりした
+#F06-05-AL	シャトルのバランスが\n崩れるじゃねぇか
+#F06-06-AL	大体どこから飛んできてるんだよ、\nあれは……
+#F07-01-MA	だいぶ片付いてきたかしら
+#F07-02-AL	そうはいっても\nまだまだ出てきやがるぜ
+#F08-01-MA	やっと犯人の大型機が見えてきたわ
+#F08-02-FA	わいのメカが退治されてもうた
+#F08-03-FA	しかしやな、わいのは防衛用の機体やさかい\nちょっとやそっとでは傷つけられへんで
+#F09-01-MA	あぁ、シャトルが
+#F09-02-AL	くっ、やられちまった
+#F09-03-MA	しかたないわ、犯人だけでも\n確保するわよ
+#F10-01-MA	攻撃を続ければ、シャトルから\n押し出せそうね
+#F10-02-MA	このまま押し出して落とすのよ！
+#F10-03-AL	よっしゃ！
+#F10-04-FA	お前らは知らんやろうが、このシャトルには\nエラい積み荷を乗せとんやで！
+#F11-01-MA	もうすこしよ！
+#F11-02-FA	なんやえらい押されとるでー\nこらーもっと踏ん張らなあかんがな
+#F12-01-FA	あかん、おちてまうーー
+#F12-03-FA	って、この機体飛べるっちゅうねん
+#F12-04-AL	あいつふざけてんのか？
+#F12-05-AL	俺たちは漫才やってんじゃないんだぜ！
+#F13-03-FA	ぐふふふ、金目のもんは\nぎょうさんもろーたでー
+#F13-04-FA	あとはお前らも落としてしもて\n証拠隠滅やー
+#F14-01-MA	キャノン砲を破壊したわ
+#F14-02-FA	まだまだこんなもんやないでー
+#F14-03-AL	うおっ、なんだよ、さっきより\n火力上がってないか？
+#F14-04-MA	足を狙えば、少しの間攻撃を\n弱められそうよ
+#F14-05-AL	こんな攻撃されたんじゃ\n狙ってる余裕があるかどうか
+#F15-01-MA	砲塔全部破壊したわ\nもうすこしよ
+#F15-02-FA	追加兵装が全部破壊されて\nもうたがな
+#F15-03-FA	お前らようやりよるなー
+#F15-04-AL	くっ、兵装を破壊してもまだこんなに\n火力があるのかよ
+#F16-02-FA	あかーーん
+#F16-03-AL	よっしゃ！
+#F16-04-NI	任務完了です
+#F16-05-NI	近くに軌道エレベーターがあるので\nそこまで護送してください
+#F16-06-FA	なんやこないな若造に\n捕まってしもた……
+#F16-08-FA	なんやこれは
+#F16-09-FA	シャトルから盗んだチップが\nエラい光っとるがな
+#F16-10-MA	一体何が起こってるの？
+#F16-11-AL	うお、どうなってるんだ？
+#F16-12-AL	操縦がきかねぇ！！
+#G01-03-MA	機体の制御が奪われてる
+#G01-04-MA	だめだわ、通信も効かない
+#G01-06-MA	なに！？
+#G01-07-AL	いったいなんだってんだ？
+#G01-09-AL	くっ、いったいここは……？
+#G01-10-SP	あなたがたを待っていました
+#G01-11-MA	えっ？？ スペシアがなんで\nこんなところに！？
+#G01-12-SP	私はマグニ社の幹部ビリジアンによって\nここに隔離されていました
+#G01-13-AL	どういうことだ？ スペシアは\nセブンティアの監視AIだろ？
+#G01-14-AL	地球連邦から、セブンティア統治の条件として\nマグニ社の監査を任されてるって言う……
+#G01-15-AL	現にこのまえも、ニュース映像で\nセントラルシティに……
+#G01-16-SP	ここ半年間、姿を見せていたのは\nビリジアンが配置したダミーです
+#G01-17-MA	まって、話が急すぎて分からないわ\nどういうことかしら
+#G01-18-SP	順を追ってお話しします
+#G01-19-SP	半年前、ここ惑星セブンティアの重要資源\nであるセプトニウムについて
+#G01-20-SP	新たな事実が判明しました
+#G01-21-SP	マグニ社は、セプトニウムエネルギーの星系間伝送を\n最大の目標として、惑星を開発してきましたが
+#G01-22-SP	セプトニウムエネルギーは、星系間を\n伝送するほどの出力を取り出すと
+#G01-23-SP	人体に強い悪影響を及ぼすことが\n判明したのです
+#G01-24-SP	マグニ社の幹部であり、セプトニウム事業を\n強く押し進めていたビリジアンは
+#G01-25-SP	それを隠すために、私をここに\n隔離したのです
+#G01-26-SP	私は、事態を打開し監視の\n使命を全うすべく
+#G01-27-SP	ネットワークの脆弱性を突いて\nわずかながら情報を発信しました
+#G01-29-SP	それを受け取ったのがあなた方\nということです
+#G01-31-MA	なんてこと
+#G01-32-MA	これがホントなら、セブンティア\n始まって以来の一大事じゃない！
+#G01-33-AL	俺たちはさながらセブンティアを救う\nヒーローってところか
+#G01-34-MA	セラムが言っていたのは\nこのことだったのね
+#G02-03-SP	ビリジアンに探知されました
+#G02-04-AL	まずい、みつかっちまったか！
+#G02-05-MA	どうしましょう？
+#G02-06-AL	どうするも何も、今セブンティアを\n救えるのは俺たちだけなんだろ？
+#G02-07-AL	やるしかない！
+#G02-08-MA	そうね、その通りだわ！
+#G02-09-SP	私に考えがあります。ひとまず\nここから離れましょう
+#G02-12-SP	ルートは……
+#G03-03-NI	上層部から退却命令が出ています
+#G03-04-NI	ただちに帰還してください
+#G03-05-MA	ニーナ、ごめんなさい
+#G03-06-MA	今回は命令に従えないわ
+#G03-07-NI	マーガレット、どういうことですか
+#G03-08-MA	セブンティアの一大事よ
+#G03-09-MA	いまさっき、ビリジアンに捕らわれていた\n本物のスペシアを確保したの
+#G03-10-NI	本物のスペシア？\nいったい何のことですか？
+#G03-11-BR	マーガレット、いま、\n本物のスペシアといったな？
+#G03-12-MA	ブラウン隊長！
+#G03-13-BR	私も独自にビリジアンのことを\n追っていたのだ
+#G03-14-BR	しかし、これで裏が取れたな
+#G03-15-NI	隊長、上層部の部隊が\nこちらに……きゃっ
+#G03-16-BR	しまった、ここにも\nやつの手が……
+#G03-17-MA	隊長！ブラウン隊長！！
+#G03-18-VI	ブラウンめ、まだ\nかぎ回っていたのか
+#G03-19-VI	だが、すこし足を\n突っ込みすぎたようだな
+#G03-20-MA	ブラウン隊長をどうしたの？！
+#G03-21-VI	なに、邪魔者には\nご退場願っただけだよ
+#G03-22-VI	そもそも雇い主に逆らうとは\nどういうつもりかね？
+#G03-23-AL	どうもこうもあるか！
+#G03-24-VI	そういうことならば致し方ない
+#G03-25-AL	なんだって？
+#G03-26-VI	ここは私のテリトリーだ\n君らには何も出来んよ
+#G03-27-VI	せいぜい頑張りたまえ
+#G04-01-MA	軌道エレベーターが接近\nターゲット反応あり！
+#G04-02-MA	武装してるわ
+#G04-03-AL	くっ、ここはヤツのかごの中って事か
+#G04-04-SP	どうにかここを抜けて\n軌道上まで出てください
+#G04-05-AL	そこまで行けたら\n何とかなるんだろうな？
+#G04-06-SP	考えがあると言ったはずです
+#G04-07-MA	スペシアを信じましょう
+#G04-08-MA	とにかく今は\nここを抜けることに集中して
+#G04-09-AL	了解！
+#G05-01-MA	エレベーターの武装を撃破！
+#G05-02-AL	よっしゃ！
+#G06-01-MA	まだまだ追っ手が迫ってきてる
+#G06-02-AL	こりゃまた手厚い歓迎だな
+#G06-03-MA	頑張って切り抜けて！
+#G06-04-AL	やってやるぜ
+#G07-02-MA	ふたたび軌道エレベーターから\nターゲット反応あり！
+#G07-03-AL	また武装エレベータか
+#G07-04-AL	こんなもんがあるなんて\n聞いたことねぇぞ
+#G08-02-MA	押しつぶされるわ、よけて！
+#G08-03-AL	うぉっとっとっと
+#G08-04-AL	どうなってんだこりゃ
+#G08-05-AL	避けるったって限度があるぞ
+#G08-06-MA	集中して避けるしか無いわ
+#G08-07-AL	気安く言うなって！
+#G08-08-MA	ほら、集中！集中！
+#G08-09-AL	うわわわわ
+#G09-01-AL	よし、突破！
+#G09-02-AL	ひやひやしたぜ
+#G10-01-MA	だいぶ上空まで来たわ、あとすこしよ
+#G10-02-AL	くぅー、まだまだくるぜ
+#G10-03-AL	ほんとに突破できるのかよ
+#G10-04-MA	ちょっと、弱気になってどうするの
+#G10-05-MA	なんとしても進むのよ
+#G10-06-AL	わかってるって！！
+#G11-01-AL	ふう、なんとかなったぜ\nこのまま宇宙まで抜けるぞ！
+#G11-02-MA	まって、後ろから何か来るわ！！
+#G12-04-NA	やっと追いついた
+#G12-05-NA	ハウンド1、止まりなさい
+#G12-06-NA	これは重大な服務規定違反です
+#G12-07-MA	ナツキ？！
+#G12-08-AL	知り合いか？
+#G12-09-MA	ええ、研修生時代の同期よ
+#G12-10-NA	マーガレット、いったいどうしてこんな事を？
+#G12-11-MA	ビリジアンのせいで、セブンティアの人々が\n犠牲になってしまう
+#G12-12-MA	私たちはそれを止めなきゃ行けないの！
+#G12-13-NA	にわかには信じがたい話ですね
+#G12-14-MA	ナツキ、お願いだからここを通して
+#G12-15-NA	理由はなんであれ、命令違反は命令違反です\n見逃せません
+#G12-16-MA	どうしてもだめ？
+#G12-17-NA	だめです、止まってください
+#G12-18-AL	くっ、引き離せない
+#G12-19-MA	一戦交えるしか無さそうね
+#G12-20-AL	いいのか？
+#G12-21-MA	この際しかたないわ
+#G12-22-AL	この状況じゃ、反撃できねぇぞ
+#G12-23-MA	ナパーム弾をうまく避ければ、相手に\nダメージを与えられるんじゃないかしら
+#G12-24-AL	相手の弾をそっくりそのまま\n返してやるって事か
+#G12-25-MA	そうよ
+#G12-26-AL	よし、やってやるぜ
+#G13-01-MA	ナツキ、もう一度言うわ\nどうしても分かってくれないの？
+#G13-02-NA	残念ですが見過ごせません
+#G13-03-MA	あいかわらず堅いのね
+#G13-04-NA	止まらないのなら、強行します
+#G13-06-AL	うぉっ、なんて攻撃だよ
+#G13-07-MA	さすがガルムね、捕獲用の機体とはいっても\n軍用に転用されるだけの性能はあるわ
+#G13-08-MA	ナツキも昔よりだいぶ腕を上げてる
+#G13-09-MA	アレックス、何とか持ちこたえて\n反撃するのよ！
+#G13-10-AL	わかってる！！\n今やってるところっ、だっ！
+#G14-01-NA	もうこれ以上は……
+#G14-02-NA	マーガレット、止まってください
+#G14-03-MA	止まれないわ、そこを通して
+#G14-04-NA	無理矢理でも、止めます
+#G14-06-AL	ますます攻撃が激しくなって来やがった
+#G14-07-MA	きゃっ！
+#G14-08-MA	どうしてこんな戦い、しなきゃならないのよ！
+#G14-09-AL	くうっ、なんでもいいから\nここを越えるぞ！
+#G14-11-MA	あともう一息よ
+#G14-12-AL	うりゃぁーーー
+#G15-01-NA	っ……、マーガレット……
+#G15-03-AL	よっしゃ！\n軌道エレベーターを抜けたぞ！
+#G15-04-MA	ごめんね、ナツキ
+#G15-05-MA	いまはセブンティアの運命が\nかかっているのよ……
+#G15-06-SP	無事、軌道エレベーターを\n抜けられたようですね
+#G15-07-SP	このまま目標ポイントまで\n向かってください
+#G15-08-AL	そこに何があるんだ？
+#G15-09-SP	行けば分かります
+#G15-10-MA	従うしかなさそうね
+#G15-11-AL	しっかし\n派手にぶちかましちまったな
+#G15-12-MA	そうね
+#G15-13-MA	これじゃすっかり\nマグニ社とMSSのお尋ね者だわ
+#H01-03-SP	見えてきました
+#H01-04-MA	あのシャトル？
+#H01-05-SP	はい、あちらのシャトルに\n着艦してください
+#H01-06-AL	了解
+#H01-07-MA	さて、一体何が待っているのかしら
+#H01-09-FA	誰かと思えばお前らかいな
+#H01-10-AL	フアン！！
+#H01-11-MA	どうしてここに！！
+#H01-12-FA	どうしてもこうしても\nこれはわいの船や
+#H01-13-AL	だいたい、さっき軌道エレベーターで\n捕まえたままおいてきただろ
+#H01-14-FA	混乱に乗じて命からがら\n逃げ延びてきたんや
+#H01-15-FA	そこのスペシアちゃんも\n用があったみたいやしな
+#H01-17-SP	ここは隠れるのに最適でしたから…
+#H01-18-SP	もともと、フアンにシャトルを\n狙うように仕向けたのは
+#H01-19-SP	私の情報によるものです
+#H01-20-FA	まんまと乗せられてしもうたわ
+#H01-21-FA	しかしなぁ、セブンティアが壊滅したら\nわいの商売もあがったりやからな
+#H01-22-FA	協力したるわ
+#H01-23-FA	お客も二人見えとるで
+#H01-25-CE	これはこれは、どなたが\nいらっしゃるかと思えば……
+#H01-26-TI	ちゃおー
+#H01-27-AL	セラム！それにティニー！
+#H01-28-AL	お前ら捕まってたはずじゃ？？
+#H01-29-CE	私を甘く見て頂いたら困りますね
+#H01-30-CE	あんな場所からは、裏から手を回して\nさっさと戻りましたよ
+#H01-31-CE	これもビジネスというやつです
+#H01-32-CE	少し前に、そちらのお嬢様から\n連絡を受けましてね
+#H01-33-AL	スペシアが？
+#H01-34-SP	………
+#H01-35-CE	これはマグニ社の一大スキャンダルですからね\n利用しない手はありませんよ
+#H01-36-CE	しかし、あなた方と手を組むことに\nなるとは思いませんでしたがね
+#H01-37-MA	ティニーは？
+#H01-38-TI	ボクもスペシアからメッセージを\n受け取ったんだ
+#H01-39-TI	この天才的な頭脳を\nかりたいんだって！
+#H01-40-TI	さすがスペシアたん\n見る目がちがうよ
+#H01-41-MA	ずいぶんお気楽ね
+#H01-42-MA	いま何が起こってるか\nわかってるんでしょうね？
+#H01-43-TI	わかってるよ！セブンティアの\nみんなを守るんでしょ？
+#H01-44-TI	ボクってば世界を救うヒロイン？
+#H01-45-MA	大丈夫なのかしら\nこんなんで……
+#H02-01-SP	お二人は私がお呼びしました
+#H02-02-SP	ティニーには、私をネットワークに\n再接続する手伝いをお願いします
+#H02-03-TI	それならもう準備できてるよっ
+#H02-04-AL	早っ
+#H02-05-TI	天才ハッカー ティニー様には\nこのくらいちょちょいのちょいだよ
+#H02-06-TI	このターミナルからどうぞ
+#H02-08-MA	はい、繋げたわ
+#H02-09-SP	再接続開始……
+#H02-10-SP	ネゴシエーション中……
+#H02-11-SP	来ました！
+#H02-12-SP	フアン、ブリッジのモニターを借ります
+#H02-13-FA	あいよー
+#H02-16-MA	ちょっとなによ、どういうこと？
+#H02-17-FA	こりゃえらいこっちゃ
+#H02-18-SP	セブンティア全域に厳戒態勢が\n発動されています
+#H02-19-SP	セプトニウムの一件がネット上で拡散し\n各地でデモが起こっているようです
+#H02-20-TI	あちゃー、もしかしてハッカー仲間\nみんなに手伝ってもらったから
+#H02-21-TI	そこからばれちゃったのかな～
+#H02-22-MA	ティニィ～～～～
+#H02-23-TI	ごめんなさい～～\nボクそんなつもりじゃぁ～～
+#H02-24-AL	でもこれでセブンティアのみんなに\n知れ渡ったわけだろ？
+#H02-25-AL	ビリジアンの企みも、これで\n止められるんじゃないか？
+#H02-26-CE	しかしこれはマグニ社にとっても\n大きな痛手です
+#H02-27-CE	そう簡単にはいかないのでは\n無いですかね
+#H02-28-MA	そうね
+#H02-29-MA	現に、デモが起きて厳戒態勢が\n敷かれていると言うことは
+#H02-30-MA	マグニ社全体で隠蔽しようと\nしている可能性もあるわ
+#H02-31-AL	状況は好転してないって事か
+#H02-32-SP	ビリジアンの動きを察知しました
+#H02-33-SP	ビリジアンは、建造中のセプトニウム\nエネルギーシステムを動作させるつもりです
+#H02-34-MA	なんですって？！
+#H02-35-AL	そんなことしたらどうなるんだ？
+#H02-36-SP	不完全なセプトニウムエネルギー\nシステムで最大出力を出せば
+#H02-37-SP	セブンティアごと崩壊する\n可能性があります
+#H02-38-TI	ふぇぇ、そんなぁ～～
+#H02-39-MA	とにかく止めなきゃ
+#H02-40-AL	よっしゃ！
+#H02-41-SP	私はビリジアンの正確な位置を\n突き止めます
+#H02-42-SP	ティニー、手伝ってください
+#H02-43-TI	わかった！
+#H02-44-SP	セラムはハウンド1の武装をお願いします
+#H02-45-CE	お安いご用です
+#H02-46-SP	アレックスとマーガレットは\n出撃の準備をお願いします
+#H02-47-AL	了解！
+#H02-48-MA	了解よ！
+#H02-49-CE	どんな武装でも用意してありますよ\nどうしますか？
+#H03-02-VI	あんなやつらにしてやられるとは……
+#H03-03-VI	もういい、すべて消し去ってやる
+#H04-01-SP	ビリジアンの大まかな潜伏先が\n判明しました
+#H04-02-SP	第4区画にあるエネルギー伝送施設の\nどこかです
+#H04-03-SP	第4区画に行くための軌道エレベーター付近には\n多数の護衛艦が配置されています
+#H04-04-SP	一戦交えることになると思われますが\n覚悟はいいですか？
+#H04-05-AL	あたりまえだぜ！ここまで来て\n引き下がれねぇよ！
+#H04-06-MA	その通りだわ！
+#H04-07-SP	了解しました
+#H04-08-SP	それでは発進準備を行います
+#H04-09-TI	ビリジアンの正確な位置が分かったら\n連絡するね
+#H04-10-MA	了解、ティニー
+#H04-11-CE	武装は済ませておきましたよ\n機体の調子はどうですか？
+#H04-12-AL	今までになく絶好調だぜ！
+#H04-13-FA	ほな気いつけてな。後方から\n出来るだけ支援するで
+#H04-14-MA	フアン、頼んだわね
+#H04-15-MA	それじゃあ行くわよ！！
+#H04-16-AL	了解！
+#H04-17-AL	ハウンド1、発進！
+#H05-02-AL	さっそく大艦隊のお出ましだぜ！
+#H05-03-MA	セブンティア全域の大混乱のおかげで\nこっちから注意がそれてるわ
+#H05-04-MA	一気に第4区画まで行くわよ！
+#H05-05-AL	よっしゃ！\n了解だぜ！！
+#H05-06-MA	あとはティニーたちが、ビリジアンの居場所を\n突き止めてくれることを祈りましょう
+#H05-07-AL	あいつらなら大丈夫さ\nみんなを信じようぜ！
+#H05-08-MA	そうね、私たちは私たちの\n出来ることをしましょう！
+#H06-01-TI	こちらティニー
+#H06-02-TI	ビリジアンの位置が判明したよ！
+#H06-03-AL	でかした、ティニー
+#H06-04-SP	第9軌道エレベーターです\n何とかたどり着いてください
+#H06-05-MA	了解！
+#H07-02-AL	第9軌道エレベーター、着いたぞ！
+#H07-03-MA	無理矢理でも突入するわよ！
+#H07-04-AL	よっしゃ！ うりゃぁーーー
+#H08-02-SP	システムの起動まで\n時間がありません
+#H08-03-SP	急いでください
+#H08-04-VI	まさかここまで来るとは……\nこざかしいやつらめ
+#H08-05-VI	この星もろとも吹き飛ばしてやる
+#H08-06-VI	ディスペシア\n時間を稼げ
+#H08-07-FS	了解しました、マスター
+#H08-08-AL	スペシア？
+#H08-09-MA	まって、様子が変よ
+#H08-10-AL	こいつが本物と入れ替わっていた\n偽のスペシアか！
+#H08-11-VI	よく分かったな\nほめてやろう
+#H08-12-VI	ここのセキュリティシステムは、まだ\nディスペシアの管理下にあるのだよ
+#H08-13-VI	まあせいぜい、そいつと\n遊んでるんだな
+#H08-14-AL	くっ
+#H08-15-MA	なんとしてもあいつを止めなきゃ
+#H09-01-AL	うわっ、こりゃ最大級の\nセプトニウム精製施設だな
+#H09-02-MA	ビリジアンはたぶんこの先よ\n急いで！
+#H09-03-AL	よっしゃ！
+#H10-03-VI	ディスペシア、何をしている？\nさっさと片付けろ！
+#H10-04-FS	了解、マスター\nここは通しません
+#H10-05-AL	ここまできて足止めなんか\n食らうかよ！！
+#H10-06-MA	時間が無いわ\n急ぐのよ！
+#H11-02-FS	機能、停止します……
+#H11-03-AL	よっしゃ！
+#H11-04-VI	くそ、役立たずめ
+#H11-05-VI	だがもう起動シーケンスは\n開始された
+#H11-06-VI	すでに時遅しだよ、諸君
+#H12-01-AL	くっ、まにあわねぇ！
+#H12-02-MA	なんてことなの……
+#I01-03-VI	すでに起動シーケンスは開始した
+#I01-04-VI	時遅しだよ、諸君
+#I01-05-AL	くっ……
+#I01-06-SP	こちらでもシステムの起動を\n確認しました
+#I01-07-SP	起動の最終段階では軌道上の\n星間アンテナ施設で
+#I01-08-SP	コントロールする必要があります
+#I01-09-SP	ビリジアンはそこへ向かうと\n考えられます
+#I01-10-VI	君らには何もできんさ
+#I02-04-AL	ブリューナク艦フル装備か！
+#I02-05-MA	こんな戦艦相手なんて……
+#I02-06-AL	成せば成る！
+#I02-07-AL	怖じ気づいたって始まらないぜ！！
+#I02-08-MA	そうね
+#I03-01-MA	発進したわ、追って！
+#I03-02-AL	よっしゃ！
+#I03-04-MA	エンジンから再び熱源反応！\n真後ろにいたら危ないわ！
+#I03-06-AL	くっ、派手にエンジンを\n噴かしやがって……
+#I03-07-AL	このままじゃ離される
+#I03-08-MA	エンジンにダメージを与えれば\n速度を落とせるかもしれない
+#I03-09-MA	エンジンを狙って！
+#I03-10-AL	よっしゃ、やってやるぜ
+#I04-01-AL	エンジン1機破壊！
+#I04-02-VI	くっ、こざかしいやつらめ
+#I04-03-MA	速度が落ちたわ\n今のうちに前進よ
+#I05-01-VI	フッ、そんな機体では\n火力も推力も足りん
+#I05-02-VI	何をしたって無駄だよ
+#I06-01-AL	エンジンもういっちょ破壊！
+#I07-01-VI	くそ、あの小型機で\nなぜここまで出来る？
+#I07-02-VI	これで振り払ってやる！
+#I08-01-MA	エンジン3機破壊！\nもうすこしよ！
+#I09-01-MA	前方に艦橋！\n気をつけて！
+#I09-02-AL	うぉっと、あぶねぇ
+#I10-01-MA	うしろ！よけて！
+#I11-01-MA	全方位の砲門から高エネルギー反応！！
+#I11-03-AL	うあぁぁーー！
+#I12-01-AL	左舷に出るぞ！
+#I12-02-VI	この艦の火力を甘く見るな\n地獄に送ってやる
+#I12-03-AL	その言葉、そっくりそのまま\n返してやるぜ！
+#I12-05-MA	ミサイル反応多数！
+#I12-06-MA	さく裂するタイプのミサイルね
+#I12-07-MA	爆発に巻き込まれたらダメよ！
+#I12-08-MA	後方から敵機\n気をつけて！
+#I12-09-AL	了解！
+#I12-11-MA	やや前方に、艦載機射出用\nハッチがあるわ
+#I12-12-MA	射出部は装甲が薄いはず
+#I12-13-MA	ハッチを狙って
+#I12-14-AL	了解！
+#I13-01-AL	左舷に出るぞ！
+#I13-02-VI	この艦の火力を甘く見るな\n地獄に送ってやる
+#I13-03-AL	その言葉、そっくりそのまま\n返してやるぜ！
+#I13-05-MA	ミサイル反応多数！
+#I13-06-MA	さく裂するタイプのミサイルね
+#I13-07-MA	爆発に巻き込まれたらダメよ！
+#I13-08-MA	後方から敵機\n気をつけて！
+#I13-09-AL	了解！
+#I13-11-MA	こっち側にもハッチがあるわ
+#I13-12-MA	ハッチを狙って
+#I13-13-AL	了解！
+#I14-01-AL	艦の右舷に出るぞ！
+#I14-02-VI	自ら懐に飛び込んでくるとは\n余程死にたいようだな
+#I14-03-AL	命に代えても止めてやるぜ！！
+#I14-04-MA	多数の小型機が接近
+#I14-05-MA	舷側砲にも気をつけて！
+#I14-06-AL	よっしゃ！
+#I14-08-MA	やや前方に、艦載機射出用\nハッチがあるわ
+#I14-09-MA	射出部は装甲が薄いはず
+#I14-10-MA	ハッチを狙って
+#I14-11-AL	了解！
+#I14-12-MA	ハッチ横のビーム砲\n来るわよ！！
+#I14-14-AL	ちょっ！！
+#I14-15-AL	こりゃきっついぜ！！
+#I14-16-MA	弾道をよく見て避けるのよ！！
+#I14-18-AL	まだまだ来やがる！！
+#I15-01-AL	艦の右舷に出るぞ！
+#I15-02-VI	自ら懐に飛び込んでくるとは\n余程死にたいようだな
+#I15-03-AL	命に代えても止めてやるぜ！！
+#I15-04-MA	多数の小型機が接近
+#I15-05-MA	舷側砲にも気をつけて！
+#I15-06-AL	よっしゃ！
+#I15-08-MA	こっち側にもハッチがあるわ
+#I15-09-MA	ハッチを狙って
+#I15-10-AL	了解！
+#I15-12-MA	ハッチ横のビーム砲\n来るわよ！！
+#I15-14-AL	ちょっ！！
+#I15-15-AL	こりゃきっついぜ！！
+#I15-16-MA	弾道をよく見て避けるのよ！！
+#I15-18-AL	まだまだ来やがる！！
+#I16-01-MA	甲板に出るわ
+#I16-02-AL	くっ、砲門だらけだ
+#I16-03-AL	こりゃあ全部を相手してたら\nきりがねえぞ
+#I16-04-MA	うーん、どうすれば……
+#I16-06-MA	左右のビーム砲は予備があるタイプね
+#I16-07-MA	破壊してもまた復活してくるわ
+#I16-08-MA	中央のVLS16門を狙って
+#I16-09-AL	よっしゃ！\nやってみるぜ！
+#I17-02-AL	ハッチ破壊！！
+#I17-04-AL	くっ、なんか出てきやがった！
+#I17-06-MA	こんなのを相手にしてる\n場合じゃないのに！
+#I17-08-VI	せいぜい頑張って追いつくんだな
+#I18-02-AL	ハッチ破壊！！
+#I18-04-AL	くっ、なんか出てきやがった！
+#I18-06-MA	こんなのを相手にしてる\n場合じゃないのに！
+#I18-08-VI	ふ、おまえらの相手などそいつで十分だ
+#I19-02-AL	中型機、破壊！
+#I19-03-VI	ふん、どいつもこいつも\n役立たずめ
+#I20-01-AL	よし、ハッチ破壊！！
+#I20-03-MA	なに？
+#I20-04-AL	おいおいおい……
+#I20-05-AL	艦載機が大量に出てきやがった！
+#I20-07-VI	ふははは
+#I20-08-VI	押しつぶしてしまえ
+#I21-01-MA	艦首に出るわ
+#I21-03-AL	うおっ、なんて弾幕だ！
+#I21-04-VI	この圧倒的な火力差に敵うとでも\n思っているのか？
+#I22-02-AL	よし！破壊した！
+#I22-03-VI	くっ、まさか……
+#I23-01-AL	もうかなりダメージを与えたはずだぞ
+#I23-02-MA	そうね\nでもまだ推力が落ちないわ
+#I23-03-VI	くそ、どうしてこの艦が\nおまえらなどに……
+#I23-04-VI	私を本気で怒らせたら\nどうなるか
+#I23-05-VI	みせてやろう
+#I23-06-VI	全ビーム砲\n照射開始！
+#I23-08-MA	きゃっ！
+#I23-09-AL	くっ！
+#I23-10-AL	ここまで来て\nやられてたまるか！
+#I23-12-MA	側面のビーム砲はいくらでも\n出てくるわ
+#I23-13-MA	中央の副砲を重点的に狙うのよ！
+#I23-14-AL	よっしゃーー！
+#I23-15-AL	うぉ～～～～～
+#I24-02-VI	なぜだ！
+#I24-03-VI	あんな小型機一機、\nなぜ追い払えないのだ！！
+#I25-02-AL	うぉりゃ～～～～～
+#I25-04-MA	やったわ\n戦艦の推力が落ちていく
+#I25-05-AL	止まったのか……？
+#I25-06-MA	たぶんね
+#I25-07-MA	まって！\n戦艦から高エネルギー反応！
+#I25-09-AL	やばいっ！！
+#I25-11-VI	まだだ、まだ終わらんぞ！
+#I26-01-MA	あとすこしで、アンテナ施設につながる\n軌道カタパルトに到達するわ
+#I26-02-MA	その前になんとしても\n止めなきゃ！
+#I26-04-MA	まずいわ、時間がない
+#I27-01-MA	もう間に合わない！
+#I27-02-VI	はっはっはっ\n残念だったな
+#I27-03-VI	この星と運命を共にしろ
+#I27-04-AL	くっ
+#Z01-03-VI	まだだ、まだ終わらん！
+#Z01-05-AL	なんだなんだ！？
+#Z01-06-MA	戦艦を捨てて出てきたわ！
+#Z02-02-VI	こうなったら\nお前らもこの星も
+#Z02-03-VI	全員道連れにしてやる！
+#Z02-04-AL	うぉっ！！
+#Z02-05-MA	きゃっ！！
+#Z02-07-SP	あの機体は高出力テスト用の\n実験機です
+#Z02-08-MA	スペシア！
+#Z02-09-SP	おそらくそう長くは\n持たないでしょう
+#Z02-10-MA	このカタパルトを抜けたら\nすぐに星間アンテナ施設よ！
+#Z02-11-MA	もしそこまでたどり着かれたら……
+#Z02-12-AL	くっ、全部巻き添えにする気か！
+#Z02-13-AL	着く前に何としても止める！
+#Z02-14-VI	うおぉぉぉーーー
+#Z02-15-AL	はぁぁぁぁぁーーー
+#Z03-02-VI	おまえらのせいで
+#Z03-03-VI	おまえらのせいで！！
+#Z03-04-VI	私の計画が台無しだーー！
+#Z03-05-VI	全員、全員、すべて\n地獄に送ってやる！！
+#Z03-06-VI	うおおおぉぉぉぉぉーー
+#Z03-07-AL	くわぁーーーーー
+#Z03-08-MA	こんなのって……\nこんなのって！！
+#Z03-10-VI	はあぁぁぁぁぁーーー
+#Z03-12-AL	うりゃぁぁぁぁーーーー
+#Z03-14-VI	うおおおぉぉぉぉぉーー
+#Z03-16-AL	くあぁぁぁぁーーーーー
+#Z03-18-VI	はあぁぁぁぁぁーーー
+#Z03-20-AL	うりゃぁぁぁぁーーーー
+#Z03-21-VI	はあぁぁぁぁぁーーー
+#Z03-23-AL	うりゃぁぁぁぁーーーー
+#Z03-25-VI	うおおおぉぉぉぉぉーー
+#Z03-27-AL	くあぁぁぁぁーーーーー
+#Z03-29-VI	はあぁぁぁぁぁーーー
+#Z03-31-AL	うりゃぁぁぁぁーーーー
+#Z04-01-VI	（攻撃モードチェンジ：弾幕モード）
+#Z05-01-VI	（攻撃モードチェンジ：速弾モード）
+#Z06-02-VI	ぐぉぁぁぁーーー
+#Z06-03-AL	……はぁ、はぁ、はぁ……
+#Z06-04-MA	…………ううん……
+#Z06-05-MA	一体……どうなったの……
+#Z06-06-SP	エネルギー反応なし
+#Z06-07-SP	ビリジアン機、消滅しました
+#Z06-08-AL	……ほんとか………？
+#Z06-09-MA	………やったわ………
+#Z06-10-MA	……終わったんだわ
+#Z06-11-AL	よっしゃーーーーー！！！！
+#Z07-01-VI	はっはっは！
+#Z07-02-VI	これで全員道連れだーーーー！
+#X01-01	LEVEL 1
+#X01-02	LEVEL 2
+#X01-03	LEVEL 3
+#X01-04	LEVEL 4
+#X01-05	LEVEL 5
+#X01-06	LEVEL 6
+#X01-07	LEVEL 7
+#X01-08	LEVEL 8
+#X01-09	LEVEL 9
+#X01-10	LEVEL 10
+#X01-11	LEVEL 11
+#X01-12	LEVEL 12
+#X01-13	LEVEL 13
+#X01-14	LEVEL 14
+#X01-15	LEVEL 15
+#X01-16	LEVEL 16
+#X01-17	LEVEL 17
+#X01-18	LEVEL 18
+#X01-19	LEVEL 19
+#X01-20	LEVEL 20
+#X01-21	LEVEL 21
+#X01-22	LEVEL 22
+#X01-23	LEVEL 23
+#X01-24	LEVEL 24
+#X01-25	LEVEL 25
+#X01-26	LEVEL 26
+#X01-27	LEVEL 27
+#X01-28	LEVEL 28
+#X01-29	LEVEL 29
+#X01-30	LEVEL 30
+#X01-31	LEVEL 31
+#X01-32	LEVEL 32
+#X02-01	GO
+#Y01-01	LEVEL 1
+#Y01-02	LEVEL 2
+#Y01-03	LEVEL 3
+#Y01-04	LEVEL 4
+#Y01-05	LEVEL 5
+#Y01-06	LEVEL 6
+#Y01-07	LEVEL 7
+#Y01-08	LEVEL 8
+#Y01-09	LEVEL 9
+#Y01-10	LEVEL 10
+#Y01-11	LEVEL 11
+#Y01-12	LEVEL 12
+#Y01-13	LEVEL 13
+#Y01-14	LEVEL 14
+#Y01-15	LEVEL 15
+#Y01-16	LEVEL 16
+#Y01-17	LEVEL 17
+#Y01-18	LEVEL 18
+#Y01-19	LEVEL 19
+#Y01-20	LEVEL 20
+#Y01-21	LEVEL 21
+#Y01-22	LEVEL 22
+#Y01-23	LEVEL 23
+#Y01-24	LEVEL 24
+#Y01-25	LEVEL 25
+#Y01-26	LEVEL 26
+#Y01-27	LEVEL 27
+#Y01-28	LEVEL 28
+#Y01-29	LEVEL 29
+#Y01-30	LEVEL 30
+#Y01-31	LEVEL 31
+#Y01-32	LEVEL 32
+0	
+1	ギンガフォース
+2	GINGA FORCE
+3	
+4	
+5	FREEPLAY
+6	CREDIT
+7	OFF
+8	 ON
+10	EASY
+11	NORMAL
+12	HARD
+13	EXTEND!
+15	
+16	
+17	%2d %8s
+18	TIME %2d
+19	CONTINUE
+20	
+23	PAGE %2d/%2d
+24	%02d:%s
+25	--------
+26	%04d/%02d/%02d %02d:%02d:%02d
+27	PRESS START OR ENTER TO SKIP
+28	REPLAY x%d
+29	APPICON
+30	AAA     
+31	PLAY %s
+32	DATE %s
+33	QUICK RESTART
+34	ストーリーデータのロードに失敗しました。\nストーリーモードを初めから開始します。\nこのまま続行するとゲームデータが\n保存されなくなりますが、よろしいですか？
+35	タイトル画面へ戻りますか？\n進行中のゲームデータは失われます。
+36	ストーリーデータの保存先スロットを\n指定してください。
+37	保存先スロットの指定がキャンセルされました。\nこのまま続行するとゲームデータが\n保存されなくなりますが、よろしいですか？
+38	選択したスロットにゲームデータが\nすでに存在します。\nゲームデータを上書きしてよろしいですか？
+39	DATA SELECT
+40	ストーリーデータの保存先スロットを指定してください。
+43	%d-%d
+44	%d
+45	ALL
+46	ALL!
+47	ゲームデータ保存中……
+48	ゲームデータ読込中……
+49	ストレージの確認中……
+50	進行中のゲームデータは失われます。\nストレージ内のデータを読み込みますか？
+51	RETURN TO MENU
+52	リプレイデータを保存しています。
+53	FREEZE
+54	
+55	PRESS    BUTTON!
+56	はい
+57	いいえ
+58	閉じる
+59	ストレージ選択がキャンセルされました。\nこのまま続行するとゲームデータが\n保存されなくなりますが、よろしいですか？
+60	リプレイデータを保存しました。
+61	ゲームデータの保存に失敗しました。\n再試行しますか？
+62	リプレイデータの保存に失敗しました。\n再試行しますか？
+63	ストレージ機器の空き容量が不足しています。\n再試行しますか？
+64	リプレイデータ読込中……
+65	リプレイデータ一覧の読込中……
+66	リプレイデータ削除中……
+67	ゲーマー プロフィールがサインインしていません。\nサインインしていないとゲームデータの\nセーブ、ロードを始め、一部の機能が使用できません。\nサインインせずにゲームを開始しますか？
+68	ゲームデータが見つかりませんでした。\n新規作成しますか？\nゲームデータは自動保存されます。
+69	ゲームデータを作成しないと、\nゲームデータのセーブとロードが行われません。\n作成せずにゲームを続けますか？
+70	選択したストレージにゲームデータが\nすでに存在します。\nゲームデータを上書きしてよろしいですか？
+71	削除
+72	ゲームセレクトメニューに戻ります。\nよろしいですか？
+73	ゲームデータを新規作成しますか？\n以前までのデータは破棄されます。
+74	現在のプレイを破棄して\nストーリーモード メニューへ戻りますか？
+75	リプレイデータの読み込みに失敗しました。
+76	ゲームデータの保存をキャンセルしました。\nこのまま続行するとゲームデータが\n保存されなくなりますが、よろしいですか？
+77	リプレイデータ一覧の取得に失敗しました。\n現在のストレージは利用できません。\n別のストレージに切り替えますか？
+78	リプレイデータの削除に失敗しました。\n現在のストレージは利用できません。
+79	ランキングにアクセスするには、\nSteamにサインインする必要があります。
+80	使用中のアカウントは、制限の設定がされている為、\nユーザー作成コンテンツへのアクセスができません。
+81	Steamへの接続が切断されました。\nスコアアタック メニューに戻ります。
+82	使用中のアカウントは、制限の設定がされている為、\nリプレイのアップロードはできません。
+83	プロフィールがサインインしていないため、\n実績を利用できません。
+84	プロフィールがサインインしていないため、\nストレージを利用できません。
+85	リプレイデータの保存をキャンセルしますか？\n保存していないリプレイデータは失われます。
+86	Steamへ接続していません。\n接続していないと、オンラインランキングへの\nアップロードが行われません。\nこのまま開始しますか？
+87	現在のプレイを破棄して\nチャプターの最初からやり直します。\nよろしいですか？
+88	現在のプレイを破棄して\nスコアアタック メニューへ戻りますか？\n(ランキングへの登録およびリプレイデータの保存は\n行われません。)
+89	リプレイメニューへ戻りますか？
+90	ゲーマー プロフィールがサインインしていないため、\nゲームの進行状況は保存されず、\nランキングへのアップロードも行われません。
+91	リプレイデータのバージョンが古いため、\nアクセスできません。
+92	現在のプレイを破棄して\nストーリーモード メニューへ戻りますか？
+93	現在のプレイを破棄して\nスコアアタック メニューへ戻りますか？
+94	現在のプレイを破棄して\nメイン メニューへ戻りますか？
+95	RETURN TO MENU
+96	タイトル画面へ戻りますか？
+97	Steamへ接続していません。\n接続していないと、オンラインランキングへの\nアップロードが行われません。\nこのまま終了してもよろしいですか？
+98	選択したストレージに破損したゲームデータが\nすでに存在します。\nゲームデータを上書きしてよろしいですか？
+99	ストーリーデータ一覧の読込中……
+100	PAUSE
+101	PLAYER STOCKS
+102	START STAGE
+103	EXTEND TYPE
+104	GOD MODE
+105	DEFAULT
+106	EXIT
+107	NO EXTEND
+108	%8dPTS. EVERY
+109	EVERY
+110	AFTER%8dPTS.
+111	%8dPTS. ONLY
+112	%s  %8dPTS.
+113	EXPLOSION
+114	FRAGMENT
+115	SPARK
+116	SMOKE
+117	BULLET BLOOM
+118	SHADOW MAPPING
+119	BLOOM EFFECT
+120	LOW-END DEFAULT
+121	MIDDLE-END DEFAULT
+122	HIGH-END DEFAULT
+123	F.SHOT
+124	W.SHOT
+125	SHIELD
+126	SUPER SHOT
+127	OK
+128	CANCEL
+129	START
+130	TURBO
+131	JOYSTICK KEYBOARD
+132	DEMO SOUND
+133	SOUND DUPLEX
+134	BGM PLAY
+135	SE PLAY
+136	BGM STOP
+137	BGM FADEOUT
+138	BGM FADEIN
+139	SE STOP
+140	YES
+141	NO
+142	GAME SETTINGS
+143	SOUND SETTINGS
+144	EFFECT SETTINGS
+145	CONTROLLER SETTINGS
+146	OBJECT VIEWER
+147	POSTURE CONTROL TEST
+148	REPORT
+149	INITIALIZE
+150	%s\n設定 : %s
+151	なし
+152	あり
+153	簡易表示
+154	詳細表示
+155	1ST
+156	2ND
+157	3RD
+158	RANKING ON
+159	RANKING OFF
+160	PLAY TIME
+161	PLAY COUNT
+162	COMPLETE COUNT
+163	ゲーム中のポーズ機能の有無を\n指定します。
+164	初期残機を設定します。\n(3以外に変更するとランキング無効)
+165	開始ステージを設定します。\n(1以外に変更するとランキング無効)
+166	残機の増加スコアを設定します。
+167	無敵モードの有無を設定します。\n(ONにするとゲーム中のスコアと実績無効)
+168	初期設定に戻します。
+169	設定を終了します。
+170	爆発表示の方法を指定します。
+171	破片表示の有無を指定します。
+172	スパーク表示の有無を指定します。
+173	煙表示の有無を指定します。
+174	敵弾の発光エフェクトの有無を指定します。
+175	影表示の有無を指定します。
+176	光の効果の有無を指定します。
+177	ローエンド向けのデフォルト設定にします。
+178	ミドルエンド向けのデフォルト設定にします。
+179	ハイエンド向けのデフォルト設定にします。
+180	フロントショットボタンを設定します。\n割り当てたいボタンを押してください。
+181	ワイドショットボタンを設定します。\n割り当てたいボタンを押してください。
+182	シールドボタンを設定します。\n割り当てたいボタンを押してください。
+183	瞬殺ボタンを設定します。\n(ゲーム中に押すとスコアと実績無効)
+184	決定ボタンを設定します。\n割り当てたいボタンを押してください。
+185	キャンセルボタンを設定します。\n割り当てたいボタンを押してください。
+186	スタートボタンを設定します。\n割り当てたいボタンを押してください。
+187	ポーズボタンを設定します。\n割り当てたいボタンを押してください。
+188	ターボボタンを設定します。\n(ゲーム中に押すとスコアと実績無効)
+189	ゲーム設定を行います。
+190	サウンド設定を行います。
+191	画面エフェクトに関する設定を行います。
+192	ボタン入力の設定を行います。
+193	ゲーム中で使用されているオブジェクトを\n観閲します。
+194	姿勢制御テストを行います。
+195	ゲームのプレイ情報を表示します。
+196	設定とスコアアタックの記録を初期化します。
+197	オプション設定を終了します。
+198	       OFF
+199	SIMPLICITY
+200	    DETAIL
+201	BUTTON 1
+202	BUTTON 2
+203	BUTTON 3
+204	BUTTON 4
+205	BUTTON 5
+206	BUTTON 6
+207	BUTTON 7
+208	BUTTON 8
+209	BUTTON 9
+210	BUTTON 10
+211	BUTTON 11
+212	BUTTON 12
+213	BUTTON 13
+214	BUTTON 14
+215	BUTTON 15
+216	BUTTON 16
+217	SPECIAL SETTINGS
+218	TURBO BUTTON
+219	SUPER SHOT
+220	ターボボタンの使用有無を指定します。\n(ボタンはCONTROLLER SETTINGSで設定)
+221	瞬殺ショットの使用有無を指定します。\n(ボタンはCONTROLLER SETTINGSで設定)
+222	ここまで遊んでくださった皆様のために、\n特別設定を用意しました。
+223	FPS DISPLAY
+224	フレームレート表示の有無を指定します。
+225	COLLISION DISPLAY
+226	衝突判定表示を行えるようにします。\n(ボタンはCONTROLLER SETTINGSで設定)
+227	COLL.
+228	衝突判定表示切替ボタンを設定します。\n(ゲーム中に押すとランキングと実績無効)
+229	リプレイデータを保存しますか？
+230	コンティニュー直前までの\nリプレイデータが保存できます。\nリプレイデータを保存しますか？
+231	設定がランキング対象外です
+232	保存先のリプレイ番号を選択してください
+233	再生するリプレイ番号を選択してください
+234	上書きしますか？
+235	このリプレイデータを再生しますか？
+236	反則設定が使用されました
+237	REPLAY
+238	COPY
+239	DELETE
+240	操作を選択してください。
+241	コピーするデータを選んでください。
+242	コピー先を選んでください。
+243	削除するデータを選んでください。
+244	削除してもよろしいですか？
+245	MAP VIEWER
+246	ゲーム中のマップを確認します。
+247	BGM VOLUME
+248	SE VOLUME
+249	FIELD
+250	ENEMY ALT. DISPLAY
+251	敵との高低差表示の有無を指定します。
+252	JOYSTICK-XB
+253	JOYSTICK-PS
+254	
+255	
+256	????
+257	
+258	
+259	
+260	KEYBOARD
+261	  OFF
+262	TYPE1
+263	TYPE2
+264	あり (アンチエイリアス無効)
+265	あり (アンチエイリアス設定に対応)
+266	JOYSTICK-SS
+267	DISPLAY SIZE(%)
+268	ゲーム画面の表示サイズを指定します。
+269	あり (影を滑らかにしない)
+270	あり (影を滑らかにする)
+271	WALLPAPER
+272	壁紙を選択します。
+273	タイトルおよびデモ中の発声有無を\n設定します。
+274	BGMの音量を設定します。
+275	効果音の音量を設定します。
+276	BGMの再生テストを行います。
+277	効果音の再生テストを行います。
+278	BGMを停止します。
+279	BGMをフェードアウトします。
+280	BGMをフェードインします。
+281	効果音を停止します。
+282	STORAGE
+283	ゲームデータの保存と読込の設定を\n行います。
+284	SAVE
+285	LOAD
+286	AUTO SAVE
+287	ゲームデータの保存を行います。
+288	ゲームデータの読み込みを行います。
+289	自動セーブの設定を行います。
+290	SELECT STORAGE
+291	ゲームデータの保存先を選択します。
+292	SCREEN SETTINGS
+293	画面設定を行います。
+294	X POSITION
+295	ゲーム画面位置を左右に調整します。
+296	Y POSITION
+297	ゲーム画面位置を上下に調整します。
+298	ROTATE SCREEN
+299	画面を回転させます。
+300	GAME START
+301	OPTIONS
+302	LOCAL RANKING
+303	ACHIEVEMENTS
+304	BACK
+305	RESTART (RANK OUT)
+306	EXIT
+307	LEADERBOARDS
+308	REPLAY
+320	STORY MODE
+321	SCORE ATTACK
+322	ARCADE MODE
+333	GAME SELECT
+334	CREDITS
+340	EASY
+341	NORMAL
+342	HARD
+343	選択したストーリーデータを削除してもよろしいですか？\n削除すると元に戻せません。
+344	ストーリーデータ削除中……
+345	スコアアタックの記録を初期化します。
+350	WALLPAPER BLIGHTNESS
+351	壁紙の明るさを設定します。
+352	TYPE A
+353	TYPE B
+354	ASPECT RATIO
+355	画面のアスペクト比を設定します。
+356	画面のアスペクト比を設定します。\n(フルスクリーンモード時のみ有効)
+357	 16:9
+358	16:10
+359	  4:3
+360	  5:4
+361	LINK ROTATION
+362	コントローラーの操作方向を\n画面の向きに合わせます。
+363	SPEED
+364	自機速度変更ボタンを設定します。\n割り当てたいボタンを押してください。
+365	  OFF
+366	RIGHT
+367	 FLIP
+368	 LEFT
+369	VSYNC WAIT
+370	TEST
+371	TYPE C
+372	TYPE D
+373	TYPE E
+374	TYPE F
+375	TYPE G
+376	SHIP TYPE
+377	ゲーム中で使用する自機を選択します。
+378	SPRITE LIMIT
+379	オブジェクトの表示制限処理の有無を\n設定します。
+380	瞬殺ボタンを設定します。\n(SUPER SHOT ON時のみ有効)
+381	VIBRATION
+382	コントローラの振動の有無を設定します。
+383	VOICE VOLUME
+384	ボイスの音量を設定します。
+385	MESSAGE DISPLAY
+386	ゲーム中の字幕表示の有無を設定します。
+387	VOICE PLAY
+388	ボイスを再生します。
+389	VOICE STOP
+390	ボイスを停止します。
+400	ストーリーデータを新規作成しますか？\nデータは自動保存されます。
+401	ストーリーデータを作成しないと、\nストーリーデータのセーブとロードが行われません。\n作成せずにゲームを続けますか？
+402	選択したストレージにストーリーデータが\nすでに存在します。\nストーリーデータを上書きしてよろしいですか？
+403	ストーリーデータ保存中……
+404	ストーリーデータ読込中……
+405	選択したストレージに破損したストーリーデータが\nすでに存在します。\nストーリーデータを上書きしてよろしいですか？
+406	ストーリーデータの保存に失敗しました。\n再試行しますか？
+407	ストーリーデータの保存をキャンセルしました。\nこのまま続行するとストーリーデータが\n保存されなくなりますが、よろしいですか？
+408	ストレージ内のデータを読み込みますか？\n(進行中のストーリーデータは失われます)
+409	データが破損しています。\nこのデータは使用できません。\nストーリーデータを新規作成しますか？\n破損データは消失します。
+410	ストーリーデータを新規作成しますか？\nデータは自動保存されます。\n(進行中のストーリーデータは失われます)
+411	ストレージ機器のメモリーが不足しています。\n現在のストレージにはストーリーデータを\n保存できません。\n別のストレージに切り替えますか？
+500	Data No.%2d
+501	- NO DATA -
+502	ストーリーデータが見つかりませんでした。\n新規作成しますか？\nストーリーデータは自動保存されます。
+503	! 破損しています !
+700	LEADERBOARDS
+701	GAME MODE
+702	TOTAL PERIOD
+703	TOTAL
+704	WEEKLY
+705	MONTHLY
+706	View Leaderboard
+707	Back To Title Menu
+720	OVERALL
+721	MYSCORE
+722	FRIENDS
+723	RANK
+724	GAMERTAG
+725	SCORE
+726	LEVEL
+727	REPLAY
+728	Download Replay
+729	Back
+730	View Gamercard
+731	Filter
+732	CLEAR TIME
+733	ゲームモードを選択します。
+734	ランキング期間を選択します。
+735	DELETE LEADERBOAD
+736	DELETE ALL LEADERBOADS
+737	(ゲーム選択)
+738	(指定リーダーボード削除)
+739	(全リーダーボード削除)
+740	CHAPTER
+741	PHASE
+742	TIME
+743	TYPE
+744	DIFFICULTY
+745	CHAPTER
+746	機体の種類を選択します。
+747	難易度を選択します。
+748	ステージを選択します。
+750	GINGA FORCE
+800	スコアをアップロードしますか？\n※ランキングへの反映には、少し時間がかかる場合があります。
+801	Steam へ接続中……
+802	ランキングへアップロード中……
+803	アップロードが完了しました。
+804	Steam への接続に失敗しました。\n再試行しますか？
+805	ネットワークエラーが発生しました。\nデータをアップロードできません。\n再試行しますか？
+806	アップロードをキャンセルしました。
+807	ランキング取得中……
+808	ネットワークエラーが発生しました。\nランキングを取得できません。\n再試行しますか？
+809	リプレイをアップロードしますか？
+810	リプレイデータのアップロード中……
+811	このリプレイデータをダウンロードしますか？
+812	このチャプターはまだアンロックされていないため、\nリプレイをダウンロードできません。
+813	リプレイデータのダウンロード中……
+814	ネットワークエラーが発生しました。\nリプレイデータをダウンロードできません。\n再試行しますか？
+815	ネットワークエラーが発生しました。\nダウンロードしたリプレイデータの再生はできなくなりますが、\n続行しますか？
+816	ダウンロードしたリプレイデータを再生するには、\nネットワークへのサインインが必要です。
+817	ネットワークに接続中……
+818	このプレーヤーをブロックしているため、\nリプレイデータにアクセスできません。
+819	ネットワークエラーが発生しました。\nデータにアクセスできません。
+1000	現在の走査線の取得
+1001	ミップマップ自動生成機能
+1002	動的テクスチャサポート
+1003	システム→ビデオの高速転送
+1004	ビデオ→システムの高速転送
+1005	画面の即時更新
+1006	画面のリフレッシュタイミング更新
+1007	画面の2リフレッシュタイミング更新
+1008	画面の3リフレッシュタイミング更新
+1009	フルカラーハードウェアカーソル表示
+1010	走査線が400本以下の場合のフルカラーハードウェアカーソル表示
+1011	システムメモリからAGPメモリへのピクセル転送
+1012	ドライバのDirectX5サポート
+1013	ドライバのDirectX7サポート
+1014	DrawPrimitiveのHAL実行
+1015	システムメモリにある実行バッファの使用
+1016	ビデオメモリにある実行バッファの使用
+1017	ハードウェアラスタライズ
+1018	ハードウェア頂点処理およびハードウェアライティング
+1019	Nパッチサポート
+1020	ラスタライズ、頂点処理、ライティング及びシェーディングのハードウェアサポート
+1021	5次ベジェ曲線および Bスプラインのサポート
+1022	矩形パッチおよび三角形パッチのサポート
+1023	AGPメモリからのテクスチャの取得
+1024	システムメモリからのテクスチャ取得
+1025	デバイスメモリからのテクスチャ取得
+1026	座標変換済みおよびライティング済みの頂点に、システムメモリからのバッファを使用可能
+1027	座標変換済みおよびライティング済みの頂点に、ビデオメモリからのバッファを使用可能
+1028	異方性フィルタリング
+1029	色の遠近補間機能
+1030	ディザリング
+1031	旧来の深度バイアス
+1032	勾配スケールベースの真の深度バイアスの実行
+1033	範囲ベースのフォグ
+1034	ピクセルフォグ
+1035	ライティング処理の最中にフォグ値を計算し、ラスタ化の最中にフォグ値を補間
+1036	詳細レベル(LOD)バイアス調整
+1037	マルチサンプリング
+1038	シザーテスト
+1039	Wを使った深度バッファリング
+1040	Wベースフォグ
+1041	Zベースフォグ
+1042	Zテスト
+1043	ハードウェア隠面消去(HSR)
+1044	グーローブレンドされた透明度のアルファ成分のサポート
+1045	頂点色付きのグーローシェーディング
+1046	グーローシェーディングモードでのフォグ
+1047	スペキュラハイライトのグーローシェーディング
+1048	テクスチャピクセルでのアルファサポート
+1049	テクスチャパレットからアルファ描画
+1050	キューブ テクスチャ
+1051	キューブ テクスチャ マップのディメンジョンが 2 の累乗で指定されている必要がない
+1052	ミップマップ化キューブ テクスチャ
+1053	ミップマップ化テクスチャ
+1054	ミップマップ化ボリュームテクスチャ
+1055	ディメンジョンが 2 の累乗でない 2D テクスチャの使用を条件付きでサポート
+1056	プログラマブル シェーダおよび固定機能シェーダでの射影バンプ環境参照処理
+1057	遠近補正テクスチャ処理
+1058	正方形以外のテクスチャのサポート
+1059	補間の前にテクスチャインデックスがテクスチャサイズに合わせてスケーリングされる
+1060	ボリュームテクスチャのサポート
+1061	ボリュームテクスチャマップのディメンジョンが 2 の累乗で指定されている必要が無い
+1062	[0.0 1.0] の範囲外の座標に、D3DSAMP_BORDERCOLOR テクスチャステージステートで指定される境界色を設定可能, 
+1063	テクスチャをアドレスに固定可能
+1064	テクスチャの u 座標と v 座標のテクスチャアドレシングモードを分離可能
+1065	テクスチャをアドレスに反映させることが可能
+1066	テクスチャ座標の絶対値を取得し 、最大値に固定可能
+1067	テクスチャをアドレスにラップ可能
+1068	ライン描画でのアルファテスト比較
+1069	ライン描画でのアンチエイリアシング
+1070	ライン描画での転送元ブレンディング
+1071	ライン描画でのフォグ
+1072	ライン描画でのテクスチャマッピング
+1073	ライン描画でのZバッファ比較
+1074	頂点シェーダテクスチャフィルタ機能
+1075	\nサポートしているテクスチャの最大幅 ... %d
+1076	\nサポートしているテクスチャの最大高 ... %d
+1077	\nサポートしているボリュームテクスチャの最大サイズ ... %d
+1078	\nサポートしている最大のアスペクト比 ... %d
+1079	\nサポートしているW ベースの深度の最大値 ... %d
+1080	\n固定機能パイプラインのサンプラステージに同時にバインドできるテクスチャの最大数 ... %d
+1081	\n同時にアクティブにできるライトの最大数 ... %d
+1082	\n頂点ブレンディングを実行するときの行列の最大数 ... %d
+1083	\nサポートしているポイントプリミティブの最大サイズ ... %d
+1084	\n個々のDrawPrimitiveで描画できるプリミティブの最大数 ... %d
+1085	\nハードウェア頂点処理でサポートされるインデックスの最大サイズ ... %d
+1086	\nIDirect3DDevice9::SetStreamSource の同時データストリームの最大数 ... %d
+1087	\nIDirect3DDevice9::SetStreamSource の最大ストライド ... %d
+1088	\n定数用に予約されている頂点シェーダレジスタの数 ... %d
+1089	\n同時レンダーターゲット数...　%d
+1090	\n頂点シェーダのバージョン ... %d.%d
+1091	\nピクセルシェーダのバージョン ... %d.%d
+1092	\nビデオメモリの総サイズ             ... %d bytes
+1093	\n起動時のビデオメモリの残サイズ     ... %d bytes
+1094	\nテクスチャとして使用できるメモリの総サイズ ... %d bytes
+1095	\n起動時のテクスチャメモリの残サイズ         ... %d bytes
+1096	\n%s ... 
+1097	○
+1098	×
+1100	ストーリーモードを開始します。
+1101	アーケードモードを開始します。
+1102	設定を行います。
+1200	出撃
+1201	ショップ
+1202	ガレージ
+1203	レポート
+1204	終了
+1205	オプション
+1206	記録のリセット
+1210	開始ステージ
+1211	難易度
+1220	ストーリーモードを終了しますか？
+1221	CHAPTER %s がプレイ可能になりました！
+1222	難易度HARDモードがプレイ可能になりました！
+1223	スコアアタックを終了しますか？
+1250	ローカルランキング
+1251	オンラインランキング
+1252	ショップに新たなアイテムが追加されました！
+1253	エスカトスの購入特典装備が\nショップに追加されました！
+1254	ショップに新たなコンテンツアイテムが\n追加されました！
+1501	繁華街
+1502	首都
+1503	人造湖
+1504	森林・渓谷
+1505	採掘場
+1506	宇宙港
+1507	軌道エレベータ
+1508	要塞外部
+1509	決戦
+1510	最終決戦
+1511	ジャッジメントフォース タイガー
+1512	ジャッジメントフォース ドラゴン
+1513	テスト
+1514	テスト2
+1515	テスト3
+1550	TOTAL
+1551	1
+1552	2
+1553	3
+1554	4
+1555	5
+1556	6
+1557	7
+1558	8
+1559	9
+1560	10
+1561	X
+1562	Y
+1563	t1
+1564	t2
+1565	t3
+1600	チャプタークリア回数/チャプタープレイ回数
+1601	機体使用回数
+1602	TOTAL
+1603	チャプタープレイ時間
+1604	累計スコア
+1605	累計取得CR
+1620	難易度／チャプター別ハイスコア
+1640	難易度／チャプター別クリアタイム
+2001	※＊の付いた項目は、ゲーム中に押された\n時点でランキングが無効となります。
+2010	シャドウマップに適用されたD3DFMT = %d
+2014	スコアアタックの以下の記録を初期状態に戻します。\n[プレイ回数とクリア回数]\n[プレイ時間]\n[ハイスコアとベストタイム]\nよろしいですか？
+2015	ストアにアクセスするには、\nSteamにサインインする必要があります。
+2016	スコアアタックの記録を初期化しました。
+2017	本当によろしいですか？
+2019	リプレイを保存しました。
+2020	ゲームを終了してもよろしいですか？
+2023	この画面設定をそのままにしますか？
+2024	%d 秒後に変更前の設定へ戻します
+2100	MAIN WEAPON
+2101	SUB WEAPON
+2102	SP WEAPON
+2103	SPEED TRANSMIT
+2104	SLOT 1
+2105	SLOT 2
+2106	SLOT 3
+2107	ARMOR
+2108	LIVERY
+2110	メインウェポンの設定を行います。
+2111	サブウェポンの設定を行います。
+2112	特殊ウェポンの設定を行います。
+2113	スピード切替の設定を行います。
+2114	スロット1の設定を行います。
+2115	スロット2の設定を行います。
+2116	スロット3の設定を行います。
+2117	出撃します。
+2118	作戦画面へ戻ります。
+2119	(装備しない)
+2120	アーマー（残機）の設定を行います。
+2121	自機のカラーリングを設定します。
+2200	BUY
+2201	SELL
+2202	武器やアイテムを購入します。
+2203	武器やアイテムを売却します。
+2204	購入できるアイテムがありません。
+2205	このアイテムを購入しますか？
+2210	メインウェポン
+2211	サブウェポン
+2212	スペシャルウェポン
+2213	エンジン
+2214	アーマー
+2215	サポートアイテム
+2216	機体カラーリング
+2500	
+2501	決定
+2502	戻る
+2503	ランキング表示
+2504	順位切り替え
+2505	フィルター切り替え
+2506	ゲーマー カード
+2507	リプレイデータ
+2508	再生
+2509	決定
+2510	キャンセル
+2511	削除
+2701	MSS リーガル ライトブルー
+2702	ノクターナル モスグリーン
+2703	ワーカーズ パッションイエロー
+2704	ファンキーファンシー パープル
+2705	プラネット オーシャンブルー
+2706	プロトタイプ ホワイト
+2707	アサシンズ ダークグレイ
+2708	レジェンダリー アーカムレッド
+2709	レンジャーズ タンジェロオレンジ
+2710	アーバンライム グリーン
+2711	セプトニウム アクアマリン
+2712	ティニーズ ラブリーピンク
+2751	MSS装備規定に準拠した標準のカラーリング
+2752	深い緑が高級感を醸し出すシックなカラーリング
+2753	暗い工事現場などにおいても目立つように考慮されたカラーリング
+2754	派手な紫は個性の印、ファンキーな気分の時に最適？
+2755	地球型惑星の青い海をイメージしたカラーリング
+2756	陰影を目立たせるために試作機に使用される無個性なホワイト
+2757	暗殺者を思わせる攻撃的な赤と黒
+2758	エスカトス機体 FV-30MZ アーカムのカラーリング
+2759	ライフジャケットを思わせる鮮やかなオレンジ
+2760	ライムの香りを思い起こさせるフレッシュなグリーン
+2761	セプトニウムの発光色をモチーフにした神秘的なカラー
+2762	ティニーお気に入りのかわいらしいピンク
+3001	イオンガン
+3002	ミニ ビームマシンガン
+3003	ビームキャノン
+3004	レーザーガン
+3005	ウェーブブラスター
+3006	スプレッドミサイル
+3007	ヘヴィ イオンガン
+3008	イオンブラスター
+3009	ヘヴィ イオンブラスター
+3010	デモリッシュ イオンブラスター
+3011	ビームマシンガン
+3012	ヘヴィ ビームマシンガン
+3013	ビハイヴ ビームマシンガン
+3014	クラスターアルファオメガ
+3015	ヘヴィ ビームキャノン
+3016	ジェノサイドキャノン
+3017	ヘヴィ ジェノサイドキャノン
+3018	ヘヴィ レーザーガン
+3019	ピアースレーザー
+3020	ヘヴィ ピアースレーザー
+3021	ヘヴィ ウェーブブラスター
+3022	ペネトレートウェーブ
+3023	ヘヴィ スプレッドミサイル
+3024	メガトン スプレッドミサイル
+3025	エスカトス フロントショット
+3101	サブ ビームスマートガン
+3102	ショットガン
+3103	オプションビット ダブル
+3104	オプションビットⅣ クアドロ
+3105	ホーミングミサイル
+3106	トラッキングビーム スコルピオ
+3107	トラッキングビーム ジェミニ
+3108	バンパーバスター インライン
+3109	クロスガン
+3110	インターセプター ヘッジホッグ
+3111	ビームスマートガン
+3112	ヘヴィ ビームスマートガン
+3113	ビームスマートライフル
+3114	ヘヴィ ビームスマートライフル
+3115	ヘヴィ ショットガン
+3116	クラスター ショットガン
+3117	バンパーバスター ハーモニカ
+3118	バンパーバスター ディバイダー
+3119	ヘヴィ クロスガン
+3120	クロスデストロイヤー
+3121	インターセプター ピーコック
+3122	インターセプター ディスカス
+3123	ヘヴィ ホーミングミサイル
+3124	アドバンスド ホーミングミサイル
+3125	神剣（ミツルギ）
+3126	オプションビット ダブル2
+3127	オプションビットⅣ クアドロ2
+3128	エスカトス サブショット
+3201	シールド
+3202	カウンター シールド
+3203	カウンター シールド II
+3204	チャージボム
+3205	ハーフスロー
+3206	ヘヴィ チャージボム
+3207	ストップ
+3208	シェルシールド
+3209	クリアリィ ハーフスロー
+3210	クォータースロー
+3211	アルティメット チャージボム
+3212	シェルシールド II
+3301	トライエンジン スザク
+3302	デュオエンジン ベンヌ
+3303	ユニエンジン 飛竜の翼
+3304	トライエンジン ヤタガラス
+3305	デュオエンジン ホルス
+3306	ユニエンジン ワイバーン
+3401	ターゲットマーカー
+3402	耐久度表示
+3403	HP表示
+3404	あたり判定表示(3D)
+3405	パワーチップ自動回収
+3406	パワー減少率10％削減
+3407	パワー減少率20％削減
+3408	パワー減少率30％削減
+3409	パワー減少率40％削減
+3410	パワー減少率50％削減
+3411	SP消費量10％削減
+3412	SP消費量20％削減
+3413	SP消費量30％削減
+3414	シェルコレクター
+3415	capture(回収)
+3416	seizure(押収)
+3417	タイムエクステンド+3
+3418	タイムエクステンド+5
+3419	タイムエクステンド+10
+3420	タイムエクステンド+15
+3421	タイムエクステンド+30
+3422	FCSE(同軍機衝突安全装置)
+3423	アンチデブリ
+3424	サポーター
+3425	アーマー
+3426	バブルプレート
+3428	ゴッド／モード
+3429	ジャミングユニット
+3430	SQRT-II
+3431	ベクタードスラスター
+3432	パワー・SP消費量10％削減
+3433	パワー・SP消費量20％削減
+3501	連射性に優れた直進型ショット\n連射性が高く扱いやすい、標準支給武器
+3502	やや広角をカバーするショット\n若干の連射性を犠牲にし、攻撃力を高めたタイプ
+3503	強力なエネルギー弾を放つ\n発射後に隙ができるため注意
+3504	自機の前方にレーザーを発射\n若干の貫通性能を持つ
+3505	敵を貫通する波動弾を発射\nすべての遮蔽物・エネルギー体を通り抜ける
+3506	前方に高威力のミサイルを発射\n着弾後に貫通性の爆発を起こす
+3507	連射性に優れた直進型ショット\n強化版
+3508	連射性に優れた直進型ショット\n上級版
+3509	連射性に優れた直進型ショット\n最強版
+3510	連射性に優れた直進型ショット\n極限版
+3511	やや広角をカバーするショット\n強化版
+3512	やや広角をカバーするショット\n上級版
+3513	やや広角をカバーするショット\n最強版
+3514	パワーの回復量が多い優秀なショット
+3515	強力なエネルギー弾を放つ 強化版
+3516	強力なエネルギー弾を放つ 上級版
+3517	強力なエネルギー弾を放つ 最強版
+3518	自機の前方にレーザーを発射 強化版
+3519	自機の前方にレーザーを発射 上級版
+3520	自機の前方にレーザーを発射 最強版
+3521	敵を貫通する波動弾を発射 強化版
+3522	敵を貫通する波動弾を発射 最強版
+3523	前方に高威力のミサイルを発射\n強化版
+3524	前方に高威力のミサイルを発射\n最強版
+3525	エスカトス機体 FV-30MZ アーカムのフロントショット
+3601	自機の前方に扇形に発射\n前方の広範囲をカバーする標準装備
+3602	自機の前方に強力な散弾を発射\n広範囲をカバーし威力も高いが、射程が短い
+3603	自機の左右に小型機を配備\nシールド中やチャージ中でも攻撃が可能
+3604	自機の左右に小型機を4基配備\nシールド中やチャージ中でも攻撃が可能
+3605	敵を追尾するミサイル\n目標に着弾後、小爆発を起こす
+3606	敵を追尾するビームを発射\n連射性・追尾性とも高い
+3607	追尾ビームを2方向に発射\n大抵の小型機を一掃できるが、エネルギー消費に注意が必要
+3608	自機の左右にショットを発射\n前方に対して手薄になるため、主に特殊任務において使用される
+3609	斜め4方向にショットを発射\n前方の広い範囲をカバーしつつ、後方への対処も可能
+3610	自機の周囲に短距離ショットを発射\n強化版\n威力および連射性が向上
+3611	自機の前方に扇形に発射 強化版\n威力を若干向上
+3612	自機の前方に扇形に発射 上級版\n連射性と威力を向上
+3613	自機の前方に扇形に発射 最強版\n連射性と威力をさらに向上
+3614	自機の前方に扇形に発射 極限版\n攻撃力、攻撃範囲、連射性、扱いやすさのバランスを極限まで追求したサブウェポン
+3615	自機の前方に強力な散弾を発射\n強化版\n威力と射程距離が向上
+3616	自機の前方に強力な散弾を発射\n最強版\nエネルギーがあれば十分な範囲をカバーできる
+3617	自機の左右にショットを発射 強化版\n連射性および威力が向上
+3618	自機の左右にショットを発射 最強版\n連射性および威力がさらに向上
+3619	斜め4方向にショットを発射 強化版\n連射性および威力が向上
+3620	斜め4方向にショットを発射 最強版\n連射性および威力がさらに向上
+3621	自機の前方周囲に短距離ショットを発射 最強版\n敵に密着可能な状況において屈指の破壊力を誇る
+3622	自機の周囲に短距離ショットを発射\n全方位をカバーするが、近距離専用のため、狭い場所での対処に有効
+3623	敵を追尾するミサイル 強化版\n追尾速度と威力が向上
+3624	敵を追尾するミサイル 上級版\n追尾速度と威力がさらに向上
+3625	敵を追尾するミサイル 最強版\n極秘のテクノロジーにより目標を瞬時に捕捉
+3626	自機の左右に強化小型機を配備\nシールド中やチャージ中でも攻撃が可能
+3627	自機の左右に強化小型機を4基配備\nシールド中やチャージ中でも攻撃が可能
+3628	エスカトス機体 FV-30MZ アーカムのワイドショット
+3701	自機の前方に展開するシールド
+3702	自機の前方に展開するシールド\n▼付加効果\n吸収した敵弾でカウンター
+3703	自機の前方に展開するシールド\n▼付加効果1\n吸収した敵弾でカウンター\n▼付加効果2\nシールド展開中、残量25％以上で被弾時にオートバリア
+3704	溜めた時間に応じて攻撃範囲が拡がるボム
+3705	周囲の時間経過を半分にする
+3706	溜めた時間に応じて攻撃範囲が拡がるボム\n▼付加効果\nチャージ25％以上で被弾時にオートバリア
+3707	周囲の時間を止める
+3708	全方位をカバーするシールド
+3709	周囲の時間経過を半分にする\n視認性を向上させた上位モデル
+3710	周囲の時間経過を4分の1にする
+3711	溜めた時間に応じて攻撃範囲が拡がるボム\n▼付加効果1\nチャージ25％以上で被弾時にオートバリア\n▼付加効果2\n敵弾吸収で増幅
+3712	全方位をカバーするシールド\n展開範囲をより狭めた上で防御力を向上
+3801	3速式 最低速～最高速の間を往復
+3802	2速式 通常速タイプ
+3803	伝説の巨竜の機動力を得る
+3804	3速式 速度差が少ないタイプ
+3805	2速式 高速タイプ
+3806	変速のないオーソドックスタイプ
+3901	優先破壊ターゲットが明示される
+3902	敵の残耐久度(％)がわかる
+3903	敵の残HPが数値でわかる
+3904	衝突判定が立体表示される(ボタンで表示)
+3905	パワーチップを常に自動回収する
+3906	パワーゲージの減少率を10％削減
+3907	パワーゲージの減少率を20％削減
+3908	パワーゲージの減少率を30％削減
+3909	パワーゲージの減少率を40％削減
+3910	パワーゲージの減少率を50％削減
+3911	特殊兵器のゲージ消費量を10％削減
+3912	特殊兵器のゲージ消費量を20％削減
+3913	特殊兵器のゲージ消費量を30％削減
+3914	特殊兵器で消した敵弾をCRに変換
+3915	武器のリリースでCRを自動回収
+3916	CRを常に自動回収
+3917	制限時間を3秒延長
+3918	制限時間を5秒延長
+3919	制限時間を10秒延長
+3920	制限時間を15秒延長
+3921	制限時間を30秒延長
+3922	同軍機と接触してもミスにならない\n(攻撃や弾に対しては無効)
+3923	自機に触れた石や岩を破砕
+3924	スタート時の残機数+1
+3925	スタート時の残機数+1
+3926	スタート時の残機数+2
+3928	自機が無敵になる (装備中はスコアおよび一部の実績解除が無効)
+3929	レーダーに発見されにくくなる
+3930	斜め移動時の減速補正を無くす
+3931	自機の左右移動で武器の発射方向を制御可能になる
+3932	パワーおよび特殊兵器ゲージの消費量を10％削減
+3933	パワーおよび特殊兵器ゲージの消費量を20％削減
+4000	評価
+4001	ミッション時間
+4002	被弾数
+4003	トレーニング時間
+4004	(GOD MODE)
+4010	次へ
+4011	リプレイ保存
+4012	リトライ
+4013	メニューへ戻る
+4111	ターゲットパーツの破壊数
+4120	ターゲットを暴いた回数
+4131	大型ミサイルを阻止した回数
+4140	破壊したボスパーツの数
+4151	回収したセプトニウムの数
+4161	輸送船の護衛に成功
+4171	破壊したエレベータの数
+4181	破壊した門番の数
+4190	破壊したパーツの数
+4200	クリアしたレベル数
+4201	時間切れの回数
+4210	クリアしたレベル数
+4211	時間切れの回数
+5000	replay/jss3_replay_%03d.dat
+5001	replay/tempreplaydata.dt
+5002	dat/temp.$$$
+5003	DeviceCaps.log
+5004	DisplayMode.log
+5005	AppLog.log
+5006	shader/shader.fx
+5007	snapshot_%04d.png
+5008	replay/titledemo%d.rep
+5009	map/field%02d.fmf
+5010	bmp/%s.png
+5011	bmp/%s.x
+5012	bgm/%s.ogg
+5013	wav/%s.wav
+5014	script/%s.bin
+5015	%s_scp.bin
+5016	%s_nam.bin
+5017	replay/
+5018	jss3.bin
+5019	config.ini
+5020	script/stage%d
+5021	script/scanmap.txt
+5022	map/field%02d.mph
+5023	field%02d
+5024	jss3.exe
+5025	jss3conf.exe
+5026	FMF_
+5500	Jss3
+5501	frameskip
+5502	shadowmap
+5503	bloom
+5504	bbloom
+5505	dust
+5506	explode
+5507	smoke
+5508	spark
+5509	soundenable
+5510	fpsdisplay
+5511	sssuppress
+5512	altdisp
+5513	colorbit
+5514	windowed
+5515	windowwidth
+5516	windowheight
+5517	screenwidth
+5518	screenheight
+5519	snapshotno
+5520	joyshot
+5521	joybomb
+5522	joystart
+5523	joypause
+5524	joyok
+5525	joycancel
+5526	joyunused1
+5527	joyunused2
+5528	joyunused3
+5529	joyunused4
+5530	keyshot
+5531	keybomb
+5532	keystart
+5533	keypause
+5534	keyok
+5535	keycancel
+5536	keyunused1
+5537	keyunused2
+5538	keyunused3
+5539	keyunused4
+5540	keyunused5
+5541	joyunused5
+5542	vsyncwait
+5543	threadsleep
+5544	aspectx
+5545	aspecty
+5546	winmodesizex
+5547	winmodesizey
+5548	overscan
+5549	depthtype
+5550	wallpaper
+5551	joyspeedt
+5552	keyspeedt
+6000	NONE
+6001	ESC
+6002	1
+6003	2
+6004	3
+6005	4
+6006	5
+6007	6
+6008	7
+6009	8
+6010	9
+6011	0
+6012	-
+6013	=
+6014	BS
+6015	TAB
+6016	Q
+6017	W
+6018	E
+6019	R
+6020	T
+6021	Y
+6022	U
+6023	I
+6024	O
+6025	P
+6026	[
+6027	]
+6028	ENTER
+6029	LCTR
+6030	A
+6031	S
+6032	D
+6033	F
+6034	G
+6035	H
+6036	J
+6037	K
+6038	L
+6039	;
+6040	APOS
+6041	GRAV
+6042	LSHFT
+6043	_
+6044	Z
+6045	X
+6046	C
+6047	V
+6048	B
+6049	N
+6050	M
+6051	,
+6052	.
+6053	/
+6054	RSHFT
+6055	NM*
+6056	LALT
+6057	SPACE
+6058	CAPS
+6059	F1
+6060	F2
+6061	F3
+6062	F4
+6063	F5
+6064	F6
+6065	F7
+6066	F8
+6067	F9
+6068	F10
+6069	NMLCK
+6070	SCRLK
+6071	NM7
+6072	NM8
+6073	NM9
+6074	NM-
+6075	NM4
+6076	NM5
+6077	NM6
+6078	NM+
+6079	NM1
+6080	NM2
+6081	NM3
+6082	NM0
+6083	NM.
+6084	
+6085	
+6086	102\
+6087	F11
+6088	F12
+6089	
+6090	
+6091	
+6092	
+6093	
+6094	
+6095	
+6096	
+6097	
+6098	
+6099	
+6100	F13
+6101	F14
+6102	F15
+6103	
+6104	
+6105	
+6106	
+6107	
+6108	
+6109	
+6110	
+6111	
+6112	KANA
+6113	
+6114	
+6115	ABNT1
+6116	
+6117	
+6118	
+6119	
+6120	
+6121	CNV
+6122	
+6123	NCNV
+6124	
+6125	\
+6126	ABNT2
+6127	
+6128	
+6129	
+6130	
+6131	
+6132	
+6133	
+6134	
+6135	
+6136	
+6137	
+6138	
+6139	
+6140	
+6141	98N=
+6142	
+6143	
+6144	^
+6145	@
+6146	:
+6147	98_
+6148	KANJI
+6149	STOP
+6150	AX
+6151	UNLBL
+6152	
+6153	NEXT
+6154	
+6155	
+6156	NMRET
+6157	RCTL
+6158	
+6159	
+6160	MUTE
+6161	CALC
+6162	PLAY
+6163	
+6164	STOP
+6165	
+6166	
+6167	
+6168	
+6169	
+6170	
+6171	
+6172	
+6173	
+6174	VOL-
+6175	
+6176	VOL+
+6177	
+6178	WHOME
+6179	NUM.
+6180	
+6181	NUM/
+6182	
+6183	SYSRQ
+6184	RALT
+6185	
+6186	
+6187	
+6188	
+6189	
+6190	
+6191	
+6192	
+6193	
+6194	
+6195	
+6196	
+6197	PAUSE
+6198	
+6199	HOME
+6200	UP
+6201	PGUP
+6202	
+6203	LEFT
+6204	
+6205	RIGHT
+6206	
+6207	END
+6208	DOWN
+6209	PGDN
+6210	INS
+6211	DEL
+6212	
+6213	
+6214	
+6215	
+6216	
+6217	
+6218	
+6219	LWIN
+6220	RWIN
+6221	MENU
+6222	POWER
+6223	SLEEP
+6224	
+6225	
+6226	
+6227	WAKE
+6228	
+6229	WSRCH
+6230	WFAVO
+6231	WREFR
+6232	WSTOP
+6233	WFORW
+6234	WBACK
+6235	MYCOM
+6236	MAIL
+6237	MSEL
+6238	
+6239	
+6240	
+6241	
+6242	
+6243	
+6244	
+6245	
+6246	
+6247	
+6248	
+6249	
+6250	
+6251	
+6252	
+6253	
+6254	
+6255	
+7000	%s(%d) : %s は定義されていません
+7001	%s(%d) : %s はワーク名として定義されていません
+7002	%s(%d) : 引数同士の型が異なります。
+7003	%s(%d) : この演算パターンは実装されていません
+7004	%s(%d) : スクリプト定義数が%dを超えました
+7005	%s(%d) : スクリプトの1行の文字数が255を超えました
+7006	%s(%d) : ラベル %s は31文字を超えています
+7007	%s(%d) : ラベル %s は二重定義されています
+7008	%s(%d) : スクリプトに未定義コマンド"%s"があります
+7009	Defineを格納するためのメモリが足りません
+7010	スクリプトを読み込むためのメモリが足りません
+7011	スクリプトの実行中に、未定義シンボル"%s"が参照されました
+7012	includeファイル数が127を超えました
+7013	%s(%d) : %s はワークカテゴリ名として定義されていません
+7014	ワークカテゴリ %d 番は未定義ですが、スクリプト内で使われています。
+7015	%s(%d) : 転送先にワークではなく定数が使用されています。(%s)
+7016	コンバート完了
+7017	子の存在しないオブジェクトで子を参照しようとしました。
+7018	生成されていない子オブジェクトの番号が指定されました。
+7019	%s(%d) : 引数が足りません。
+7020	%s(%d) : オペランドが指定されていません。
+7021	オブジェクト %s に衝突判定属性が指定されましたが、判定範囲テーブルが登録されていません。
+7022	マクロ %s のプログラム内展開に誤りがあります。
+7023	%s(%d) : 引数が多すぎます。
+9000	(現在未実装となっております)
+9001	チェックサムエラー
+9002	ボタンコンフィグをリセットしました
+9003	グラフィックスカードが必要なテクスチャ解像度を満たしていません。\n実行には1024x1024テクセルをサポートしているグラフィックスカードが必要です。
+9004	%sは既に起動されています
+9005	ファイル"%s"の読み込みに失敗しました
+9006	DirectDraw7オブジェクトの生成に失敗しました
+9007	DirectDraw2オブジェクトの生成に失敗しました
+9008	Direct3Dの作成に失敗しました。
+9009	Direct3Dデバイスの作成に失敗しました。
+9010	画像ファイル"%s"のテクスチャ化に失敗しました(0x%08x)
+9011	テクスチャ番号が範囲外です。
+9012	メッシュテクスチャの総数が%sを超えました
+9013	モデル番号が範囲外です。
+9014	Xファイル%d番の読み込みに失敗しました
+9015	頂点バッファ番号が範囲外です
+9016	エフェクト"%s"の読み込みに失敗しました
+9017	テクスチャサーフェイス番号が範囲外です
+9018	サーフェイス用のテクスチャの確保に失敗しました
+9019	デプスステンシルの確保に失敗しました
+9020	サーフェイス用のZバッファの確保に失敗しました
+9021	サーフェイスレベルの設定に失敗しました
+9022	レンダーターゲットサーフェイス番号が範囲外です
+9023	DirectSound8の生成に失敗しました
+9024	DirectSound8の強調レベル設定に失敗しました
+9025	DirectSound8プライマリバッファ取得に失敗しました
+9026	プライマリバッファのフォーマット設定に失敗しました
+9027	Waveセカンダリバッファ作成に失敗しました
+9028	mopen : fopenエラー
+9029	mopen : freadエラー
+9030	EntryMusicに失敗しました。("%s",%d)
+9031	DirectInput8オブジェクトの作成に失敗しました
+9032	キーボードデバイスの取得に失敗しました
+9033	キーボードデバイスの設定に失敗しました
+9034	キーボードデバイスの強調レベルの設定に失敗しました
+9035	ジョイスティック用のデータフォーマットの設定に失敗しました
+9036	ジョイスティックデバイスの強調レベルの設定に失敗しました
+9037	ゲームデータの復号化に失敗しました
+9038	ゲームデータが存在しないか、壊れています。\nゲームデータの初期化を行います。
+9039	メモリが不足しています
+9040	読み込んだエフェクトファイルに関数名"%s"が見つかりません
+9041	画面の初期化中にドライバの内部エラーが発生しました
+9042	ダイアログ表示テスト
+9043	エラーダイアログ表示テスト
+9044	スクリプトのループスタックが%dを超えました
+9045	スクリプトのループスタックが無い状態でループ終了が見つかりました
+9046	ボタン入力用のキューが満杯になりました。\n処理の同期が取れなかった可能性があります。
+9047	%s はテクスチャに対応しない画像フォーマットです。
+9048	%s : %s
+9049	mFreeJudgeNumの値が不正 (%d)
+9050	親子リンクに無限ループがみつかりました(func:%s scpname:%s parent:%s)
+9051	前回起動時の画面解像度の設定が\nグラフィックボード上に見つかりませんでした。\n再設定してください。
+9052	現在の画面解像度の設定で実行できません。\nコンフィグプログラムで再度設定してください。
+9053	DirectXランタイムにデバッグ版が選択されています。\n本来のパフォーマンスで実行されない可能性があります。
+9054	メインプログラムが既に起動されています。
+9055	このプログラムは既に起動されています。
+9056	フルスクリーンモードの初期化に失敗しました。\n設定した解像度がグラフィックボードでサポートされているか確認してください。\n※環境によっては、サポートされていない解像度でもコンフィグ画面で\n選択できる状態が発生する場合があるため、ご注意ください。
+9057	Direct3D が処理を行うのに十分なディスプレイメモリがありません。
+9058	Direct3D が呼び出しを完了するための十分なメモリを割り当てることができませんでした。
+9059	do のスタックを ret で使おうとしました。
+9060	call のスタックを loop で使おうとしました。
+9061	スクリプトのprogコマンドの指定値が、実際の定義数を超えています。
+9062	シェーダ関数 %s は定義されていません
+9063	シェーダ変数 %s は定義されていません
+9064	%s が応答しなくなったため、強制停止しました。\n以後OSが不安定になる可能性があるため、可能であれば\n速やかにOSの再起動をお願いいたします。\nご迷惑をおかけいたします。
+9065	メインスレッド
+9066	ゲームスレッド
+9067	ボタン入力スレッド
+9068	BGMストリーミングスレッド
+9069	スクリプト展開バッファ(gScpbuf)の残りが少なくなっています。
+9070	スクリプトのprogrendコマンドの指定値が、実際の定義数を超えています。
+9071	システムエラーです。必要なフォルダが不足している可能性があります。
+9072	EntrySEに失敗しました。("%s",%d)
+9073	サインイン状態が変更されました。\nタイトルへ戻ります。
+9074	ストレージが見つかりません。\n選択したストレージは利用できません。\n別のストレージに切り替えますか？
+9075	データの読み込みに失敗しました。\nデータが見つからないか、破損しています。
+9076	%s(%d): 添字の値がテーブル確保数を超えています
+9077	%s(%d): サウンドバンクの生成に失敗しました
+9078	%s(%d): サウンドバンクの破棄に失敗しました
+9079	ショットレベルバッファがオーバーしました
+9080	データが破損しています。\nこのデータは使用できません。\nゲームデータを新規作成しますか？\n破損データは消失します。
+9081	%s(%d): ショットオブジェクトバッファがオーバーしました
+cinema.outro.J4Credits_Cast.001	キャスト
+cinema.outro.J4Credits_Cast.002	アレックス 
+cinema.outro.J4Credits_Cast.003	 阿部大樹
+cinema.outro.J4Credits_Cast.004	マーガレット 
+cinema.outro.J4Credits_Cast.005	 志水結美
+cinema.outro.J4Credits_Cast.006	ニーナ 
+cinema.outro.J4Credits_Cast.007	 加藤祐梨
+cinema.outro.J4Credits_Cast.008	ブラウン隊長 
+cinema.outro.J4Credits_Cast.009	 阿部大樹
+cinema.outro.J4Credits_Cast.010	スペシア 
+cinema.outro.J4Credits_Cast.011	 内田愛美
+cinema.outro.J4Credits_Cast.012	ジャック 
+cinema.outro.J4Credits_Cast.013	 石田大祐
+cinema.outro.J4Credits_Cast.014	ティニー 
+cinema.outro.J4Credits_Cast.015	 井澤詩織
+cinema.outro.J4Credits_Cast.016	ガーナ 
+cinema.outro.J4Credits_Cast.017	 萩乃水城
+cinema.outro.J4Credits_Cast.018	セラム 
+cinema.outro.J4Credits_Cast.019	 紀昌利
+cinema.outro.J4Credits_Cast.020	ゲンゾウ 
+cinema.outro.J4Credits_Cast.021	 寺井智之
+cinema.outro.J4Credits_Cast.022	フアン 
+cinema.outro.J4Credits_Cast.023	 佐々健太
+cinema.outro.J4Credits_Cast.024	ナツキ 
+cinema.outro.J4Credits_Cast.025	 笹本菜津枝
+cinema.outro.J4Credits_Cast.026	ビリジアン 
+cinema.outro.J4Credits_Cast.027	 寺井智之
+cinema.outro.J4Credits_Main.001	企画
+cinema.outro.J4Credits_Main.002	Mach
+cinema.outro.J4Credits_Main.003	企画協力
+cinema.outro.J4Credits_Main.004	米沢勇気
+cinema.outro.J4Credits_Main.005	ゲームデザイン
+cinema.outro.J4Credits_Main.006	Mach
+cinema.outro.J4Credits_Main.007	M-KAI
+cinema.outro.J4Credits_Main.008	メインプログラム
+cinema.outro.J4Credits_Main.009	M-KAI
+cinema.outro.J4Credits_Main.010	3Dエンジンプログラム
+cinema.outro.J4Credits_Main.011	米沢勇気
+cinema.outro.J4Credits_Main.012	UIデザイン＆プログラム
+cinema.outro.J4Credits_Main.013	米沢勇気
+cinema.outro.J4Credits_Main.014	脚本
+cinema.outro.J4Credits_Main.015	米沢勇気
+cinema.outro.J4Credits_Main.016	ステージ構成
+cinema.outro.J4Credits_Main.017	Mach
+cinema.outro.J4Credits_Main.018	レベルデザイン
+cinema.outro.J4Credits_Main.019	Mach
+cinema.outro.J4Credits_Main.020	M-KAI
+cinema.outro.J4Credits_Main.021	メカニックデザイン
+cinema.outro.J4Credits_Main.022	ほしいろえんぴつ
+cinema.outro.J4Credits_Main.023	背景デザイン
+cinema.outro.J4Credits_Main.024	ほしいろえんぴつ
+cinema.outro.J4Credits_Main.025	キャラクターデザイン
+cinema.outro.J4Credits_Main.026	梅里ゆきの
+cinema.outro.J4Credits_Main.027	モデリング
+cinema.outro.J4Credits_Main.028	ほしいろえんぴつ
+cinema.outro.J4Credits_Main.029	定塚邦男
+cinema.outro.J4Credits_Main.030	阪本一斗
+cinema.outro.J4Credits_Main.031	中原峻
+cinema.outro.J4Credits_Main.032	村上賢太郎
+cinema.outro.J4Credits_Main.033	音楽
+cinema.outro.J4Credits_Main.034	株式会社スーパースィープ
+cinema.outro.J4Credits_Main.035	安井洋介
+cinema.outro.J4Credits_Main.036	細江慎治
+cinema.outro.J4Credits_Main.037	佐宗綾子
+cinema.outro.J4Credits_Main.038	小林和博
+cinema.outro.J4Credits_Main.039	谷口輝雄
+cinema.outro.J4Credits_Main.040	江口孝宏
+cinema.outro.J4Credits_Main.042	Studio Dual Moon
+cinema.outro.J4Credits_Main.043	渡部恭久
+cinema.outro.J4Credits_Main.045	Studio MINSTREL
+cinema.outro.J4Credits_Main.046	齋藤博人
+cinema.outro.J4Credits_Main.047	テーマ曲
+cinema.outro.J4Credits_Main.048	「Ginga Force ('20)」
+cinema.outro.J4Credits_Main.049	歌: 滝口成美
+cinema.outro.J4Credits_Main.050	作詞: Nima.
+cinema.outro.J4Credits_Main.051	作編曲: 安井洋介
+cinema.outro.J4Credits_Main.052	テーマ曲 (オリジナル版)
+cinema.outro.J4Credits_Main.053	「Ginga Force」
+cinema.outro.J4Credits_Main.054	歌: mikab
+cinema.outro.J4Credits_Main.055	作詞: Nima.
+cinema.outro.J4Credits_Main.056	作編曲: 安井洋介
+cinema.outro.J4Credits_Main.057	音響制作・監督
+cinema.outro.J4Credits_Main.058	株式会社アブソリュート
+cinema.outro.J4Credits_Main.059	海沢剛
+cinema.outro.J4Credits_Main.060	キャスティング
+cinema.outro.J4Credits_Main.061	株式会社 EARLY WING
+cinema.outro.J4Credits_Main.062	テストプレイ
+cinema.outro.J4Credits_Main.063	中藤徳和
+cinema.outro.J4Credits_Main.064	木下信
+cinema.outro.J4Credits_Main.065	デバッグ
+cinema.outro.J4Credits_Main.066	Pole To Win Co., Ltd.
+cinema.outro.J4Credits_Main.067	スペシャルサンクス
+cinema.outro.J4Credits_Main.068	別役美佳
+cinema.outro.J4Credits_Main.069	胡麻餡子
+cinema.outro.J4Credits_Main.070	松原拓也
+cinema.outro.J4Credits_Main.071	（有限会社ニコ）
+cinema.outro.J4Credits_Main.072	兼松史成
+cinema.outro.J4Credits_Main.073	近藤晃司
+cinema.outro.J4Credits_Main.074	Fontworks Inc.
+cinema.outro.J4Credits_Main.076	製作総指揮
+cinema.outro.J4Credits_Main.077	大迫猛
+cinema.outro.J4Credits_PC.001	GINGA FORCE
+cinema.outro.J4Credits_PC.002	STAFF CREDITS
+cinema.outro.J4Credits_PC.003	2020 Version ディレクター
+cinema.outro.J4Credits_PC.004	Mach
+cinema.outro.J4Credits_PC.005	2020 Version メインプログラム
+cinema.outro.J4Credits_PC.006	M-KAI
+cinema.outro.J4Credits_PC.007	2020 Version プログラム
+cinema.outro.J4Credits_PC.008	米沢勇気
+cinema.outro.J4Credits_PC.009	2020 Version グラフィックディレクター
+cinema.outro.J4Credits_PC.010	ほしいろえんぴつ
+cinema.outro.J4Credits_Presented_World.001	制作
+cinema.outro.J4Credits_Presented_World.002	Qute Corporation
+cinema.outro.J4Credits_Presented_World.003	Ginga Force project
+cinema.outro.J4Credits_Presented_World.004	パブリッシング
+cinema.outro.J4Credits_Presented_World.005	Rising Star Games Ltd.
+cinema.epilogue.easy.001	ビリジアンの企みは阻止され、セブンティアの人々は救われた。
+cinema.epilogue.easy.002	その後、ビリジアンの企ては人々の知るところとなり、
+cinema.epilogue.easy.003	スペシアは監視任務に復帰、セブンティアは落ち着きを取り戻した。
+cinema.epilogue.easy.004	セプトニウムエネルギーを目的に開発されてきた惑星セブンティアは、
+cinema.epilogue.easy.005	今後の舵取りに頭を悩ますことになった。
+cinema.epilogue.easy.006	ブラウン隊長とニーナも無事解放されたし、セラムやフアンは
+cinema.epilogue.easy.007	どさくさに紛れて自分の居場所に戻ったみたい。
+cinema.epilogue.easy.009	ティニーは今回の件で才能が認められて、エンジニアの道を歩み
+cinema.epilogue.easy.010	始めたようね。もっともみっちりとスペシアの監視付きだけど。
+cinema.epilogue.easy.011	この後も私とアレックスの活躍は続くんだけど、それはまた別のお話。
+cinema.epilogue.easy.012	それじゃあまたどこかで、逢いましょう。
+cinema.epilogue.normal.001	ビリジアンの企みは阻止され、セブンティアの人々は救われた。
+cinema.epilogue.normal.002	その後、ビリジアンの企ては人々の知るところとなり、
+cinema.epilogue.normal.003	スペシアは監視任務に復帰、セブンティアは落ち着きを取り戻した。
+cinema.epilogue.normal.004	セプトニウムエネルギーを目的に開発されてきた惑星セブンティアは、
+cinema.epilogue.normal.005	今後の舵取りに頭を悩ますことになった。
+cinema.epilogue.normal.006	ニーナとブラウン隊長も無事解放されたし、セラムやフアンは
+cinema.epilogue.normal.007	またどさくさに紛れて自分の居場所に戻ったみたいだ。
+cinema.epilogue.normal.008	ホントよくやるぜ！
+cinema.epilogue.normal.009	ティニーはあの才能が認められて、エンジニアになることに決めたん
+cinema.epilogue.normal.010	だってさ。もっともガチガチのスペシアの監視付きだけどな。
+cinema.epilogue.normal.011	この後も俺とマーガレットの活躍は続くけど、それはまた別の話。
+cinema.epilogue.normal.012	じゃあまたどこかで、会おうぜ！
+cinema.epilogue.hard.001	ビリジアンの企みは阻止され、セブンティアの人々は救われました。
+cinema.epilogue.hard.002	その後、ビリジアンの企ては人々の知るところとなって、
+cinema.epilogue.hard.003	スペシアは監視任務に復帰、セブンティアは落ち着きを取り戻しました。
+cinema.epilogue.hard.004	セプトニウムエネルギーを目的に開発されてきた惑星セブンティアは、
+cinema.epilogue.hard.005	今後の舵取りに頭を悩ますこととなっています。
+cinema.epilogue.hard.008	私とブラウン隊長は無事解放されて事なきを得ました。
+cinema.epilogue.hard.009	アレックスとマーガレットは事件のことをあまり語ってくれないけど、
+cinema.epilogue.hard.010	セブンティアを救ったヒーローだっていう事は、間違いなさそうですね。
+cinema.epilogue.hard.011	この後も私たちの活躍は続くんだけど、それはまた別のお話。
+cinema.epilogue.hard.012	それではまたどこかで、会えるといいですね。

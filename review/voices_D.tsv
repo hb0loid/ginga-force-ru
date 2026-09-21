@@ -1,0 +1,66 @@
+n	scene	char	keys	cue	lines	sec	expect_sec	ja	en	ru	wav	voiced	status	note	ru_draft
+1	D01	NI	D01-03-NI	D01-02-NI	1	4.02	5.0	その付近で、兵器の密売が行われている\nという情報が入りました	We have word of weapons smuggling activity\nin that area.	Поступили сведения о контрабанде оружия\nв этом районе.	NI_Nina/D01-02-NI.wav		ok		
+2	D01	NI	D01-04-NI	D01-03-NI	1	4.83	5.6	そこは特殊な磁場の影響により通信不能に\nなるエリアが広がっています	It’s covered by an unusual magnetic field\nthat jams all communications.	Там необычное магнитное поле,\nглушащее всю связь.	NI_Nina/D01-03-NI.wav		ok		
+3	D01	NI	D01-05-NI	D01-04-NI	1	3.85	4.5	犯人はそれを利用して秘密裏に\n取引を行っているようです	The smuggler has used this as an opportunity\nto conduct business undetected.	Контрабандист пользуется этим,\nчтобы вести дела незаметно.	NI_Nina/D01-04-NI.wav		ok		
+4	D01	MA	D01-06-MA	D01-05-MA	1	3.74	3.8	通信不能な緑化エリア……\n密売にはぴったりの場所ね	An overgrown area with bad communications...\nIt’s a perfect place for a black market.	Заросли и никакой связи...\nИдеальное место для чёрного рынка.	MA_Margaret/D01-05-MA.wav		ok		
+5	D01	NI	D01-07-NI	D01-06-NI	1	3.49	3.5	情報によれば取引の時間はもうまもなくです	According to our intel, said business transactions\nwill be taking place shortly.	По нашим данным, сделка\nсостоится совсем скоро.	NI_Nina/D01-06-NI.wav		ok		
+6	D01	NI	D01-08-NI	D01-07-NI	1	4.28	5.0	もう少し進むと通信が出来なくなります\n十分注意してください	We’ll be losing communication once you’ve gone\na little further. Take every precaution.	Чуть дальше связь пропадёт.\nБудьте предельно осторожны.	NI_Nina/D01-07-NI.wav		ok		
+7	D01	MA	D01-09-MA	D01-08-MA	1	2.50	1.9	了解\nニーナ、また後でね	Understood.\nCatch you later, Nina.	Поняла.\nДо связи, Нина.	MA_Margaret/D01-08-MA.wav		ok		
+8	D01	NI	D01-10-NI	D01-09-NI	1	1.87	2.1	はい、気をつけてくださいね	Please do be careful.	Пожалуйста, берегите себя.	NI_Nina/D01-09-NI.wav		ok		
+9	D01	MA	D01-11-MA	D01-10-MA	1	2.98	3.5	でもスタンドアローンなんて\nちょっと不安だわ	Not feeling too confident about\nhaving to go it on our own.	Не по себе как-то\nидти совсем без прикрытия.	MA_Margaret/D01-10-MA.wav		ok		
+10	D01	AL	D01-12-AL	D01-11-AL	1	4.39	4.3	大丈夫だって！ 何が出てきたって\n俺が叩きのめしてやるぜ	We’ll be fine! Anyone comes for us,\nI’ll beat ‘em up!	Справимся! Кто полезет —\nполучит от меня!	AL_Alex/D01-11-AL.wav		ok		
+11	D01	MA	D01-13-MA	D01-12-MA	1	2.81	3.1	まったく、その自信は\nどこから来てるのよ……	I’d love to know where you get\nall that confidence.	Очень хотелось бы знать, откуда в тебе\nстолько уверенности.	MA_Margaret/D01-12-MA.wav		ok		
+12	D02	MA	D02-02-MA	D02-01-MA	1	1.82	1.6	見つけたわ！\n接近して！	There he is!\nLet’s get closer.	Вот он!\nПодходим ближе.	MA_Margaret/D02-01-MA.wav		ok		
+13	D02	CE	D02-03-CE	D02-02-CE	1	3.63	2.6	おやおや、MSSの方が\n何のご用ですか	Well, well, if it isn’t the MSS.\nTo what do I owe the pleasure?	Так-так, никак MSS.\nЧем обязан?	CE_Ceram/D02-02-CE.wav		ok		
+14	D02	AL	D02-04-AL	D02-03-AL	1	1.61	2.0	しらばっくれてんじゃねー	Don’t act like you don’t know why we’re here.	Не делай вид, что не знаешь, зачем мы здесь.	AL_Alex/D02-03-AL.wav		ok		
+15	D02	AL	D02-05-AL	D02-04-AL	1	2.61	4.1	ここで武器の密売をしているのは\nお見通しなんだよ	It’s clear as day this is where you’ve been\nsmuggling weapons.	Яснее ясного, что ты возишь тут\nконтрабандное оружие.	AL_Alex/D02-04-AL.wav		ok		
+16	D02	CE	D02-06-CE	D02-05-CE	1	4.41	4.6	あなた方には関係の無いことです\nお引き取り願えませんか？	What I’m doing here is of no concern\nto you fine people. Would you kindly remove yourselves?	Мои дела вас, уважаемые, никак не касаются.\nНе будете ли вы любезны удалиться?	CE_Ceram/D02-05-CE.wav		ok		
+17	D02	AL	D02-07-AL	D02-06-AL	1	3.27	3.1	関係アリアリだ！ 見逃すとでも\n思ったのか？	Oh, it concerns us plenty! Did you think we’d just\nlet it slide if you ask nicely?	Ещё как касаются! Ты думал, мы просто\nзакроем глаза, если вежливо попросишь?	AL_Alex/D02-06-AL.wav		ok		
+18	D02	CE	D02-08-CE	D02-07-CE	1	5.86	5.1	やれやれ、ヒーローごっこですか？\nもっと大人なビジネスをしましょう	Oh my, are we playing cops and robbers?\nWhat do you say we talk business like adults?	Батюшки, мы играем в казаки-разбойники?\nМожет, поговорим по-взрослому, о деле?	CE_Ceram/D02-07-CE.wav		ok		
+19	D02	CE	D02-09-CE	D02-08-CE	1	5.43	4.4	そもそも貴方の機体と私の機体では\n火力の差は歴然です	To start with, the sheer difference in firepower\nbetween your ship and mine is quite drastic.	Начнём с того, что разница в огневой мощи\nмежду вашей машиной и моей весьма существенна.	CE_Ceram/D02-08-CE.wav		ok		
+20	D02	CE	D02-10-CE	D02-09-CE	1	3.88	4.2	まともにやり合っても\n勝負になるようには思えません	I’m not sure you’d make for serious competition.	Не уверен, что вы составите мне серьёзную конкуренцию.	CE_Ceram/D02-09-CE.wav		ok		
+21	D02	CE	D02-11-CE	D02-10-CE	1	3.14	2.7	ここはひとつ\n取引といきませんか？	Here, why don’t we come to an arrangement?	Может быть, договоримся?	CE_Ceram/D02-10-CE.wav		ok		
+22	D02	MA	D02-12-MA	D02-11-MA	1	3.49	3.4	取引ですって？ そんな手が\n通じると思ってるの？	An “arrangement”?\nYeah, that’s not gonna fly with us.	«Договоримся»?\nНет, такое с нами не пройдёт.	MA_Margaret/D02-11-MA.wav		ok		
+23	D02	CE	D02-13-CE	D02-12-CE	1	1.85	1.6	致し方ありませんね	It looks like you leave me no choice.	Похоже, выбора вы мне не оставили.	CE_Ceram/D02-12-CE.wav		ok		
+24	D02	CE	D02-14-CE	D02-13-CE	1	3.93	3.7	それでは諦めるまで、お相手して\n差し上げましょう	Very well, I’ll play along with you\nuntil you’re ready to call it quits.	Что ж, подыграю вам,\nпока не запросите пощады.	CE_Ceram/D02-13-CE.wav		ok		
+25	D02	AL	D02-15-AL	D02-14-AL	1	3.79	3.7	相手にとって不足は無い！\nその鼻へし折ってやるぜ！	We’ve got all we need to deal with you.\nWe’ll knock you off that high horse soon enough.	У нас есть всё, чтобы с тобой разобраться.\nСкоро мы собьём с тебя спесь.	AL_Alex/D02-14-AL.wav		ok		
+26	D02	MA	D02-17-MA	D02-16-MA	1	3.66	4.3	普段見つからない場所だとはいえ\nなんて派手な装備よ	That is some flashy equipment\nfor how hard this place is to find.	Броская техника для места,\nкоторое так трудно найти.	MA_Margaret/D02-16-MA.wav		ok		
+27	D02	MA	D02-18-MA	D02-17-MA	1	1.50	1.3	アレックス、大丈夫？	Alex, are you all right?	Алекс, ты цел?	MA_Margaret/D02-17-MA.wav		ok		
+28	D02	AL	D02-19-AL	D02-18-AL	1	3.26	3.5	このくらい大丈夫だ\nそんなにヤワじゃないって	Come on, you know me better than that!\nI can handle this.	Да брось, ты же меня знаешь!\nСправлюсь.	AL_Alex/D02-18-AL.wav		ok		
+29	D02	CE	D02-20-CE	D02-19-CE	1	3.66	4.1	私の武器が欲しいようでしたら\nお売りいたしますよ？	What do you think of my weaponry?\nInterested in making a purchase?	Как вам моё вооружение?\nНе желаете приобрести?	CE_Ceram/D02-19-CE.wav		ok		
+30	D02	CE	D02-21-CE	D02-20-CE	1	2.59	2.4	ちょっとお高いかもしれませんが……	Although I’m not sure your pockets are deep enough...	Хотя не уверен, что вам по карману...	CE_Ceram/D02-20-CE.wav		ok		
+31	D02	AL	D02-22-AL	D02-21-AL	1	4.06	3.8	だれがお前なんかから買うか！\nこっちはMSSなんだぞ？	No one’s buying anything from you!\nYou’re dealing with the MSS now.	Никто у тебя ничего не покупает!\nТы имеешь дело с MSS.	AL_Alex/D02-21-AL.wav		ok		
+32	D02	CE	D02-23-CE	D02-22-CE	1	1.82	1.2	それは残念です	What a shame.	Какая жалость.	CE_Ceram/D02-22-CE.wav		ok		
+33	D02	CE	D02-24-CE	D02-23-CE	1	3.02	2.8	つくづくお話が通じない方々ですね	My clientele is usually much more understanding than this.	Мои клиенты обычно куда сговорчивее.	CE_Ceram/D02-23-CE.wav		ok		
+34	D02	CE	D02-25-CE	D02-24-CE	1	5.25	5.0	大体マグニ社も、幹部クラスはあんなに\n腐敗しているというのに	What with Magni Corp.’s top brass\nbeing as corrupt as they are,	При том, что верхушка «Магни»\nнасквозь прогнила,	CE_Ceram/D02-24-CE.wav		ok		
+35	D02	CE	D02-26-CE	D02-25-CE	1	5.80	4.4	MSSのそれも末端となると\nまじめな方々もいたものですね	I wouldn’t have expected representatives from\ntheir precious MSS to be so straight-laced.	я не ожидал, что представители\nих драгоценной MSS окажутся такими принципиальными.	CE_Ceram/D02-25-CE.wav		ok		
+36	D02	MA	D02-27-MA	D02-26-MA	1	3.28	3.5	腐敗してるとか末端とか\nひどい言われようね	Corruption this, straight-laced that...\nYou sure have a way with words.	То прогнили, то принципиальные...\nСкладно излагаешь.	MA_Margaret/D02-26-MA.wav		ok		
+37	D02	AL	D02-28-AL	D02-27-AL	1	1.20	1.2	言わせておけよ	Let me just say one thing:	Скажу только одно:	AL_Alex/D02-27-AL.wav		ok		
+38	D02	AL	D02-29-AL	D02-28-AL	1	4.58	5.4	武器を密売してるような連中から言われても\nちっとも心に響かないぜ	That’s pretty rich coming from a weapons smuggler.	Смешно слышать это от торговца оружием.	AL_Alex/D02-28-AL.wav		ok		
+39	D03	CE	D03-01-CE	D03-01-CE	1	1.60	1.6	しつこい方々ですね	You sure are persistent.	А вы настойчивы.	CE_Ceram/D03-01-CE.wav		ok		
+40	D03	CE	D03-02-CE	D03-02-CE	1	3.04	2.8	それではこれで\n退いて頂けませんか？	Well then, consider this\nthe end of our bargaining.	Что ж, будем считать,\nчто торг окончен.	CE_Ceram/D03-02-CE.wav		ok		
+41	D03	AL	D03-04-AL	D03-04-AL	1	1.81	1.9	なんだあのちっこいのは！	What is that tiny little thing?	Что это за мелочь такая?	AL_Alex/D03-04-AL.wav		ok		
+42	D03	AL	D03-05-AL	D03-05-AL	1	2.86	2.3	ちいさいくせにすげぇ弾幕だぜ！	Jeez, it might be small but it’s packed with bullets!	Ух, мелкая, но снарядов из неё как из ведра!	AL_Alex/D03-05-AL.wav		ok		
+43	D03	MA	D03-06-MA	D03-06-MA	1	2.27	3.0	後ろの本体からも来るわよ\n気をつけて！	Fire from behind us, too!\nBe careful!	Огонь ещё и сзади!\nОсторожно!	MA_Margaret/D03-06-MA.wav		ok		
+44	D03	AL	D03-07-AL	D03-07-AL	1	1.10	0.7	了解だぜ！	Got it!	Понял!	AL_Alex/D03-07-AL.wav		ok		
+45	D04	CE	D04-01-CE	D04-01-CE	1	1.63	1.6	まだまだありますよ	But wait, there’s more!	Но это ещё не всё!	CE_Ceram/D04-01-CE.wav		ok		
+46	D04	CE	D04-02-CE	D04-02-CE	1	3.06	3.6	このまま戦ったところで\nどうにもなりませんよ	We can do this all day, you know.	Так мы можем хоть весь день.	CE_Ceram/D04-02-CE.wav		ok		
+47	D04	CE	D04-03-CE	D04-03-CE	1	3.81	3.4	そろそろ諦めて、ご退散\n頂けないでしょうかね？	Would you do me a favor\nand just go home already?	Не окажете ли любезность\nи не отправитесь ли уже домой?	CE_Ceram/D04-03-CE.wav		ok		
+48	D04	MA	D04-05-MA	D04-05-MA	1	2.11	2.0	あきらめろってさ、どうする？	Oh, he just asked us to go home.\nWhat should we do?	О, он просит нас идти домой.\nЧто будем делать?	MA_Margaret/D04-05-MA.wav		ok		
+49	D04	AL	D04-06-AL	D04-06-AL	1	2.69	3.4	そんなことを言われて\n諦めるわけないだろ？	Oh, I guess we should go ho—\nlike hell we are!	Ну да, наверное, стоит пойти до...\nда чёрта с два!	AL_Alex/D04-06-AL.wav		ok		
+50	D04	MA	D04-07-MA	D04-07-MA	1	1.49	1.5	そりゃあそうよねー	That’s what I like to hear.	Вот это другой разговор.	MA_Margaret/D04-07-MA.wav		ok		
+51	D05	AL	D05-01-AL	D05-02-AL	1	2.86	2.5	よっしゃ！ 身ぐるみ\n剥がしてやったぜ	That’s it! We took it down!	Есть! Мы её сбили!	AL_Alex/D05-02-AL.wav		ok		
+52	D05	CE	D05-04-CE	D05-03-CE	1	3.94	3.8	こんな機体一機に兵装ユニットを\n剥がされるとは……	I can’t believe they could dispatch of\nmy guard unit like that.	Не верится, что они так легко\nразделались с моим охранением.	CE_Ceram/D05-03-CE.wav		ok		
+53	D05	CE	D05-05-CE	D05-05-CE	1	5.46	5.4	私はあなた方には興味は無いのです\n放っておいては頂けないのですか？	Listen, I have no business with you.\nCan you not just leave me be?	Послушайте, у меня к вам никаких дел.\nМожет, оставите меня в покое?	CE_Ceram/D05-05-CE.wav		ok		
+54	D05	CE	D05-06-CE	D05-07-CE	1	4.63	4.4	大体、私はマグニ社のやり方が\n大変気に食わないのですよ	You know what? I really don’t like\nhow Magni Corp. handles things.	Знаете что? Мне очень не нравится,\nкак ведёт дела «Магни».	CE_Ceram/D05-07-CE.wav		ok		
+55	D05	CE	D05-07-CE	D05-08-CE	1	3.36	3.5	あなた方はマグニ社が\n何をしでかしているか	Have you heard of the funny business\nyour beloved Magni Corp. is involved in?	Вы слышали о тёмных делишках,\nв которых замешана ваша любимая «Магни»?	CE_Ceram/D05-08-CE.wav		ok		
+56	D05	CE	D05-08-CE	D05-09-CE	1	1.32	1.7	分かっているのですか？	Oh, were you not aware?	Ах, вы не знали?	CE_Ceram/D05-09-CE.wav		ok		
+57	D05	CE	D05-10-CE D06-03-CE	D05-10-CE	2	5.99	4.8	おっと、これは口が滑りました\n今の発言は忘れてください\nうあっ	Oh my, how the mouth slips.\nPlease forget I said anything.\nAugh!	Ох, язык мой — враг мой.\nЗабудьте, что я сказал.\nА-ах!	CE_Ceram/D05-10-CE.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+58	D06	AL	D06-04-AL	D06-01-AL	1	2.45	1.3	よっしゃ！\n一丁上がり！	Got him!\nThat’s the end of that!	Готов!\nНа этом всё!	AL_Alex/D06-01-AL.wav		ok		
+59	D06	MA	D06-05-MA	D06-02-MA	1	2.11	1.6	よかった、ほっとしたわ	Gosh, I’m so relieved.	Ох, какое облегчение.	MA_Margaret/D06-02-MA.wav		ok		
+60	D06	MA	D06-06-MA	D06-03-MA	1	1.93	2.3	こんなところで撃墜されたら	It wouldn’t have been funny to go down here...	Погибнуть здесь было бы совсем не смешно...	MA_Margaret/D06-03-MA.wav		ok		
+61	D06	MA	D06-07-MA	D06-04-MA	1	2.79	3.6	骨を拾ってもらうことすら\n出来なそうだもんね	It’s unlikely anybody could come back\nand clean up the mess we left.	Вряд ли кто-то сумел бы сюда вернуться\nи разгрести то, что мы оставили.	MA_Margaret/D06-04-MA.wav		ok		
+62	D06	MA	D06-08-MA	D06-05-MA	1	3.90	4.7	そういえばあいつ、マグニ社が\n何かしでかすとか言ってたけど	Speaking of which, what he said about\nMagni Corp. being involved in some funny business...	Кстати, о его словах насчёт\nтёмных делишек «Магни»...	MA_Margaret/D06-05-MA.wav		ok		
+63	D06	MA	D06-09-MA	D06-06-MA	1	1.53	1.8	一体なんのことかしら？	Wonder what that was about.	Интересно, что он имел в виду.	MA_Margaret/D06-06-MA.wav		ok		
+64	D06	AL	D06-10-AL	D06-07-AL	1	3.23	4.1	あんな野郎の言うことなんか\n気にする必要ないだろ？	We’re better off not paying any mind\nto anything that guy said.	Лучше вообще не придавать значения\nтому, что говорил этот тип.	AL_Alex/D06-07-AL.wav		ok		
+65	D06	MA	D06-11-MA	D06-08-MA	1	2.68	3.1	そうかもしれないけど\n何か引っかかるわ……	You’re probably right.\nIt still bugs me, though...	Наверное, ты прав.\nИ всё-таки не даёт покоя...	MA_Margaret/D06-08-MA.wav		ok		

@@ -19,7 +19,11 @@ import argparse, csv, json, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lua_table
 
-FMT = re.compile(r'%[-+ #0]*\d*\.?\d*[diouxXeEfgGcsp]')
+# The space flag is deliberately not accepted: it makes ordinary prose look like
+# a format string -- "over 65% of Seventia" reads as "% o", "nearing 70%
+# completion" as "% c" -- and this corpus only ever uses %d, %s, %2d, %02d,
+# %8s and %12.0f, none of which need it.
+FMT = re.compile(r'%[-+#0]*\d*\.?\d*[diouxXeEfgGcsp]')
 
 def pad_like(src, dst):
     lead = src[:len(src) - len(src.lstrip())]

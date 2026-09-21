@@ -1,7 +1,14 @@
 # Environment needed by tools/
 
-Python 3.11 (the machine this was developed on has 3.11.0 at
-`C:\Users\HBoloid\AppData\Local\Programs\Python\Python311\python.exe`).
+Python 3.11, at
+`C:\Users\HBoloid\AppData\Local\Programs\Python\Python311\python.exe`.
+
+**A second Python 3.12 is installed, comes first in PATH, and has none of these
+packages.** Plain `python` from cmd or PowerShell therefore resolves to the
+empty one, and every archive tool dies with `No module named 'Crypto'`. Use
+`py -3.11`, or point `GINGA_PYTHON` at the right executable. `run_review.cmd`
+and `apply_text_to_game.ps1` pick the interpreter themselves, by testing
+whether it can import the packages rather than trusting PATH.
 
 ## Python packages
 

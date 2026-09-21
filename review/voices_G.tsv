@@ -1,0 +1,146 @@
+n	scene	char	keys	cue	lines	sec	expect_sec	ja	en	ru	wav	voiced	status	note	ru_draft
+1	G01	MA	G01-03-MA	G01-01-MA	1	2.01	1.9	機体の制御が奪われてる	Something’s controlling our ship!	Кораблём кто-то управляет!	MA_Margaret/G01-01-MA.wav		ok		
+2	G01	MA	G01-04-MA	G01-02-MA	1	1.99	1.9	だめだわ、通信も効かない	Our communications are down, too.	И связь пропала.	MA_Margaret/G01-02-MA.wav		ok		
+3	G01	MA	G01-06-MA	G01-03-MA	1	0.62	0.4	なに！？	What is this?!	Что это?!	MA_Margaret/G01-03-MA.wav		ok		
+4	G01	AL	G01-07-AL	G01-04-AL	1	1.35	1.8	いったいなんだってんだ？	What’s going on?!	Что происходит?!	AL_Alex/G01-04-AL.wav		ok		
+5	G01	AL	G01-09-AL	G01-05-AL	1	2.42	1.4	くっ、いったいここは……？	What is this place…	Что это за место...	AL_Alex/G01-05-AL.wav		ok		
+6	G01	SP	G01-10-SP	G01-06-SP	1	2.25	2.2	あなたがたを待っていました	I’ve been waiting for your arrival.	Я ждала вашего прибытия.	SP_Specia/G01-06-SP.wav		ok		
+7	G01	MA	G01-11-MA	G01-07-MA	1	2.63	2.9	えっ？？ スペシアがなんで\nこんなところに！？	Huh? Specia, what are you\ndoing in a place like this?	А? Спесия, что ты\nделаешь в таком месте?	MA_Margaret/G01-07-MA.wav		ok		
+8	G01	SP	G01-12-SP	G01-08-SP	1	5.44	5.2	私はマグニ社の幹部ビリジアンによって\nここに隔離されていました	I was quarantined here\nby Viridian, the head of Magni Corp.	Меня изолировал здесь\nВиридиан, глава корпорации «Магни».	SP_Specia/G01-08-SP.wav		ok		
+9	G01	AL	G01-13-AL	G01-09-AL	1	4.17	4.0	どういうことだ？ スペシアは\nセブンティアの監視AIだろ？	What do you mean? You’re a\nsurveillance AI for Seventia, right?	В смысле? Ты же\nнаблюдающий ИИ Севентии?	AL_Alex/G01-09-AL.wav		ok		
+10	G01	AL	G01-14-AL	G01-10-AL	1	5.86	6.3	地球連邦から、セブンティア統治の条件として\nマグニ社の監査を任されてるって言う……	Didn’t the Earth Federation install you\non Seventia to keep an eye on Magni Corp.?	Разве Земная Федерация не поставила тебя\nследить за «Магни»?	AL_Alex/G01-10-AL.wav		ok		
+11	G01	AL	G01-15-AL	G01-11-AL	1	3.36	3.8	現にこのまえも、ニュース映像で\nセントラルシティに……	I saw you on the news earlier,\nin Central City…	Я же видел тебя в новостях,\nв Центральном городе...	AL_Alex/G01-11-AL.wav		ok		
+12	G01	SP	G01-16-SP	G01-12-SP	1	5.05	5.2	ここ半年間、姿を見せていたのは\nビリジアンが配置したダミーです	You’ve been seeing a copy of me for the past six months,\nplaced there by Viridian.	Последние полгода вы видели мою копию,\nкоторую поставил Виридиан.	SP_Specia/G01-12-SP.wav		ok		
+13	G01	MA	G01-17-MA	G01-13-MA	1	3.89	4.1	まって、話が急すぎて分からないわ\nどういうことかしら	Wait, just slow down,\nthis isn’t making any sense.	Погоди, помедленнее,\nя ничего не понимаю.	MA_Margaret/G01-13-MA.wav		ok		
+14	G01	SP	G01-18-SP	G01-14-SP	1	2.32	1.8	順を追ってお話しします	Let me start from the beginning.	Начну с самого начала.	SP_Specia/G01-14-SP.wav		ok		
+15	G01	SP	G01-19-SP G01-20-SP	G01-15-SP	2	8.17	7.4	半年前、ここ惑星セブンティアの重要資源\nであるセプトニウムについて\n新たな事実が判明しました	Six months ago, an unexpected new discovery\nwas made about septonium,\nSeventia’s most valuable resource.	Полгода назад было сделано неожиданное открытие\nо септонии,\nсамом ценном ресурсе Севентии.	SP_Specia/G01-15-SP.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+16	G01	SP	G01-21-SP G01-22-SP G01-23-SP	G01-17-SP	3	17.21	17.1	マグニ社は、セプトニウムエネルギーの星系間伝送を\n最大の目標として、惑星を開発してきましたが\nセプトニウムエネルギーは、星系間を\n伝送するほどの出力を取り出すと\n人体に強い悪影響を及ぼすことが\n判明したのです	Magni Corp. developed the planet to be the system’s\ncentral dissemination point for septonium energy.\nHowever, it was found that sending\nseptonium energy through the system\nwould have devastating effects\non the human body.	Корпорация «Магни» готовила планету как центральный\nузел раздачи энергии септония по системе.\nОднако выяснилось, что передача\nэнергии септония через систему\nразрушительно действует\nна человеческий организм.	SP_Specia/G01-17-SP.wav		склеено	одна запись читает 3 реплики подряд — озвучивать их надо одним файлом	
+17	G01	SP	G01-24-SP G01-25-SP	G01-20-SP	2	9.52	9.5	マグニ社の幹部であり、セプトニウム事業を\n強く押し進めていたビリジアンは\nそれを隠すために、私をここに\n隔離したのです	All of Viridian’s power is based on the septonium industry,\nso he kept aggressively lobbying for it.\nHe concealed the truth\nby isolating me here.	Вся власть Виридиана держится на септонии,\nпоэтому он продолжал настойчиво продавливать проект.\nОн скрыл правду,\nизолировав меня здесь.	SP_Specia/G01-20-SP.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+18	G01	SP	G01-26-SP G01-27-SP	G01-22-SP	2	8.97	8.5	私は、事態を打開し監視の\n使命を全うすべく\nネットワークの脆弱性を突いて\nわずかながら情報を発信しました	I saw it as my mission to keep an eye on the situation,\nand transmitted fragmented\ninformation through loopholes\nin the network.	Я сочла своим долгом следить за происходящим\nи передавала обрывки\nсведений через бреши\nв сети.	SP_Specia/G01-22-SP.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+19	G01	SP	G01-29-SP	G01-24-SP	1	3.61	3.6	それを受け取ったのがあなた方\nということです	You received some of that information,\nwhich brings us here.	Часть этих сведений получили вы,\nчто и привело нас сюда.	SP_Specia/G01-24-SP.wav		ok		
+20	G01	MA	G01-31-MA G01-32-MA	G01-25-MA	2	5.33	5.4	なんてこと\nこれがホントなら、セブンティア\n始まって以来の一大事じゃない！	I-I can’t...\nIf this is true, the whole of Seventia\nhas been one big lie from the start!	Я... я не могу...\nЕсли это правда, вся Севентия\nс самого начала была одной большой ложью!	MA_Margaret/G01-25-MA.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+21	G01	AL	G01-33-AL	G01-26-AL	1	3.61	4.7	俺たちはさながらセブンティアを救う\nヒーローってところか	Just like us, the “heroes”\nwho are saving Seventia.	Как и мы, «герои»,\nкоторые её спасают.	AL_Alex/G01-26-AL.wav		ok		
+22	G01	MA	G01-34-MA	G01-27-MA	1	2.75	3.3	セラムが言っていたのは\nこのことだったのね	This must be what Seram\nwas talking about.	Вот о чём, наверное,\nговорил Серам.	MA_Margaret/G01-27-MA.wav		ok		
+23	G02	SP	G02-03-SP	G02-02-SP	1	2.19	2.3	ビリジアンに探知されました	Viridian has detected your presence.	Виридиан обнаружил ваше присутствие.	SP_Specia/G02-02-SP.wav		ok		
+24	G02	AL	G02-04-AL	G02-03-AL	1	2.15	1.9	まずい、みつかっちまったか！	Oh no, he’s found us!	О нет, он нас нашёл!	AL_Alex/G02-03-AL.wav		ok		
+25	G02	MA	G02-05-MA	G02-04-MA	1	1.16	1.1	どうしましょう？	W-what should we do?	Ч-что нам делать?	MA_Margaret/G02-04-MA.wav		ok		
+26	G02	AL	G02-06-AL	G02-05-AL	1	4.78	4.9	どうするも何も、今セブンティアを\n救えるのは俺たちだけなんだろ？	What we’re supposed to do.\nOnly we can save Seventia, right?	То, что должны.\nКроме нас Севентию спасти некому, верно?	AL_Alex/G02-05-AL.wav		ok		
+27	G02	AL	G02-07-AL	G02-06-AL	1	1.05	1.1	やるしかない！	It’s all or nothing!	Всё или ничего!	AL_Alex/G02-06-AL.wav		ok		
+28	G02	MA	G02-08-MA	G02-07-MA	1	1.87	1.6	そうね、その通りだわ！	You’re right, let’s do it.	Ты прав, действуем.	MA_Margaret/G02-07-MA.wav		ok		
+29	G02	SP	G02-09-SP	G02-08-SP	1	4.61	3.9	私に考えがあります。ひとまず\nここから離れましょう	I have a plan.\nWe must first leave this location.	У меня есть план.\nСначала нужно покинуть это место.	SP_Specia/G02-08-SP.wav		ok		
+30	G02	SP	G02-12-SP	G02-11-SP	1	1.26	0.8	ルートは……	This way.	Сюда.	SP_Specia/G02-11-SP.wav		ok		
+31	G03	NI	G03-03-NI	G03-02-NI	1	2.35	2.6	上層部から退却命令が出ています	We’ve received an order from\nthe top to abort the mission.	Сверху поступил приказ\nпрекратить задание.	NI_Nina/G03-02-NI.wav		ok		
+32	G03	NI	G03-04-NI	G03-03-NI	1	1.41	2.1	ただちに帰還してください	Please return to base at once.	Немедленно возвращайтесь на базу.	NI_Nina/G03-03-NI.wav		ok		
+33	G03	MA	G03-05-MA	G03-04-MA	1	1.55	1.7	ニーナ、ごめんなさい	Nina, I’m sorry,	Нина, прости,	MA_Margaret/G03-04-MA.wav		ok		
+34	G03	MA	G03-06-MA	G03-05-MA	1	2.17	1.9	今回は命令に従えないわ	but this time we’re doing things our way.	но в этот раз мы поступим по-своему.	MA_Margaret/G03-05-MA.wav		ok		
+35	G03	NI	G03-07-NI	G03-06-NI	1	2.06	2.6	マーガレット、どういうことですか	Margaret, what are you saying?	Маргарет, что ты такое говоришь?	NI_Nina/G03-06-NI.wav		ok		
+36	G03	MA	G03-08-MA	G03-07-MA	1	1.89	1.8	セブンティアの一大事よ	Seventia is in danger.	Севентия в опасности.	MA_Margaret/G03-07-MA.wav		ok		
+37	G03	MA	G03-09-MA	G03-08-MA	1	4.20	5.4	いまさっき、ビリジアンに捕らわれていた\n本物のスペシアを確保したの	We’ve secured the real Specia\nwho was taken by Viridian.	Мы нашли настоящую Спешу,\nкоторую забрал Виридиан.	MA_Margaret/G03-08-MA.wav		ok		
+38	G03	NI	G03-10-NI	G03-09-NI	1	2.98	3.1	本物のスペシア？\nいったい何のことですか？	“The real Specia”?\nWhat do you mean?	«Настоящую Спешу»?\nВ каком смысле?	NI_Nina/G03-09-NI.wav		ok		
+39	G03	BR	G03-11-BR	G03-10-BR	1	3.82	3.4	マーガレット、いま、\n本物のスペシアといったな？	Margaret, you did just say\n“the real Specia”, right?	Маргарет, ты сейчас сказала\n«настоящая Спесия», верно?	BR_Brown/G03-10-BR.wav		ok		
+40	G03	MA	G03-12-MA	G03-11-MA	1	1.20	1.1	ブラウン隊長！	Captain Brown!	Капитан Браун!	MA_Margaret/G03-11-MA.wav		ok		
+41	G03	BR	G03-13-BR	G03-12-BR	1	2.96	3.6	私も独自にビリジアンのことを\n追っていたのだ	I, too, was going after Viridian... in private.	Я тоже шёл по следу Виридиана... частным порядком.	BR_Brown/G03-12-BR.wav		ok		
+42	G03	BR	G03-14-BR	G03-13-BR	1	2.50	2.1	しかし、これで裏が取れたな	But now with this, it’s all out.	Но теперь всё вскрылось.	BR_Brown/G03-13-BR.wav		ok		
+43	G03	NI	G03-15-NI	G03-14-NI	1	3.52	2.6	隊長、上層部の部隊が\nこちらに……きゃっ	Captain, the upper division\ntroops are—Ahhh!	Капитан, бойцы из верхнего\nотдела — а-а!	NI_Nina/G03-14-NI.wav		ok		
+44	G03	BR	G03-16-BR	G03-15-BR	1	3.13	2.2	しまった、ここにも\nやつの手が……	Darn it!\nViridian’s got us...	Проклятье!\nВиридиан нас достал...	BR_Brown/G03-15-BR.wav		ok		
+45	G03	MA	G03-17-MA	G03-16-MA	1	2.16	1.4	隊長！ブラウン隊長！！	Captain Brown! Captain!!	Капитан Браун! Капитан!!	MA_Margaret/G03-16-MA.wav		ok		
+46	G03	VI	G03-18-VI	G03-17-VI	1	3.43	2.7	ブラウンめ、まだ\nかぎ回っていたのか	Still sneaking around,\nare we, Brown?	Всё крадёшься за спиной,\nБраун?	VI_Viridian/G03-17-VI.wav		ok		
+47	G03	VI	G03-19-VI	G03-18-VI	1	2.74	3.1	だが、すこし足を\n突っ込みすぎたようだな	It seems you’ve stuck your\nneck out a little too far this time.	Кажется, в этот раз ты\nзашёл слишком далеко.	VI_Viridian/G03-18-VI.wav		ok		
+48	G03	MA	G03-20-MA	G03-19-MA	1	1.93	2.1	ブラウン隊長をどうしたの？！	What have you done to him?!	Что вы с ним сделали?!	MA_Margaret/G03-19-MA.wav		ok		
+49	G03	VI	G03-21-VI	G03-20-VI	1	3.89	2.9	なに、邪魔者には\nご退場願っただけだよ	I got rid of the annoyance,\nno need to concern yourself.	Избавился от помехи,\nне стоит беспокоиться.	VI_Viridian/G03-20-VI.wav		ok		
+50	G03	VI	G03-22-VI	G03-21-VI	1	3.71	3.9	そもそも雇い主に逆らうとは\nどういうつもりかね？	Just what was he thinking,\nbetraying his employer?	О чём он вообще думал,\nпредавая работодателя?	VI_Viridian/G03-21-VI.wav		ok		
+51	G03	AL	G03-23-AL	G03-22-AL	1	1.66	1.6	どうもこうもあるか！	You’ve crossed the line!	Ты перешёл черту!	AL_Alex/G03-22-AL.wav		ok		
+52	G03	VI	G03-24-VI	G03-23-VI	1	2.46	2.5	そういうことならば致し方ない	He left me no choice.	Он не оставил мне выбора.	VI_Viridian/G03-23-VI.wav		ok		
+53	G03	AL	G03-25-AL	G03-24-AL	1	1.16	0.8	なんだって？	What did you say?!	Что ты сказал?!	AL_Alex/G03-24-AL.wav		ok		
+54	G03	VI	G03-26-VI	G03-25-VI	1	4.56	3.8	ここは私のテリトリーだ\n君らには何も出来んよ	This is my territory.\nYou’re out of your league.	Это моя территория.\nВы здесь не по рангу.	VI_Viridian/G03-25-VI.wav		ok		
+55	G03	VI	G03-27-VI	G03-26-VI	1	1.57	1.8	せいぜい頑張りたまえ	Let’s see what you can do.	Посмотрим, на что вы способны.	VI_Viridian/G03-26-VI.wav		ok		
+56	G04	MA	G04-01-MA	G04-01-MA	1	2.63	3.7	軌道エレベーターが接近\nターゲット反応あり！	The orbital elevator is approaching.\nA defense mechanism!	Впереди орбитальный лифт.\nЗащитная система!	MA_Margaret/G04-01-MA.wav		ok		
+57	G04	MA	G04-02-MA	G04-02-MA	1	1.07	1.1	武装してるわ	It’s heavily armed.	Тяжело вооружена.	MA_Margaret/G04-02-MA.wav		ok		
+58	G04	AL	G04-03-AL	G04-03-AL	1	3.36	2.6	くっ、ここはヤツのかごの中って事か	Damn it, we’re sitting ducks out here.	Чёрт, мы тут как на ладони.	AL_Alex/G04-03-AL.wav		ok		
+59	G04	SP	G04-04-SP	G04-04-SP	1	3.35	3.7	どうにかここを抜けて\n軌道上まで出てください	Please find a path to exit\nthe elevator and break orbit.	Найдите выход из лифта\nи покиньте орбиту.	SP_Specia/G04-04-SP.wav		ok		
+60	G04	AL	G04-05-AL	G04-05-AL	1	2.40	3.2	そこまで行けたら\n何とかなるんだろうな？	We’ll have a better chance\nif we get out there?	Снаружи у нас будет\nбольше шансов?	AL_Alex/G04-05-AL.wav		ok		
+61	G04	SP	G04-06-SP	G04-06-SP	1	2.12	2.2	考えがあると言ったはずです	I said I had a plan.	Я сказала, что у меня есть план.	SP_Specia/G04-06-SP.wav		ok		
+62	G04	MA	G04-07-MA	G04-07-MA	1	1.39	1.8	スペシアを信じましょう	Let’s trust Specia on this.	Доверимся Спеше.	MA_Margaret/G04-07-MA.wav		ok		
+63	G04	MA	G04-08-MA	G04-08-MA	1	2.71	3.3	とにかく今は\nここを抜けることに集中して	First things first, let’s\nmake our way out of here.	Для начала\nвыберемся отсюда.	MA_Margaret/G04-08-MA.wav		ok		
+64	G04	AL	G04-09-AL	G04-09-AL	1	0.82	0.4	了解！	Got it!	Понял!	AL_Alex/G04-09-AL.wav		ok		
+65	G05	MA	G05-01-MA	G05-01-MA	1	1.68	2.3	エレベーターの武装を撃破！	Orbital elevator weaponry is down!	Вооружение орбитального лифта уничтожено!	MA_Margaret/G05-01-MA.wav		ok		
+66	G05	AL	G05-02-AL	G05-02-AL	1	0.85	0.4	よっしゃ！	Woo hoo!	Ура!	AL_Alex/G05-02-AL.wav		ok		
+67	G06	MA	G06-01-MA	G05-03-MA	1	2.05	2.3	まだまだ追っ手が迫ってきてる	We still have some pursuers.	За нами ещё есть погоня.	MA_Margaret/G05-03-MA.wav		ok		
+68	G06	AL	G06-02-AL	G05-04-AL	1	2.00	1.9	こりゃまた手厚い歓迎だな	What a nice welcome party.	Какая тёплая встреча.	AL_Alex/G05-04-AL.wav		ok		
+69	G06	MA	G06-03-MA	G05-05-MA	1	1.39	1.5	頑張って切り抜けて！	Cut through them!	Прорывайся!	MA_Margaret/G05-05-MA.wav		ok		
+70	G06	AL	G06-04-AL	G05-06-AL	1	1.33	1.0	やってやるぜ	Here goes nothing!	Была не была!	AL_Alex/G05-06-AL.wav		ok		
+71	G07	MA	G07-02-MA	G06-01-MA	1	2.59	4.2	ふたたび軌道エレベーターから\nターゲット反応あり！	Another defensive mechanism\nis approaching!	Приближается ещё одна\nзащитная система!	MA_Margaret/G06-01-MA.wav		ok		
+72	G07	AL	G07-03-AL	G06-03-AL	1	1.91	1.8	また武装エレベータか	Another armed elevator.	Ещё один вооружённый лифт.	AL_Alex/G06-03-AL.wav		ok		
+73	G07	AL	G07-04-AL	G06-04-AL	1	2.68	3.2	こんなもんがあるなんて\n聞いたことねぇぞ	I’ve never even\nheard of things like this!	Я о таком даже\nне слышал!	AL_Alex/G06-04-AL.wav		ok		
+74	G08	MA	G08-02-MA	G06-06-MA	1	1.75	1.9	押しつぶされるわ、よけて！	We’ll be crushed, watch out!	Нас раздавит, осторожно!	MA_Margaret/G06-06-MA.wav		ok		
+75	G08	AL	G08-03-AL	G06-07-AL	1	1.37	1.0	うぉっとっとっと	Whoaaa!	А-а-а!	AL_Alex/G06-07-AL.wav		ok		
+76	G08	AL	G08-04-AL	G06-08-AL	1	1.47	1.5	どうなってんだこりゃ	What now?	Что теперь?	AL_Alex/G06-08-AL.wav		ok		
+77	G08	AL	G08-05-AL	G06-09-AL	1	2.31	2.1	避けるったって限度があるぞ	I can’t keep up with all this.	Я за всем этим не успеваю.	AL_Alex/G06-09-AL.wav		ok		
+78	G08	MA	G08-06-MA	G06-10-MA	1	2.21	2.1	集中して避けるしか無いわ	Just focus on evading!	Просто уворачивайся!	MA_Margaret/G06-10-MA.wav		ok		
+79	G08	AL	G08-07-AL	G06-11-AL	1	1.87	1.3	気安く言うなって！	Easy for you to say!	Легко тебе говорить!	AL_Alex/G06-11-AL.wav		ok		
+80	G08	MA	G08-08-MA	G06-12-MA	1	1.64	1.1	ほら、集中！集中！	I said focus!	Я сказала — сосредоточься!	MA_Margaret/G06-12-MA.wav		ok		
+81	G08	AL	G08-09-AL	G06-13-AL	1	1.75	0.9	うわわわわ	Ohhh maaan...	Ну во-от...	AL_Alex/G06-13-AL.wav		ok		
+82	G09	AL	G09-01-AL	G07-01-AL	1	1.08	0.7	よし、突破！	Alright, got it!	Так, порядок!	AL_Alex/G07-01-AL.wav		ok		
+83	G09	AL	G09-02-AL	G07-02-AL	1	1.50	1.2	ひやひやしたぜ	That was a close one.	Чуть не попались.	AL_Alex/G07-02-AL.wav		ok		
+84	G10	MA	G10-01-MA	G07-03-MA	1	2.32	2.8	だいぶ上空まで来たわ、あとすこしよ	We’ve flown up quite a bit, we’re almost there.	Мы поднялись довольно высоко, почти на месте.	MA_Margaret/G07-03-MA.wav		ok		
+85	G10	AL	G10-02-AL	G07-04-AL	1	2.29	1.7	くぅー、まだまだくるぜ	They’re not letting up!	Они не отстают!	AL_Alex/G07-04-AL.wav		ok		
+86	G10	AL	G10-03-AL	G07-05-AL	1	2.19	2.1	ほんとに突破できるのかよ	Can we really break orbit?	Мы правда сможем выйти на орбиту?	AL_Alex/G07-05-AL.wav		ok		
+87	G10	MA	G10-04-MA	G07-06-MA	1	2.25	2.3	ちょっと、弱気になってどうするの	Don’t get soft on me!	Не раскисай!	MA_Margaret/G07-06-MA.wav		ok		
+88	G10	MA	G10-05-MA	G07-07-MA	1	1.66	1.8	なんとしても進むのよ	We just have to keep going.	Нам просто надо идти дальше.	MA_Margaret/G07-07-MA.wav		ok		
+89	G10	AL	G10-06-AL	G07-08-AL	1	1.53	1.1	わかってるって！！	I know, I know!	Знаю, знаю!	AL_Alex/G07-08-AL.wav		ok		
+90	G11	AL	G11-01-AL	G08-01-AL	1	4.88	3.8	ふう、なんとかなったぜ\nこのまま宇宙まで抜けるぞ！	Whew, alright. At this rate\nwe’ll make it out to space!	Уф, порядок. Такими темпами\nмы выйдем в космос!	AL_Alex/G08-01-AL.wav		ok		
+91	G11	MA	G11-02-MA	G08-02-MA	1	2.29	2.0	まって、後ろから何か来るわ！！	Wait, something’s coming from behind!	Стой, что-то заходит сзади!	MA_Margaret/G08-02-MA.wav		ok		
+92	G12	NA	G12-04-NA	G09-02-NA	1	1.08	1.3	やっと追いついた	I’ve finally caught up to you.	Наконец-то я вас догнала.	NA_Natsuki/G09-02-NA.wav		ok		
+93	G12	NA	G12-05-NA	G09-03-NA	1	1.58	1.8	ハウンド1、止まりなさい	Hound 1, halt your trajectory immediately.	«Хаунд 1», немедленно прекратите движение.	NA_Natsuki/G09-03-NA.wav		ok		
+94	G12	NA	G12-06-NA	G09-05-NA	1	2.17	2.5	これは重大な服務規定違反です	You are committing a serious violation of your duty.	Вы грубо нарушаете устав.	NA_Natsuki/G09-05-NA.wav		ok		
+95	G12	MA	G12-07-MA	G09-06-MA	1	0.95	0.5	ナツキ？！	Natsuki?!	Нацуки?!	MA_Margaret/G09-06-MA.wav		ok		
+96	G12	AL	G12-08-AL	G09-07-AL	1	0.95	0.9	知り合いか？	You know her?	Ты её знаешь?	AL_Alex/G09-07-AL.wav		ok		
+97	G12	MA	G12-09-MA	G09-08-MA	1	2.34	1.9	ええ、研修生時代の同期よ	Yeah, we were in training together.	Да, мы вместе учились.	MA_Margaret/G09-08-MA.wav		ok		
+98	G12	NA	G12-10-NA	G09-09-NA	1	2.72	3.3	マーガレット、いったいどうしてこんな事を？	Margaret, why are you doing this?	Маргарет, зачем ты это делаешь?	NA_Natsuki/G09-09-NA.wav		ok		
+99	G12	MA	G12-11-MA	G09-10-MA	1	3.59	4.7	ビリジアンのせいで、セブンティアの人々が\n犠牲になってしまう	Viridian’s going to sacrifice\neveryone on Seventia!	Виридиан принесёт в жертву\nвсю Севентию!	MA_Margaret/G09-10-MA.wav		ok		
+100	G12	MA	G12-12-MA	G09-11-MA	1	2.10	2.8	私たちはそれを止めなきゃ行けないの！	It’s up to us to stop him!	Остановить его можем только мы!	MA_Margaret/G09-11-MA.wav		ok		
+101	G12	NA	G12-13-NA	G09-12-NA	1	2.27	2.5	にわかには信じがたい話ですね	That story is a little hard to believe.	В такое трудно поверить.	NA_Natsuki/G09-12-NA.wav		ok		
+102	G12	MA	G12-14-MA	G09-13-MA	1	2.57	2.6	ナツキ、お願いだからここを通して	Natsuki, please, just let us pass.	Нацуки, прошу, просто пропусти нас.	MA_Margaret/G09-13-MA.wav		ok		
+103	G12	NA	G12-15-NA	G09-14-NA	1	4.08	4.4	理由はなんであれ、命令違反は命令違反です\n見逃せません	Whatever the reason, you are violating the law.\nI can’t allow it.	Какой бы ни была причина, вы нарушаете закон.\nЯ не могу этого допустить.	NA_Natsuki/G09-14-NA.wav		ok		
+104	G12	MA	G12-16-MA	G09-15-MA	1	1.21	1.2	どうしてもだめ？	You won’t reconsider?	Ты не передумаешь?	MA_Margaret/G09-15-MA.wav		ok		
+105	G12	NA	G12-17-NA	G09-16-NA	1	1.75	2.0	だめです、止まってください	No. Stop now.	Нет. Остановитесь.	NA_Natsuki/G09-16-NA.wav		ok		
+106	G12	AL	G12-18-AL	G09-18-AL	1	1.80	1.3	くっ、引き離せない	Agh, we have to break away.	Ох, надо прорываться.	AL_Alex/G09-18-AL.wav		ok		
+107	G12	MA	G12-19-MA	G09-19-MA	1	1.93	2.1	一戦交えるしか無さそうね	We might have to use force.	Возможно, придётся применить силу.	MA_Margaret/G09-19-MA.wav		ok		
+108	G12	AL	G12-20-AL	G09-20-AL	1	0.85	0.7	いいのか？	You okay with that?	Ты не против?	AL_Alex/G09-20-AL.wav		ok		
+109	G12	MA	G12-21-MA	G09-21-MA	1	1.83	1.6	この際しかたないわ	We’re out of options.	У нас нет выбора.	MA_Margaret/G09-21-MA.wav		ok		
+110	G12	AL	G12-22-AL	G09-22-AL	1	2.29	1.9	この状況じゃ、反撃できねぇぞ	I can’t fight back like this!	Так я не смогу отвечать!	AL_Alex/G09-22-AL.wav		ok		
+111	G12	MA	G12-23-MA	G09-23-MA	1	4.21	6.0	ナパーム弾をうまく避ければ、相手に\nダメージを与えられるんじゃないかしら	If we maneuver around the napalm bombs,\nwe might have a chance.	Если обойти напалмовые бомбы,\nшанс есть.	MA_Margaret/G09-23-MA.wav		ok		
+112	G12	AL	G12-24-AL	G09-24-AL	1	3.11	3.7	相手の弾をそっくりそのまま\n返してやるって事か	You mean like sending her own\nbombs right back to her?	В смысле отправить её же\nбомбы обратно?	AL_Alex/G09-24-AL.wav		ok		
+113	G12	MA	G12-25-MA	G09-25-MA	1	0.82	0.5	そうよ	Exactly.	Именно.	MA_Margaret/G09-25-MA.wav		ok		
+114	G12	AL	G12-26-AL	G09-26-AL	1	2.11	1.3	よし、やってやるぜ	Gotcha, I’ll give it a shot!	Понял, попробую!	AL_Alex/G09-26-AL.wav		ok		
+115	G13	MA	G13-01-MA	G10-01-MA	1	4.30	4.1	ナツキ、もう一度言うわ\nどうしても分かってくれないの？	Natsuki, I’ll say it again.\nPlease, please reconsider.	Нацуки, повторю ещё раз.\nПрошу, передумай.	MA_Margaret/G10-01-MA.wav		ok		
+116	G13	NA	G13-02-NA	G10-02-NA	1	1.84	2.1	残念ですが見過ごせません	Sorry, but I can’t let this go.	Прости, но я не могу это пропустить.	NA_Natsuki/G10-02-NA.wav		ok		
+117	G13	MA	G13-03-MA	G10-03-MA	1	1.84	1.8	あいかわらず堅いのね	I see you’re still just as strict.	Вижу, ты всё такая же принципиальная.	MA_Margaret/G10-03-MA.wav		ok		
+118	G13	NA	G13-04-NA	G10-04-NA	1	2.17	2.3	止まらないのなら、強行します	If you won’t stop, I will make you.	Если не остановитесь, я вас остановлю.	NA_Natsuki/G10-04-NA.wav		ok		
+119	G13	AL	G13-06-AL	G10-06-AL	1	2.46	1.5	うぉっ、なんて攻撃だよ	How is her ship so strong?	Почему её машина такая крепкая?	AL_Alex/G10-06-AL.wav		ok		
+120	G13	MA	G13-07-MA	G10-07-MA	1	5.90	6.3	さすがガルムね、捕獲用の機体とはいっても\n軍用に転用されるだけの性能はあるわ	Just what you’d expect from a Golem... they’re capture ships\nthat are often used for military purposes, too.	Ничего удивительного для «Голема»... это машины захвата,\nих часто используют и военные.	MA_Margaret/G10-07-MA.wav		ok		
+121	G13	MA	G13-08-MA	G10-08-MA	1	2.58	2.8	ナツキも昔よりだいぶ腕を上げてる	Natsuki, your skills have really improved.	Нацуки, ты сильно выросла как пилот.	MA_Margaret/G10-08-MA.wav		ok		
+122	G13	MA	G13-09-MA	G10-09-MA	1	2.81	3.4	アレックス、何とか持ちこたえて\n反撃するのよ！	Just keep holding on, Alex!\nKeep attacking!	Держись, Алекс!\nПродолжай атаковать!	MA_Margaret/G10-09-MA.wav		ok		
+123	G13	AL	G13-10-AL	G10-10-AL	1	3.57	2.5	わかってる！！\n今やってるところっ、だっ！	I know! I was just about to\nmake my opening!	Знаю! Как раз собирался\nнайти брешь!	AL_Alex/G10-10-AL.wav		ok		
+124	G14	NA	G14-01-NA	G11-01-NA	1	1.42	1.2	もうこれ以上は……	This is enough...	Довольно...	NA_Natsuki/G11-01-NA.wav		ok		
+125	G14	NA	G14-02-NA	G11-02-NA	1	2.07	2.4	マーガレット、止まってください	Margaret, I can’t let this go on.	Маргарет, я не могу это позволить.	NA_Natsuki/G11-02-NA.wav		ok		
+126	G14	MA	G14-03-MA	G11-03-MA	1	2.02	2.1	止まれないわ、そこを通して	We can’t stop now. Let us through!	Мы не можем остановиться. Пропусти нас!	MA_Margaret/G11-03-MA.wav		ok		
+127	G14	NA	G14-04-NA	G11-04-NA	1	1.46	1.8	無理矢理でも、止めます	I will stop you by any means.	Я остановлю вас любой ценой.	NA_Natsuki/G11-04-NA.wav		ok		
+128	G14	AL	G14-06-AL	G11-06-AL	1	2.71	3.0	ますます攻撃が激しくなって来やがった	She’s really putting the pressure on now!	Она и правда давит!	AL_Alex/G11-06-AL.wav		ok		
+129	G14	MA	G14-07-MA	G11-07-MA	1	0.70	0.3	きゃっ！	Eeek!	Ай!	MA_Margaret/G11-07-MA.wav		ok		
+130	G14	MA	G14-08-MA	G11-08-MA	1	2.70	3.2	どうしてこんな戦い、しなきゃならないのよ！	Why do we even have to fight her like this!	Ну почему мы вообще должны с ней драться!	MA_Margaret/G11-08-MA.wav		ok		
+131	G14	AL	G14-09-AL	G11-09-AL	1	3.23	3.1	くうっ、なんでもいいから\nここを越えるぞ！	Enough already,\nwe’re moving past!	Хватит уже,\nмы идём дальше!	AL_Alex/G11-09-AL.wav		ok		
+132	G14	MA	G14-11-MA	G11-11-MA	1	1.67	1.2	あともう一息よ	Just a little more.	Ещё немного.	MA_Margaret/G11-11-MA.wav		ok		
+133	G14	AL	G14-12-AL	G11-12-AL	1	1.64	1.1	うりゃぁーーー	Nnghhh!	Н-н-ну!	AL_Alex/G11-12-AL.wav		ok		
+134	G15	NA	G15-01-NA	G12-01-NA	1	2.21	1.1	っ……、マーガレット……	Ngh... Margaret...	Кх... Маргарет...	NA_Natsuki/G12-01-NA.wav		ok		
+135	G15	AL	G15-03-AL	G12-02-AL	1	2.66	2.9	よっしゃ！\n軌道エレベーターを抜けたぞ！	Yeahhh!\nWe made it out of the orbital elevator!	Есть!\nМы вырвались из орбитального лифта!	AL_Alex/G12-02-AL.wav		ok		
+136	G15	MA	G15-04-MA	G12-03-MA	1	1.30	1.2	ごめんね、ナツキ	Natsuki, I’m sorry...	Нацуки, прости...	MA_Margaret/G12-03-MA.wav		ok		
+137	G15	MA	G15-05-MA	G12-04-MA	1	2.88	3.4	いまはセブンティアの運命が\nかかっているのよ……	The fate of Seventia is riding on us...	На нас держится судьба Севентии...	MA_Margaret/G12-04-MA.wav		ok		
+138	G15	SP	G15-06-SP	G12-05-SP	1	3.66	3.9	無事、軌道エレベーターを\n抜けられたようですね	You have cleared\nthe orbital elevator intact.	Вы прошли\nорбитальный лифт без потерь.	SP_Specia/G12-05-SP.wav		ok		
+139	G15	SP	G15-07-SP	G12-06-SP	1	3.00	3.4	このまま目標ポイントまで\n向かってください	Please head towards the checkpoint.	Проследуйте к контрольной точке.	SP_Specia/G12-06-SP.wav		ok		
+140	G15	AL	G15-08-AL	G12-07-AL	1	1.28	1.6	そこに何があるんだ？	What’s at this checkpoint?	А что на этой контрольной точке?	AL_Alex/G12-07-AL.wav		ok		
+141	G15	SP	G15-09-SP	G12-08-SP	1	1.69	1.4	行けば分かります	You will know when you arrive.	Узнаете, когда прибудете.	SP_Specia/G12-08-SP.wav		ok		
+142	G15	MA	G15-10-MA	G12-09-MA	1	1.57	1.6	従うしかなさそうね	I guess all we can do is obey.	Похоже, остаётся только подчиниться.	MA_Margaret/G12-09-MA.wav		ok		
+143	G15	AL	G15-11-AL	G12-10-AL	1	2.58	2.8	しっかし\n派手にぶちかましちまったな	We really did a number back there.	Мы там дел натворили.	AL_Alex/G12-10-AL.wav		ok		
+144	G15	MA	G15-12-MA	G12-11-MA	1	0.74	0.5	そうね	Yeah...	Да...	MA_Margaret/G12-11-MA.wav		ok		
+145	G15	MA	G15-13-MA	G12-12-MA	1	4.05	3.4	これじゃすっかり\nマグニ社とMSSのお尋ね者だわ	I guess we’re wanted fugitives\nof Magni Corp. and MSS now.	Похоже, теперь мы в розыске\nу «Магни» и у MSS.	MA_Margaret/G12-12-MA.wav		ok		

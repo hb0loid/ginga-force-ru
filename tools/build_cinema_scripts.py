@@ -1,0 +1,146 @@
+"""Build translated cinema Lua files from immutable originals and reviewed rows."""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / 'source_text/files'
+OUT = ROOT / 'build/cinema_scripts'
+sys.path.insert(0, str(ROOT / 'tools'))
+import tsvfile
+
+ADD = re.compile(r'(addString\([^,\n]+,\s*)(?:\[\[(.*?)\]\]|"((?:\\.|[^"])*)")', re.S)
+OPENING = re.compile(
+    r'(cinema_sequence_item\.FontName\s*=\s*_T\(\[\[(J4Opening(?:Role|Body))\]\]\)'
+    r'\s*\r?\n\s*cinema_sequence_item\.Name\s*=\s*_T\(\[\[)(.*?)(\]\]\))', re.S)
+MULTILINE_ADD = re.compile(
+    r'^(?P<indent>[ \t]*)(?P<manual>manual_item\s*=\s*)?'
+    r'addString\((?P<step>[^,\r\n]+),\s*\[\['
+    r'(?P<text>(?:(?!\]\]).)*\n(?:(?!\]\]).)*)\]\]\)', re.M | re.S)
+
+
+def reviewed():
+    return {r['key']: ((r.get('final') or '').strip() or r['ru'])
+            for r in tsvfile.read(ROOT / 'review/all.tsv') if r.get('key', '').startswith('cinema.')}
+
+
+def read(path):
+    raw = path.read_bytes()
+    bom = raw.startswith(b'\xef\xbb\xbf')
+    return (raw[3:] if bom else raw).decode('utf-8'), bom
+
+
+def write(path, text, bom):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = text.encode('utf-8')
+    path.write_bytes((b'\xef\xbb\xbf' if bom else b'') + data)
+
+
+def build_opening(rows):
+    src = SOURCE / 'J4Opening/Scripts/J4/Cinema/J4Opening_en-US.lua'
+    dst = OUT / 'J4Opening/Scripts/J4/Cinema' / src.name
+    text, bom = read(src)
+    index = 0
+
+    def replace(match):
+        nonlocal index
+        index += 1
+        key = 'cinema.intro.J4Opening.%03d' % index
+        value = rows.get(key, match.group(3))
+        prefix = match.group(1).replace('[[' + match.group(2) + ']]', '[[J4ShopPrice]]')
+        return prefix + value + match.group(4)
+
+    text = OPENING.sub(replace, text)
+    write(dst, text, bom)
+    print('J4Opening: %d reviewed text command(s)' % index)
+
+
+def replace_add_strings(text, key_prefix, rows):
+    index = 0
+
+    def replace(match):
+        nonlocal index
+        index += 1
+        old = match.group(2) if match.group(2) is not None else match.group(3)
+        value = rows.get('%s.%03d' % (key_prefix, index), old)
+        if match.group(2) is not None:
+            # The browser stores line breaks as the two characters ``\n`` so
+            # the tab-separated table remains one physical line per record.
+            # Lua long strings can safely contain the real newline the game
+            # renderer expects.
+            return match.group(1) + '[[' + value.replace('\\n', '\n') + ']]'
+        return match.group(1) + '"' + value.replace('"', '\\"') + '"'
+
+    return ADD.sub(replace, text), index
+
+
+def expand_monologue_line_breaks(text):
+    """Turn visual line breaks into separate scrolling text commands."""
+    expanded = 0
+
+    def replace(match):
+        nonlocal expanded
+        parts = [part.strip() for part in match.group('text').splitlines() if part.strip()]
+        if len(parts) < 2:
+            return match.group(0)
+        expanded += len(parts) - 1
+        indent = match.group('indent')
+        step = match.group('step').strip()
+        if not match.group('manual'):
+            return '\n'.join('%saddString(%s, [[%s]])' % (indent, step, part)
+                             for part in parts)
+
+        lines = []
+        for part in parts[:-1]:
+            lines.extend([
+                '%smanual_item = addString(%s, [[%s]])' % (indent, step, part),
+                '%smanual_item.PosRatio = fix_pos_ratio' % indent,
+                '%smanual_item.CustomDurationSec = ITEM_DURATION_IN_SEC * (fix_pos_ratio + fix_duration_ratio)' % indent,
+                '%sfix_pos_ratio = fix_pos_ratio - (%s / ITEM_DURATION_IN_SEC)' % (indent, step),
+                '',
+            ])
+        lines.append('%smanual_item = addString(%s, [[%s]])' % (indent, step, parts[-1]))
+        return '\n'.join(lines)
+
+    return MULTILINE_ADD.sub(replace, text), expanded
+
+
+def build_credits(rows):
+    src = SOURCE / 'J4Credits/Scripts/J4/Cinema'
+    dst = OUT / 'J4Credits/Scripts/J4/Cinema'
+    total = 0
+    made = 0
+    for path in sorted(src.glob('*_en-US.lua')):
+        text, bom = read(path)
+        stem = path.name.removesuffix('_en-US.lua')
+        text, count = replace_add_strings(text, 'cinema.outro.' + stem, rows)
+        text = text.replace('"J4EndingCreditsRole"', '"J4EndingCreditsBody"')
+        write(dst / path.name, text, bom)
+        made += 1
+        total += count
+    print('J4Credits: %d script(s), %d reviewed string(s)' % (made, total))
+
+
+def build_monologue(rows):
+    dst = OUT / 'J4EndingMonologue/Scripts/J4/Cinema'
+    made = 0
+    total = 0
+    for difficulty in ('Easy', 'Normal', 'Hard'):
+        name = 'J4EndingMonologue_%s_en-US.lua' % difficulty
+        path = ROOT / 'translations/ru' / name
+        text, bom = read(path)
+        text, count = replace_add_strings(text, 'cinema.epilogue.' + difficulty.lower(), rows)
+        text, expanded = expand_monologue_line_breaks(text)
+        write(dst / name, text, bom)
+        made += 1
+        total += count
+        if expanded:
+            print('  %s: %d visual line break(s)' % (name, expanded))
+    print('J4EndingMonologue: %d script(s), %d reviewed string(s)' % (made, total))
+
+
+if __name__ == '__main__':
+    values = reviewed()
+    build_opening(values)
+    build_credits(values)
+    build_monologue(values)

@@ -55,7 +55,9 @@
   <fieldset>
     <legend>Файлы</legend>
     <div class="row">
-      <label class="btn">Папка atlases<input type="file" id="fdir" webkitdirectory directory multiple hidden></label>
+      <button id="dirBtn">Папка fonts</button>
+      <button id="dirRestore" style="display:none">Продолжить с прошлой папкой</button>
+      <input type="file" id="fdir" webkitdirectory directory multiple hidden>
       <select id="fontPick" style="flex:1; min-width:120px; background:#0c1016; color:#e2e8f2;
               border:1px solid #2b3648; border-radius:4px; padding:4px; font:inherit">
         <option value="">— шрифт —</option>
@@ -66,17 +68,20 @@
       ваша сохранённая работа: они откроются вместе с вашими буквами.
     </div>
     <div class="row" style="margin-top:5px">
-      <label class="btn">Атлас PNG<input type="file" id="fimg" accept="image/*" hidden></label>
-      <label class="btn">Таблица JSON<input type="file" id="fjson" accept=".json" hidden></label>
-    </div>
-    <div class="row" style="margin-top:5px">
-      <label class="btn">Открыть проект<input type="file" id="fproj" accept=".json" hidden></label>
+      <button id="openProj">Открыть проект…</button>
       <button class="primary" id="save">Сохранить проект</button>
+      <input type="file" id="fproj" accept=".json" hidden>
     </div>
-    <div class="row" style="margin-top:5px">
+    <div class="hint" id="saveTarget" style="margin-top:4px">сохранение пишет поверх того же файла</div>
+    <div class="row" style="margin-top:6px">
+      <button id="expPng">Экспорт PNG</button>
+      <label class="btn">Импорт PNG<input type="file" id="fimg" accept="image/*" hidden></label>
+    </div>
+    <div class="hint" style="margin-top:4px">Экспорт отдаёт атлас как есть — рисуйте в нём. Импорт подменяет картинку,
+      разметка остаётся; размер должен совпадать.</div>
+    <div class="row" style="margin-top:6px">
       <button id="clearAuto">Забыть автосохранение</button>
     </div>
-    <div class="hint" style="margin-top:5px">Файл проекта — единственное, что нужно для сборки: в нём и разметка, и атлас.</div>
     <div class="hint" id="autosaveNote" style="margin-top:5px">автосохранение ждёт первых правок</div>
   </fieldset>
 
@@ -89,6 +94,17 @@
     <div class="row" style="margin-top:6px">
       <button id="rowMode">Режим: одна буква</button>
       <label class="hint">зазор <input type="number" id="minGap" value="3" min="1" max="30" style="width:52px"></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button id="guideSet">Линия ряда</button>
+      <input type="number" id="guideVal" style="width:70px" placeholder="нет">
+      <button id="guideClear">убрать</button>
+    </div>
+    <div class="hint" id="guideNote" style="margin-top:4px">
+      <b>Shift + клик</b> по атласу — поставить линию туда, куда ткнули.
+      Кнопка ставит её по базовой линии выделенной буквы. Дальше линию можно
+      таскать мышью, а новые буквы встают на неё сами — хвосты Д Ц Щ р у ф
+      уйдут ниже без ручной правки <b>top</b>.
     </div>
   </fieldset>
 
@@ -110,6 +126,14 @@
       <button id="snapBtn">Сжать по краям</button>
       <button id="trimTop">Подрезать сверху</button>
       <button id="delBtn">Удалить</button>
+      <button id="factoryBtn" title="вернуть заводские left / top / adv выделенным знакам (Ctrl + A — всем)">Заводские метрики</button>
+    </div>
+    <div class="hint" id="selCount" style="margin-top:5px; color:#7fb3ea"></div>
+    <div class="hint" style="margin-top:3px">
+      <b>Ctrl + клик</b> — добавить букву в группу, <b>Ctrl + рамка</b> по пустому месту —
+      выделить несколько, <b>Ctrl + A</b> — все нарисованные, <b>Esc</b> — снять.
+      Дальше <b>Ctrl + колесо</b> меняет <b>adv</b>, <b>Alt + колесо</b> — <b>top</b>
+      сразу у всей группы (с Shift — по 5). Стрелки двигают, Delete удаляет.
     </div>
   </fieldset>
 
@@ -128,8 +152,10 @@
 <div id="stage">
   <canvas id="cv"></canvas>
   <div id="pvbox">
-    <input type="text" id="pvText" value="ГАЛЕРЕЯ СЮЖЕТ Начать режим">
-    <label class="hint">масштаб <input type="number" id="pvZoom" value="100" min="20" max="400" step="10" style="width:56px"></label>
+    <button id="pvRandom" title="Случайная строка из игры (Alt+R)">🎲 строка из игры</button>
+    <input type="text" id="pvText" value="АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ">
+    <label class="hint" title="Только кратные 100. На промежуточных масштабах шаг между буквами выходит дробным — при 150% ровно полпикселя, — округление кладёт их то в 19, то в 20 px, и ровные отступы выглядят рваными.">масштаб <select id="pvZoom" style="background:#0c1016; color:#e2e8f2; border:1px solid #2b3648; border-radius:4px; padding:3px; font:inherit"><option>100</option><option>200</option><option selected>300</option><option>400</option></select>%</label>
+    <label class="hint" title="Ширина пробела в единицах шрифта. У пробела нет картинки, поэтому среди глифов его не видно — но ширина у него своя, и она общая с английским текстом.">пробел <input type="number" id="pvSpace" min="0" max="99" step="1" style="width:48px"></label>
     <span class="hint" id="pvInfo"></span>
     <canvas id="pv"></canvas>
   </div>
@@ -144,6 +170,16 @@ let img = null, odata = null, atlasName = '', fontName = 'unknown', scale = 3, b
 let atlasData = '';            // the atlas as a data: URL, so a project restores standalone
 let glyphs = [];               // {ch, code, x,y,w,h, left, top, adv, isNew}
 let sel = -1, pending = CHARS[0];
+/* Extra glyphs picked alongside `sel`. Kept as a Set of indices rather than
+   folding `sel` into it: the properties panel displays the primary glyph,
+   while grouped metric edits, arrows and delete act on the whole batch. */
+let multi = new Set();
+const batch = () => (multi.size ? [...multi] : (sel >= 0 ? [sel] : []));
+function clearMulti() { multi.clear(); }
+function selInfo() {
+  const el = $('selCount');
+  if (el) el.textContent = multi.size ? ('выделено букв: ' + multi.size) : '';
+}
 let zoom = 1, panX = 0, panY = 0;
 let showBase = true, showLbl = true, showBl = true;
 let drag = null, pan = null, spaceDown = false;
@@ -165,18 +201,25 @@ function snapGlyph(g) {
    which is how A V W X Y tuck under the previous letter. */
 const sgnUnit = v => (v > 32767 ? v - 65536 : v);
 const baseOf = g => g.y + (baselineUnits - g.top) * scale;
-/* `top` is unsigned in this format -- all 211 shipped glyphs sit in 0..34 --
-   so a glyph can carry at most `baselineUnits` units of ink above its own
-   baseline. Asking for more is not a rounding issue, it means the box reaches
-   too far up, usually because it swallowed part of the row above. Clamp, but
-   say so instead of silently pinning the line. */
+/* `top` is SIGNED. 280 glyphs in the shipped fonts store it negative -- among
+   them À È É Ê Ä Ö Å, which the French and German builds display -- so a glyph
+   may start above the line box and there is no ceiling on ink above the
+   baseline. An earlier version clamped this at 0 and cost real redrawing. */
 function setBaseline(g, py) {
-  const want = Math.round(baselineUnits - (py - g.y) / scale);
-  g.top = Math.max(0, want);
-  g.clamped = want < 0;
-  return !g.clamped;
+  g.top = Math.round(baselineUnits - (py - g.y) / scale);
+  g.clamped = false;
+  return true;
 }
 const maxAbovePx = () => baselineUnits * scale;
+/* Where a glyph's baseline should land when it is not being placed by hand.
+   With a row guide set, every letter in that row stands on the same line, which
+   is the whole point: Д Ц Щ р у ф keep their tails without touching `top` once.
+   Without a guide the only guess available is "the box bottom is the baseline",
+   which is right for А Б В Г and wrong for anything that descends. */
+function autoBase(g) {
+  if (!chk('autobase', true)) return;
+  setBaseline(g, (guideY != null) ? guideY : g.y + g.h);
+}
 let undoStack = [], redoStack = [];
 
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
@@ -187,15 +230,45 @@ const $ = id => document.getElementById(id);
 const setVal = (id, v) => { const e = $(id); if (e) e.value = v; };
 const chk = (id, dflt) => { const e = $(id); return e ? e.checked : dflt; };
 
-/* ---------- history ---------- */
+/* ---------- history ----------
+   A mousedown cannot know yet whether it will turn into an edit or just a
+   selection, and pushing regardless filled the stack with states identical to
+   the current one -- which is why Ctrl+Z seemed to work only every other time.
+   So a drag opens a tentative entry and commits it on mouseup only if the
+   glyphs really changed. */
 function snapshot() { return JSON.stringify(glyphs); }
-function pushUndo() { undoStack.push(snapshot()); if (undoStack.length > 200) undoStack.shift(); redoStack.length = 0; }
-function undo() { if (!undoStack.length) return; redoStack.push(snapshot()); glyphs = JSON.parse(undoStack.pop()); sel = -1; refresh(); }
-function redo() { if (!redoStack.length) return; undoStack.push(snapshot()); glyphs = JSON.parse(redoStack.pop()); sel = -1; refresh(); }
+let pendingUndo = null;
+
+function record(state) {
+  if (state == null) return;
+  if (undoStack.length && undoStack[undoStack.length - 1] === state) return;
+  undoStack.push(state);
+  if (undoStack.length > 200) undoStack.shift();
+  redoStack.length = 0;
+}
+/* one-shot edits: the change happens right after this call */
+function pushUndo() { record(snapshot()); }
+/* drags: remember now, keep it only if something actually moved */
+function beginUndo() { pendingUndo = snapshot(); }
+function commitUndo() {
+  if (pendingUndo !== null && pendingUndo !== snapshot()) record(pendingUndo);
+  pendingUndo = null;
+}
+
+function restore(from, to) {
+  if (!from.length) return;
+  to.push(snapshot());
+  const keep = sel;
+  glyphs = JSON.parse(from.pop());
+  sel = (keep >= 0 && keep < glyphs.length) ? keep : -1;   // keep the selection
+  refresh();
+}
+function undo() { restore(undoStack, redoStack); }
+function redo() { restore(redoStack, undoStack); }
 
 /* ---------- helpers ---------- */
 const has = ch => glyphs.some(g => g.ch === ch);
-function refresh() { buildAlphabet(); fillProps(); draw(); updateStatus(); drawPreview(); autosave(); }
+function refresh() { buildAlphabet(); fillProps(); draw(); updateStatus(); selInfo(); drawPreview(); autosave(); }
 function updateStatus() {
   const gn = $('gridNote'); if (gn) gn.textContent = scale;
   const bu = $('blUnits'); if (bu && document.activeElement !== bu) bu.value = baselineUnits;
@@ -233,7 +306,7 @@ function fillProps() {
   if (!g) { ids.forEach(i => $(i).value = ''); $('pbase').textContent = ''; return; }
   $('pch').value = g.ch; $('pcode').value = 'U+' + g.code.toString(16).toUpperCase().padStart(4,'0');
   $('px').value = g.x; $('py').value = g.y; $('pw').value = g.w; $('ph').value = g.h;
-  $('pleft').value = sgnUnit(g.left); $('ptop').value = g.top; $('padv').value = g.adv;
+  $('pleft').value = sgnUnit(g.left); $('ptop').value = sgnUnit(g.top); $('padv').value = g.adv;
   const bl = baseOf(g), tail = g.y + g.h - bl;
   const above = bl - g.y;
   if (g.clamped || above > maxAbovePx()) {
@@ -287,9 +360,16 @@ function draw() {
   for (let i = 0; i < glyphs.length; i++) {
     const g = glyphs[i];
     if (!g.isNew && !showBase) continue;
-    const on = i === sel;
-    ctx.strokeStyle = on ? '#ffd23c' : ((g.bleed || g.clamped) ? 'rgba(255,90,90,.95)' : (g.isNew ? 'rgba(255,60,199,.85)' : 'rgba(70,140,255,.5)'));
-    ctx.lineWidth = on ? 2 / zoom : lw;
+    const on = i === sel, inGroup = multi.has(i);
+    if (inGroup) {                       // заливка, чтобы группа читалась сразу
+      ctx.fillStyle = 'rgba(74,144,226,.22)';
+      ctx.fillRect(g.x, g.y, g.w, g.h);
+    }
+    ctx.strokeStyle = on ? '#ffd23c'
+      : inGroup ? '#4a90e2'
+      : ((g.bleed || g.clamped) ? 'rgba(255,90,90,.95)'
+         : (g.isNew ? 'rgba(255,60,199,.85)' : 'rgba(70,140,255,.5)'));
+    ctx.lineWidth = (on || inGroup) ? 2 / zoom : lw;
     ctx.strokeRect(g.x + lw/2, g.y + lw/2, g.w, g.h);
     if (showBl) {
       const by = g.y + (baselineUnits - g.top) * scale;
@@ -311,16 +391,29 @@ function draw() {
         ctx.fillRect(hx - s/2, hy - s/2, s, s);
     }
   }
-  if (drag && drag.mode === 'new') {
-    ctx.strokeStyle = '#ffd23c'; ctx.lineWidth = lw;
-    ctx.strokeRect(Math.min(drag.x0,drag.x1), Math.min(drag.y0,drag.y1),
-                   Math.abs(drag.x1-drag.x0), Math.abs(drag.y1-drag.y0));
+  if (drag && (drag.mode === 'new' || drag.mode === 'lasso')) {
+    const lasso = drag.mode === 'lasso';
+    const x = Math.min(drag.x0, drag.x1), y = Math.min(drag.y0, drag.y1);
+    const w = Math.abs(drag.x1 - drag.x0), h = Math.abs(drag.y1 - drag.y0);
+    if (lasso) { ctx.fillStyle = 'rgba(74,144,226,.15)'; ctx.fillRect(x, y, w, h); }
+    ctx.strokeStyle = lasso ? '#4a90e2' : '#ffd23c';
+    ctx.lineWidth = lw;
+    if (lasso) ctx.setLineDash([5 / zoom, 4 / zoom]);
+    ctx.strokeRect(x, y, w, h);
+    ctx.setLineDash([]);
   }
   if (guideY != null) {
-    ctx.strokeStyle = '#39ff88'; ctx.lineWidth = lw;
-    ctx.setLineDash([6 / zoom, 4 / zoom]);
+    // Thicker than a glyph outline and in a colour nothing else uses: this line
+    // decides every new letter's `top`, so it should never be mistaken for one
+    // of the per-glyph baselines.
+    ctx.strokeStyle = '#39ff88'; ctx.lineWidth = Math.max(lw, 2 / zoom);
+    ctx.setLineDash([8 / zoom, 5 / zoom]);
     ctx.beginPath(); ctx.moveTo(0, guideY + .5 * lw); ctx.lineTo(img.width, guideY + .5 * lw); ctx.stroke();
     ctx.setLineDash([]);
+    if (zoom > 0.35) {
+      ctx.fillStyle = '#39ff88';
+      ctx.fillText('линия ряда', 4 / zoom, guideY - 4 / zoom);
+    }
   }
   ctx.restore();
 }
@@ -412,6 +505,52 @@ function detectRow(x0, y0, x1, y1) {
          (suspect ? '  ⚠ ' + suspect + ' упёрлись в край рамки — проверьте' : '');
 }
 
+/* ---------- пробел ----------
+   У пробела нет картинки, поэтому среди глифов его не видно, но ширина у него
+   своя и в каждом шрифте разная: 7 единиц в J4FormCaption, 30 в
+   YuukiexTechnoExtraLarge. Превью раньше подставляло 8 всем подряд, из-за чего
+   межсловные промежутки врали как раз там, где это заметнее всего.
+
+   Заводские значения лежат в fonts/shipped_metrics.json; пока в проекте ничего
+   не задано, используется заводское, и запись 0x20 в шрифте не трогается.
+   Важно: пробел общий с английским текстом того же шрифта. */
+let SHIPPED = {};
+let spaceAdv = null;               // null = как в оригинале
+
+fetch('shipped_metrics.json', { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : {})
+  .then(j => { SHIPPED = j; showSpace(); drawPreview(); })
+  .catch(() => {});
+
+const shippedSpace = () => (SHIPPED[fontName] || {}).space;
+function spaceWidth() {
+  if (spaceAdv != null) return spaceAdv;
+  const s = shippedSpace();
+  return s == null ? 8 : s;
+}
+
+function showSpace() {
+  const el = $('pvSpace'); if (!el) return;
+  if (document.activeElement === el) return;
+  el.value = spaceWidth();
+  const s = shippedSpace();
+  el.style.borderColor = (spaceAdv != null && s != null && spaceAdv !== s)
+    ? '#e0b050' : '#2b3648';       // подсвечиваем, если отличается от заводского
+  el.title = s == null
+    ? 'Заводское значение неизвестно — запустите tools/make_shipped_metrics.py'
+    : 'В оригинале ' + s + '. Пробел общий с английским текстом этого шрифта.';
+}
+
+if ($('pvSpace')) {
+  $('pvSpace').addEventListener('input', () => {
+    const v = parseInt($('pvSpace').value, 10);
+    if (!isFinite(v) || v < 0) return;
+    pushUndo();
+    spaceAdv = v;
+    showSpace(); drawPreview(); autosave();
+  });
+}
+
 /* ---------- live text preview ----------
    Spacing is `advance`, not the box width, so the only honest way to judge it
    is to lay a line out the way the engine does: draw the glyph at the pen
@@ -419,40 +558,85 @@ function detectRow(x0, y0, x1, y1) {
 function drawPreview() {
   const c = $('pv'); if (!c) return;
   const g2 = c.getContext('2d');
-  const cssW = c.clientWidth || 600, cssH = c.clientHeight || 120;
-  c.width = cssW; c.height = cssH;
-  g2.imageSmoothingEnabled = false;
-  g2.fillStyle = '#171d27'; g2.fillRect(0, 0, cssW, cssH);
-  if (!img || !baselineUnits) { $('pvInfo').textContent = 'нужен атлас и baseline_units'; return; }
+  const cssW = c.clientWidth || 600;
+  if (!img || !baselineUnits) {
+    c.width = cssW; c.height = c.clientHeight || 120;
+    g2.fillStyle = '#171d27'; g2.fillRect(0, 0, c.width, c.height);
+    $('pvInfo').textContent = 'нужен атлас и baseline_units';
+    return;
+  }
 
   const txt = $('pvText').value;
   const k = (parseInt($('pvZoom').value || 100, 10) / 100) / scale;
   const byCh = {}; for (const g of glyphs) byCh[g.ch] = g;
+  const spaceAdv = spaceWidth();
+  const advOf = ch => (ch === ' ' ? spaceAdv : (byCh[ch] ? byCh[ch].adv : spaceAdv)) * scale;
 
-  let pen = 0, miss = 0;
-  for (const ch of txt) {
-    if (ch === ' ') { pen += 8 * scale; continue; }
-    const g = byCh[ch];
-    if (!g) { miss++; pen += 8 * scale; continue; }
-    pen += g.adv * scale;
-  }
-  const baseY = 14 + baselineUnits * scale * k;
+  // Ширина в единицах атласа, чтобы перенос считался в тех же числах, что и раскладка
+  const runWidth = str => { let w = 0; for (const ch of str) w += advOf(ch); return w; };
+  const limit = (cssW - 8) / k;
 
-  pen = 0;
-  for (const ch of txt) {
-    if (ch === ' ') { pen += 8 * scale; continue; }
-    const g = byCh[ch];
-    if (!g) { pen += 8 * scale; continue; }
-    const dx = (pen + sgnUnit(g.left) * scale) * k;
-    const dy = 14 + g.top * scale * k;
-    g2.drawImage(img, g.x, g.y, g.w, g.h, dx, dy, g.w * k, g.h * k);
-    pen += g.adv * scale;
+  // Перенос по словам; слово шире строки рубим по буквам, иначе оно уедет за край
+  const lines = [];
+  for (const para of txt.split('\n')) {
+    let cur = '';
+    for (const word of para.split(' ')) {
+      const probe = cur ? cur + ' ' + word : word;
+      if (runWidth(probe) <= limit || !cur) {
+        if (runWidth(probe) > limit && !cur && runWidth(word) > limit) {
+          let piece = '';
+          for (const ch of word) {
+            if (runWidth(piece + ch) > limit && piece) { lines.push(piece); piece = ''; }
+            piece += ch;
+          }
+          cur = piece;
+          continue;
+        }
+        cur = probe;
+      } else { lines.push(cur); cur = word; }
+    }
+    lines.push(cur);
   }
-  // the line the letters are supposed to stand on
-  g2.strokeStyle = 'rgba(0,200,255,.45)'; g2.beginPath();
-  g2.moveTo(0, baseY + .5); g2.lineTo(cssW, baseY + .5); g2.stroke();
-  $('pvInfo').textContent = 'ширина ' + Math.round(pen * k) + ' px' +
-    (miss ? '  ·  нет глифа для ' + miss + ' символов' : '');
+
+  const step = Math.round(baselineUnits * 1.45 * scale * k);
+  const top0 = 10;
+  const cssH = Math.max(c.clientHeight || 120, top0 + lines.length * step + 12);
+  c.width = cssW; c.height = cssH;
+  c.style.height = cssH + 'px';
+  /* Атлас трёхкратный. Когда мы его увеличиваем, честнее показать пиксели как
+     есть; когда уменьшаем -- игра делает это с фильтрацией, и без неё штрихи
+     выходят рванее и буквы кажутся стоящими теснее, чем на самом деле. */
+  g2.imageSmoothingEnabled = k < 1;
+  g2.imageSmoothingQuality = 'high';
+  g2.fillStyle = '#171d27'; g2.fillRect(0, 0, cssW, cssH);
+
+  let miss = 0, widest = 0;
+  lines.forEach((line, row) => {
+    const y0 = top0 + row * step;
+    const baseY = y0 + baselineUnits * scale * k;
+    g2.strokeStyle = 'rgba(0,200,255,.35)'; g2.beginPath();
+    g2.moveTo(0, baseY + .5); g2.lineTo(cssW, baseY + .5); g2.stroke();
+
+    let pen = 0;
+    for (const ch of line) {
+      const g = byCh[ch];
+      if (ch !== ' ' && !g) miss++;
+      if (g) {
+        // Целые пиксели: иначе одинаковые advance ложатся то в 19, то в 20 px,
+        // и ровные отступы выглядят рваными.
+        const dx = Math.round((pen + sgnUnit(g.left) * scale) * k);
+        const dy = Math.round(y0 + g.top * scale * k);
+        g2.drawImage(img, g.x, g.y, g.w, g.h,
+                     dx, dy, Math.round(g.w * k), Math.round(g.h * k));
+      }
+      pen += advOf(ch);
+    }
+    widest = Math.max(widest, pen);
+  });
+
+  $('pvInfo').textContent = 'ширина ' + Math.round(widest * k) + ' px'
+    + (lines.length > 1 ? '  ·  строк ' + lines.length : '')
+    + (miss ? '  ·  нет глифа для ' + miss + ' символов' : '');
 }
 
 /* ---------- mouse ---------- */
@@ -462,14 +646,18 @@ cv.addEventListener('mousedown', e => {
   if (e.button !== 0) return;
   const p = toImg(e);
   const near = 6 / zoom;
+  // Shift+click drops the row guide wherever you point. Placing it by hand is
+  // the whole reason it exists, and hunting for a button to do that is worse
+  // than just clicking the line you can already see in the artwork.
+  if (e.shiftKey) { setGuide(p.y); markSaved('линия ряда на y=' + guideY); return; }
   if (sel >= 0) {
     const h = hitHandle(glyphs[sel], p);
-    if (h) { pushUndo(); drag = { mode:'resize', h, g: { ...glyphs[sel] }, p0: p }; return; }
+    if (h) { beginUndo(); drag = { mode:'resize', h, g: { ...glyphs[sel] }, p0: p }; return; }
     // the glyph's own baseline: dragging it changes `top`, i.e. how deep the
     // letter hangs under the line
     const g = glyphs[sel], by = g.y + (baselineUnits - g.top) * scale;
     if (Math.abs(p.y - by) <= near && p.x >= g.x - near && p.x <= g.x + g.w + near) {
-      pushUndo(); drag = { mode:'gbase', g: { ...g }, p0: p }; return;
+      beginUndo(); drag = { mode:'gbase', g: { ...g }, p0: p }; return;
     }
   }
   if (guideY != null && Math.abs(p.y - guideY) <= near) {
@@ -478,21 +666,34 @@ cv.addEventListener('mousedown', e => {
   for (let i = glyphs.length - 1; i >= 0; i--) {
     const g = glyphs[i];
     if ((!g.isNew && !showBase)) continue;
-    if (inside(g, p)) { sel = i; pushUndo(); drag = { mode:'move', g: { ...g }, p0: p }; refresh(); return; }
+    if (inside(g, p)) {
+      if (e.ctrlKey) {                       // Ctrl+клик добавляет и убирает
+        if (multi.has(i)) multi.delete(i); else multi.add(i);
+        sel = i; refresh(); return;
+      }
+      if (!multi.has(i)) clearMulti();       // обычный клик начинает заново
+      sel = i; beginUndo();
+      drag = { mode:'move', g: { ...g }, p0: p }; refresh(); return;
+    }
   }
-  sel = -1; drag = { mode:'new', x0:p.x, y0:p.y, x1:p.x, y1:p.y }; refresh();
+  // Пустое место: Ctrl тянет рамку выделения, без него рисуется новая буква.
+  if (e.ctrlKey) { drag = { mode:'lasso', x0:p.x, y0:p.y, x1:p.x, y1:p.y }; return; }
+  sel = -1; clearMulti();
+  drag = { mode:'new', x0:p.x, y0:p.y, x1:p.x, y1:p.y }; refresh();
 });
 addEventListener('mousemove', e => {
   if (pan) { panX = e.clientX - pan.x; panY = e.clientY - pan.y; draw(); return; }
   if (!drag) return;
   const p = toImg(e);
-  if (drag.mode === 'new') { drag.x1 = p.x; drag.y1 = p.y; draw(); return; }
+  if (drag.mode === 'new' || drag.mode === 'lasso') {
+    drag.x1 = p.x; drag.y1 = p.y; draw(); return;
+  }
   if (drag.mode === 'guide') {
-    guideY = Math.round(p.y); setVal('guideVal', guideY); draw(); return;
+    setGuide(p.y); return;
   }
   if (drag.mode === 'gbase') {
     const gg = glyphs[sel];
-    gg.top = Math.max(0, Math.round(baselineUnits - (p.y - gg.y) / scale));
+    gg.top = Math.round(baselineUnits - (p.y - gg.y) / scale);
     fillProps(); draw(); return;
   }
   const g = glyphs[sel], o = drag.g;
@@ -508,7 +709,7 @@ addEventListener('mousemove', e => {
     g.w = Math.max(1, Math.abs(x1 - x0)); g.h = Math.max(1, Math.abs(y1 - y0));
   }
   snapGlyph(g);
-  if (chk('autobase', true)) setBaseline(g, g.y + g.h);
+  autoBase(g);
   fillProps(); draw();
 });
 addEventListener('mouseup', () => {
@@ -523,12 +724,55 @@ addEventListener('mouseup', () => {
     } else draw();
     return;
   }
+  if (drag && drag.mode === 'lasso') {
+    const x0 = Math.min(drag.x0, drag.x1), x1 = Math.max(drag.x0, drag.x1);
+    const y0 = Math.min(drag.y0, drag.y1), y1 = Math.max(drag.y0, drag.y1);
+    drag = null;
+    glyphs.forEach((g, i) => {
+      if (!g.isNew && !showBase) return;
+      if (g.x < x1 && x0 < g.x + g.w && g.y < y1 && y0 < g.y + g.h) multi.add(i);
+    });
+    if (multi.size && sel < 0) sel = [...multi][0];
+    refresh();
+    markSaved('выделено букв: ' + multi.size);
+    return;
+  }
   drag = null;
+  commitUndo();          // a plain click leaves nothing behind
 });
 cv.addEventListener('auxclick', e => { if (e.button === 1) e.preventDefault(); });
 cv.addEventListener('contextmenu', e => e.preventDefault());
+/* A wheel burst is one gesture, not thirty edits: open the history entry on the
+   first tick and close it once the wheel goes quiet, so Ctrl+Z steps back over
+   the whole adjustment instead of one unit at a time. */
+let advTimer = null;
+function advBurst() {
+  if (pendingUndo === null) beginUndo();
+  clearTimeout(advTimer);
+  advTimer = setTimeout(commitUndo, 500);
+}
+
 cv.addEventListener('wheel', e => {
   if (!img) return;
+  // Ctrl+wheel tunes advance; Alt+wheel raises/lowers top. Both work on the
+  // whole selection and keep the primary glyph visible in the properties box.
+  const group = batch();
+  if ((e.ctrlKey || e.altKey) && group.length) {
+    e.preventDefault();
+    advBurst();
+    const step = (e.shiftKey ? 5 : 1) * (e.deltaY < 0 ? 1 : -1);
+    const key = e.altKey ? 'top' : 'adv';
+    for (const i of group) {
+      const g = glyphs[i];
+      if (key === 'top') g.top = sgnUnit(g.top) + step;
+      else g.adv = Math.max(1, (g.adv || 1) + step);
+    }
+    fillProps(); draw(); drawPreview(); autosave();
+    markSaved(group.length > 1
+      ? (key + ' ' + (step > 0 ? '+' : '') + step + ' у ' + group.length + ' букв')
+      : (key + ' ' + glyphs[group[0]].ch + ' = ' + sgnUnit(glyphs[group[0]][key])));
+    return;
+  }
   e.preventDefault();
   const p = toImg(e), k = e.deltaY < 0 ? 1.25 : 1/1.25;
   zoom = Math.min(40, Math.max(.1, zoom * k));
@@ -553,8 +797,8 @@ function addGlyph(ch, x0, y0, x1, y1) {
   // Without a guide we can only assume the box bottom IS the baseline, which is
   // right for А Б В Г and wrong for anything that descends.
   const top = (guideY != null)
-    ? Math.max(0, Math.round(baselineUnits - (guideY - r.y) / scale))
-    : Math.max(0, baselineUnits - Math.round(r.h / scale));
+    ? Math.round(baselineUnits - (guideY - r.y) / scale)
+    : baselineUnits - Math.round(r.h / scale);
   glyphs.push({ ch, code: ch.codePointAt(0), ...r,
                 left: 0, top,
                 adv: Math.max(1, Math.round(r.w / scale) + 1), isNew: true });
@@ -573,10 +817,17 @@ for (const [id, key] of [['px','x'],['py','y'],['pw','w'],['ph','h'],['pleft','l
     if (sel < 0) return;
     pushUndo();
     const g = glyphs[sel];
-    g[key] = parseInt($(id).value || 0, 10);
+    const value = parseInt($(id).value || 0, 10);
+    if (key === 'top' && multi.size) {
+      const delta = value - sgnUnit(g.top);
+      for (const i of batch()) glyphs[i].top = sgnUnit(glyphs[i].top) + delta;
+      markSaved('top ' + (delta >= 0 ? '+' : '') + delta + ' у ' + multi.size + ' букв');
+    } else {
+      g[key] = value;
+    }
     if ('xywh'.includes(key)) {
       snapGlyph(g);
-      if (chk('autobase', true)) setBaseline(g, g.y + g.h);
+      autoBase(g);
     }
     fillProps(); draw(); drawPreview();
   });
@@ -587,6 +838,25 @@ $('pch').addEventListener('change', () => {
   if (!v) return;
   pushUndo(); glyphs[sel].ch = v[0]; glyphs[sel].code = v.codePointAt(0); refresh();
 });
+/* Групповая правка под Ctrl + колесо легко задевает лишнее: так у цифр
+   J4Message_Latin разъехался adv, и числа в игре встали с дырками. Кнопка
+   возвращает выделенным знакам left / top / adv из заводского шрифта
+   (shipped_metrics.json); рамку и картинку не трогает, новые буквы
+   пропускает -- у них заводских метрик нет. */
+$('factoryBtn').onclick = () => {
+  const table = (SHIPPED[fontName] || {}).glyphs || {};
+  const ids = batch().filter(i => !glyphs[i].isNew && table[String(glyphs[i].code)]);
+  if (!ids.length) { markSaved('среди выделенных нет заводских знаков'); return; }
+  pushUndo();
+  let n = 0;
+  for (const i of ids) {
+    const g = glyphs[i], [l, t, a] = table[String(g.code)];
+    if (sgnUnit(g.left) === l && sgnUnit(g.top) === t && g.adv === a) continue;
+    g.left = l < 0 ? l + 65536 : l; g.top = t < 0 ? t + 65536 : t; g.adv = a; n++;
+  }
+  refresh();
+  markSaved('заводские метрики: ' + n + ' из ' + ids.length + ' знаков');
+};
 $('snapBtn').onclick = () => {
   if (sel < 0) return;
   const g = glyphs[sel], s = snapRect(g.x, g.y, g.x+g.w, g.y+g.h);
@@ -596,7 +866,7 @@ $('snapBtn').onclick = () => {
   g.x = rx; g.y = ry;
   g.w = Math.max(scale, Math.ceil((s.x + s.w - rx) / scale) * scale);
   g.h = Math.max(scale, Math.ceil((s.y + s.h - ry) / scale) * scale);
-  if (chk('autobase', true)) setBaseline(g, g.y + g.h);
+  autoBase(g);
   refresh();
 };
 /* When a box reaches more than `baselineUnits` above its baseline the format
@@ -617,7 +887,37 @@ $('trimTop').onclick = () => {
   refresh();
 };
 
-$('delBtn').onclick = () => { if (sel >= 0) { pushUndo(); glyphs.splice(sel,1); sel = -1; refresh(); } };
+$('delBtn').onclick = () => {
+  const group = batch();
+  if (!group.length) return;
+  pushUndo();
+  // remove from the end so the earlier indices stay valid
+  for (const i of group.slice().sort((a, b) => b - a)) glyphs.splice(i, 1);
+  sel = -1; clearMulti(); refresh();
+};
+
+/* ---------- row guide ---------- */
+function setGuide(v) {
+  guideY = (v == null) ? null : Math.round(v);
+  setVal('guideVal', guideY == null ? '' : guideY);
+  const b = $('guideSet');
+  if (b) b.classList.toggle('on', guideY != null);
+  draw();
+}
+$('guideSet').onclick = () => {
+  // From the selected glyph's own baseline when there is one -- that is the row
+  // the letter already stands on, so the rest of the row inherits it. With
+  // nothing selected, drop it in the middle of what is actually on screen; the
+  // middle of the atlas is often scrolled out of view.
+  if (sel >= 0) setGuide(baseOf(glyphs[sel]));
+  else if (img) setGuide((cv.height / 2 - panY) / zoom);
+  markSaved(guideY == null ? 'линия ряда не задана' : 'линия ряда на y=' + guideY);
+};
+$('guideClear').onclick = () => { setGuide(null); markSaved('линия ряда убрана'); };
+$('guideVal').addEventListener('change', () => {
+  const v = $('guideVal').value.trim();
+  setGuide(v === '' ? null : parseInt(v, 10));
+});
 
 /* ---------- keyboard ---------- */
 addEventListener('keydown', e => {
@@ -629,7 +929,13 @@ addEventListener('keydown', e => {
   if (ctrl && e.code === 'KeyZ') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (ctrl && e.code === 'KeyY') { e.preventDefault(); redo(); return; }
   if (ctrl && e.code === 'KeyS') { e.preventDefault(); saveProject(); return; }
-  if (e.key === 'Escape') { sel = -1; refresh(); return; }
+  if (e.key === 'Escape') { sel = -1; clearMulti(); refresh(); return; }
+  if (e.ctrlKey && e.code === 'KeyA') {          // всё нарисованное разом
+    e.preventDefault();
+    multi = new Set(glyphs.map((g, i) => g.isNew ? i : -1).filter(i => i >= 0));
+    if (multi.size && sel < 0) sel = [...multi][0];
+    refresh(); markSaved('выделено букв: ' + multi.size); return;
+  }
   if (e.key === 'Tab') {
     e.preventDefault();
     const c = CHARS.find(x => !has(x)); if (c) { pending = c; sel = -1; refresh(); }
@@ -638,14 +944,18 @@ addEventListener('keydown', e => {
   if (e.key === 'Delete' || e.key === 'Backspace') { $('delBtn').onclick(); return; }
   if (e.code === 'KeyF') { $('snapBtn').onclick(); return; }
   const d = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] }[e.key];
-  if (d && sel >= 0) {
+  const group = batch();
+  if (d && group.length) {
     e.preventDefault(); pushUndo();
     // step by one SFF unit, since anything finer just snaps back
-    const n = (e.shiftKey ? 5 : 1) * scale, g = glyphs[sel];
-    if (e.altKey) { g.w = Math.max(scale, g.w + d[0]*n); g.h = Math.max(scale, g.h + d[1]*n); }
-    else { g.x += d[0]*n; g.y += d[1]*n; }
-    snapGlyph(g);
-    if (chk('autobase', true)) setBaseline(g, g.y + g.h);
+    const n = (e.shiftKey ? 5 : 1) * scale;
+    for (const i of group) {
+      const g = glyphs[i];
+      if (e.altKey) { g.w = Math.max(scale, g.w + d[0]*n); g.h = Math.max(scale, g.h + d[1]*n); }
+      else { g.x += d[0]*n; g.y += d[1]*n; }
+      snapGlyph(g);
+      autoBase(g);
+    }
     fillProps(); draw();
   }
 });
@@ -673,39 +983,197 @@ function setAtlas(dataURL, name, done) {
    BOTH its atlas and its coordinate table are present -- loading one without
    the other is what left baseline_units at 0 and broke every `top`. */
 let fontFiles = {};
+/* Written-to targets. A directory picked through the File System Access API can
+   be written back to, which is the whole point: saving then overwrites the same
+   projects/<font>.json instead of dropping "(1)", "(2)" copies in Downloads. */
+let projectsDir = null, drawnDir = null, projHandle = null;
 
-$('fdir').onchange = e => {
+function noteTarget(t) {
+  const el = $('saveTarget');
+  if (el) el.textContent = t ? ('сохранение → ' + t) : 'сохранение пишет поверх того же файла';
+}
+
+/* Folders starting with "_" are backups and working copies, not fonts. Without
+   this a stale atlas kept beside the live one could win the name and load
+   silently instead -- which is exactly what happened with a 768x768 backup
+   shadowing its own enlarged replacement. */
+const SKIP_DIR = n => n.startsWith('_') || n.startsWith('.');
+
+async function scanDir(dh, out, rel) {
+  for await (const [name, h] of dh.entries()) {
+    if (h.kind === 'directory') {
+      if (!SKIP_DIR(name)) await scanDir(h, out, rel + name + '/');
+      continue;
+    }
+    out.push({ name, rel: rel + name, handle: h });
+  }
+}
+
+/* Exactly two folders mean anything: projects/ holds saved work, atlases/ holds
+   the clean source. Everything else -- drawn/, archive/, backups -- is ignored
+   on purpose. Treating "any png with the right name" as a source let an old
+   export in drawn/ shadow its own replacement in atlases/, and since Export
+   writes back to drawn/ the stale sheet kept re-exporting itself. */
+async function indexFiles(list) {
   fontFiles = {};
-  for (const f of e.target.files) {
-    const rel = f.webkitRelativePath || f.name;
-    const m = f.name.match(/^(.+)\.(png|json)$/i);
+  for (const it of list) {
+    const m = it.name.match(/^(.+)\.(png|json)$/i);
     if (!m || m[1].startsWith('_')) continue;
     const name = m[1], ext = m[2].toLowerCase();
+    const rel = it.rel || it.name;
+    const inProjects = /(^|\/)projects\//i.test(rel);
+    const inAtlases = /(^|\/)atlases\//i.test(rel);
+    if (!inProjects && !inAtlases) continue;
     const rec = (fontFiles[name] = fontFiles[name] || {});
-    // A file under projects/ is saved work; anything else is the clean source.
-    if (/\/projects\//i.test(rel) && ext === 'json') rec.project = f;
-    else rec[ext] = f;
+    if (inProjects && ext === 'json') {
+      rec.project = it.file; rec.projectHandle = it.handle || null;
+    } else if (inAtlases) rec[ext] = it.file;
   }
+  return fillFontPick();
+}
+
+/* A directory handle survives a reload if it is kept in IndexedDB, so the folder
+   is picked once ever instead of once per session. Chrome may still want a
+   click to hand the permission back, which is what the second button is for. */
+const IDB_DB = 'gingaGlyphMapper', IDB_STORE = 'handles', DIR_KEY = 'fontsDir';
+function idb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(IDB_DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(IDB_STORE);
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+function idbOp(mode, fn) {
+  return idb().then(db => new Promise((res, rej) => {
+    const t = db.transaction(IDB_STORE, mode);
+    const q = fn(t.objectStore(IDB_STORE));
+    t.oncomplete = () => res(q && q.result);
+    t.onerror = () => rej(t.error);
+  }));
+}
+const rememberDir = h => idbOp('readwrite', s => s.put(h, DIR_KEY));
+const recallDir = () => idbOp('readonly', s => s.get(DIR_KEY));
+
+/* Reopening the same font as last time is the other half of not setting
+   everything up again. */
+const LAST_FONT = 'gingaGlyphMapper:lastFont';
+async function reopenLastFont() {
+  let name = null;
+  try { name = localStorage.getItem(LAST_FONT); } catch (e) {}
+  const sel = $('fontPick');
+  if (!name || !fontFiles[name] || !sel) return;
+  if (![...sel.options].some(o => o.value === name)) return;
+  sel.value = name;
+  // The restore path can start before the rest of the script has run, so do not
+  // assume the handler is wired up yet.
+  if (typeof sel.onchange === 'function') await sel.onchange();
+}
+
+async function useDirectory(dh, remember) {
+  const found = [];
+  await scanDir(dh, found, '');
+  projectsDir = drawnDir = null; projHandle = null;
+  try { projectsDir = await dh.getDirectoryHandle('projects', { create:true }); } catch (e) {}
+  try { drawnDir = await dh.getDirectoryHandle('drawn', { create:true }); } catch (e) {}
+  const list = [];
+  for (const it of found) list.push({ ...it, file: await it.handle.getFile() });
+  await indexFiles(list);
+  noteTarget(projectsDir ? 'projects/<шрифт>.json' : null);
+  if (remember) { try { await rememberDir(dh); } catch (e) {} }
+  await reopenLastFont();
+}
+
+$('dirBtn').onclick = async () => {
+  if (!window.showDirectoryPicker) { $('fdir').click(); return; }
+  let dh;
+  try { dh = await window.showDirectoryPicker({ id:'gingaFonts', mode:'readwrite' }); }
+  catch (err) { return; }                                   // cancelled
+  try { await useDirectory(dh, true); }
+  catch (err) { alert('Папка не читается: ' + err.message); }
+};
+
+(async () => {
+  const btn = $('dirRestore');
+  if (!window.indexedDB || !window.showDirectoryPicker) return;
+  let dh = null;
+  try { dh = await recallDir(); } catch (e) { return; }
+  if (!dh) return;
+  let p = 'prompt';
+  try { p = await dh.queryPermission({ mode:'readwrite' }); } catch (e) { return; }
+  if (p === 'granted') {
+    try { await useDirectory(dh, false); markSaved('папка восстановлена: ' + dh.name); return; }
+    catch (e) { /* fall through to the button */ }
+  }
+  if (!btn) return;
+  btn.style.display = '';
+  btn.onclick = async () => {
+    let q = 'denied';
+    try { q = await dh.requestPermission({ mode:'readwrite' }); } catch (e) {}
+    if (q !== 'granted') { markSaved('доступ к папке не выдан'); return; }
+    btn.style.display = 'none';
+    try { await useDirectory(dh, false); markSaved('папка восстановлена: ' + dh.name); }
+    catch (e) { alert('Папка не читается: ' + e.message); }
+  };
+})();
+
+$('fdir').onchange = async e => {
+  // Fallback path: a plain folder input gives readable files but no way to
+  // write back, so saving will have to ask for a location once.
+  projectsDir = drawnDir = null; projHandle = null;
+  await indexFiles([...e.target.files]
+    .filter(f => !(f.webkitRelativePath || '').split('/').slice(0, -1).some(SKIP_DIR))
+    .map(f => ({ name: f.name, rel: f.webkitRelativePath || f.name, file: f, handle: null })));
+  noteTarget(null);
+};
+
+/* How many letters a project actually holds. A blank starter file used to be
+   labelled "ваша работа" exactly like a finished font, which is a lie the list
+   should not tell. Counted by regex rather than JSON.parse: the embedded atlas
+   makes these files megabytes, and only the codes are needed. */
+async function cyrCount(file) {
+  try {
+    const m = (await file.text()).match(/"code":\s*\d+/g);
+    if (!m) return 0;
+    let n = 0;
+    for (const s of m) { const v = +s.slice(s.indexOf(':') + 1); if (v >= 0x400 && v <= 0x52F) n++; }
+    return n;
+  } catch (e) { return 0; }
+}
+
+async function fillFontPick() {
   const sel = $('fontPick');
   sel.innerHTML = '<option value="">— шрифт —</option>';
   let n = 0, withWork = 0;
   for (const name of Object.keys(fontFiles).sort()) {
     const r = fontFiles[name];
     if (!r.project && !(r.png && r.json)) continue;
+    let label = name;
+    if (r.project) {
+      r.cyr = await cyrCount(r.project);
+      label = r.cyr > 0 ? ('★ ' + name + ' — ваши буквы: ' + r.cyr)
+                        : (name + ' — заготовка, букв нет');
+      if (r.cyr > 0) withWork++;
+    }
     const o = document.createElement('option');
-    o.value = name;
-    o.textContent = r.project ? ('★ ' + name + ' — ваша работа') : name;
+    o.value = name; o.textContent = label;
     sel.appendChild(o); n++;
-    if (r.project) withWork++;
   }
-  markSaved(n ? ('шрифтов ' + n + (withWork ? ', со звёздочкой ваша работа: ' + withWork : ''))
+  markSaved(n ? ('шрифтов ' + n + (withWork ? ', с вашими буквами: ' + withWork : ''))
               : 'в папке нет ни атласов, ни проектов');
-};
+  return n;
+}
 
 $('fontPick').onchange = async () => {
   const name = $('fontPick').value;
   if (!name || !fontFiles[name]) return;
   const rec = fontFiles[name];
+  try { localStorage.setItem(LAST_FONT, name); } catch (e) {}
+  // Saving goes back to whatever file this font came from, so switching fonts
+  // must never leave the previous font's handle behind.
+  projHandle = rec.projectHandle || null;
+  noteTarget(projHandle ? ('projects/' + rec.project.name)
+                        : (projectsDir ? ('projects/' + name + '.json') : null));
 
   // Saved work wins over the clean source -- that is what "my font" means.
   if (rec.project) {
@@ -725,7 +1193,9 @@ $('fontPick').onchange = async () => {
   baselineUnits = table.baseline_units || 0;
   glyphs = (table.glyphs || []).map(g => ({
     ch: g.ch, code: g.code, x: g.x, y: g.y, w: g.w, h: g.h,
-    left: g.left, top: g.top, adv: g.advance != null ? g.advance : g.adv,
+    // Both fields are stored raw in the table: 65529 means -7, not 65529.
+    left: sgnUnit(g.left), top: sgnUnit(g.top),
+    adv: g.advance != null ? g.advance : g.adv,
     isNew: false }));
   sel = -1; undoStack = []; redoStack = [];
   const url = await new Promise(res => {
@@ -737,39 +1207,66 @@ $('fontPick').onchange = async () => {
   });
 };
 
+/* Bring a repainted atlas back in. Every rectangle in the project is an address
+   into this bitmap, so a different size would silently move every glyph -- that
+   is worth refusing rather than repairing. */
 $('fimg').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
+  e.target.value = '';
   const r = new FileReader();
-  r.onload = () => setAtlas(r.result, f.name, fit);
+  r.onload = () => {
+    const probe = new Image();
+    probe.onload = () => {
+      if (img && (probe.width !== img.width || probe.height !== img.height)) {
+        alert('Размер не совпадает: у атласа ' + img.width + '×' + img.height +
+              ', у картинки ' + probe.width + '×' + probe.height +
+              '.\nРазметка привязана к пикселям, поэтому импорт отменён.');
+        return;
+      }
+      pushUndo();
+      setAtlas(r.result, atlasName || f.name, () => {
+        markSaved('картинка заменена: ' + f.name); autosave();
+      });
+    };
+    probe.onerror = () => alert('Не удалось прочитать картинку');
+    probe.src = r.result;
+  };
   r.readAsDataURL(f);
 };
-$('fjson').onchange = e => {
-  const f = e.target.files[0]; if (!f) return;
-  f.text().then(t => {
-    const j = JSON.parse(t);
-    pushUndo();
-    fontName = j.font || fontName; scale = j.scale || scale;
-    baselineUnits = j.baseline_units != null ? j.baseline_units : baselineUnits;
-    const base = (j.glyphs || []).map(g => ({
-      ch: g.ch, code: g.code, x: g.x, y: g.y, w: g.w, h: g.h,
-      left: g.left, top: g.top, adv: g.advance != null ? g.advance : g.adv, isNew: false }));
-    glyphs = base.concat(glyphs.filter(g => g.isNew));
-    sel = -1; refresh();
-  }).catch(err => alert('Не читается JSON: ' + err.message));
+
+$('expPng').onclick = async () => {
+  if (!atlasData) { alert('Атлас не загружен'); return; }
+  const name = atlasName || ((fontName || 'font') + '.png');
+  const blob = await (await fetch(atlasData)).blob();
+  if (drawnDir) {
+    try {
+      const h = await drawnDir.getFileHandle(name, { create:true });
+      const w = await h.createWritable(); await w.write(blob); await w.close();
+      markSaved('атлас выгружен в drawn/' + name);
+      return;
+    } catch (err) { /* fall through to a plain download */ }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  markSaved('атлас выгружен: ' + name);
 };
 function applyProject(j, then) {
   const rb = $('restoreBar'); if (rb) rb.style.display = 'none';
   fontName = j.font || fontName; scale = j.scale || 3;
   baselineUnits = j.baseline_units || 0; atlasName = j.atlas_png || atlasName;
+  spaceAdv = (j.space_adv == null) ? null : j.space_adv;
+  showSpace();
   glyphs = j.glyphs || []; sel = -1; undoStack = []; redoStack = [];
-  guideY = (j.guide_y == null) ? null : j.guide_y;
-  setVal('guideVal', guideY == null ? '' : guideY);
+  setGuide(j.guide_y == null ? null : j.guide_y);
   if (j.atlas_data) setAtlas(j.atlas_data, j.atlas_png, () => { fit(); if (then) then(); });
   else { refresh(); if (then) then(); }
 }
 $('fproj').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
-  f.text().then(t => applyProject(JSON.parse(t)))
+  e.target.value = '';
+  projHandle = null; noteTarget(null);   // this path cannot write back
+  f.text().then(t => applyProject(JSON.parse(t), () => markSaved('открыт ' + f.name)))
    .catch(err => alert('Не читается проект: ' + err.message));
 };
 
@@ -780,6 +1277,7 @@ function projectJSON(withAtlas = true) {
     atlas_size: img ? [img.width, img.height] : null,
     atlas_data: withAtlas ? atlasData : '',
     scale, baseline_units: baselineUnits, guide_y: guideY,
+    space_adv: spaceAdv,
     glyphs
   }, null, 1);
 }
@@ -835,8 +1333,64 @@ function download(name, text) {
   a.href = URL.createObjectURL(b); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-function saveProject() { download((fontName || 'font') + '_project.json', projectJSON()); }
+
+/* One save, one file. The browser's download path renames every repeat to
+   "(1)", "(2)", which turned a day of drawing into a pile of near-identical
+   projects; a retained file handle writes over the same name instead. */
+async function writeTo(handle, text) {
+  if (handle.queryPermission) {
+    let p = await handle.queryPermission({ mode:'readwrite' });
+    if (p !== 'granted') p = await handle.requestPermission({ mode:'readwrite' });
+    if (p !== 'granted') return false;
+  }
+  const w = await handle.createWritable();
+  await w.write(text); await w.close();
+  return true;
+}
+
+async function saveProject() {
+  const text = projectJSON();
+  const fname = (fontName || 'font') + '.json';
+  try {
+    if (!projHandle && projectsDir)
+      projHandle = await projectsDir.getFileHandle(fname, { create:true });
+    if (!projHandle && window.showSaveFilePicker)
+      projHandle = await window.showSaveFilePicker({
+        id: 'gingaProject', suggestedName: fname,
+        types: [{ description:'Проект Glyph Mapper', accept:{ 'application/json':['.json'] } }],
+      });
+    if (projHandle) {
+      if (await writeTo(projHandle, text)) {
+        noteTarget(projHandle.name);
+        markSaved('сохранено в ' + projHandle.name);
+        return;
+      }
+      projHandle = null;                       // permission refused: fall back
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;   // the picker was cancelled
+    projHandle = null;
+  }
+  download(fname, text);
+  markSaved('сохранено как загрузка ' + fname);
+}
 $('save').onclick = saveProject;
+
+$('openProj').onclick = async () => {
+  if (!window.showOpenFilePicker) { $('fproj').click(); return; }
+  let h;
+  try {
+    [h] = await window.showOpenFilePicker({
+      id: 'gingaProject', multiple: false,
+      types: [{ description:'Проект Glyph Mapper', accept:{ 'application/json':['.json'] } }],
+    });
+  } catch (err) { return; }
+  try {
+    const j = JSON.parse(await (await h.getFile()).text());
+    projHandle = h; noteTarget(h.name);
+    applyProject(j, () => markSaved('открыт ' + h.name));
+  } catch (err) { alert('Не читается проект: ' + err.message); }
+};
 
 /* ---------- view ---------- */
 function fit() {
@@ -858,6 +1412,72 @@ $('clearAuto').onclick = () => {
   try { localStorage.removeItem(akey()); } catch (e) {}
   markSaved('автосохранение очищено');
 };
+
+/* Preview lines, each aimed at a different failure. One long free-text field
+   cannot do all of these at once, and the interesting defects only show up in
+   specific company: a letter that looks fine alone drifts apart next to Г or Л,
+   and descenders only misbehave beside letters that sit on the line. */
+/* ---------- случайная строка из игры ----------
+   Придуманные пресеты показывают то, что автор пресета догадался проверить.
+   Настоящий текст показывает то, что игрок увидит на самом деле: там свои
+   сочетания букв, свои длины и своя пунктуация. Строки берутся из
+   review/all.tsv -- того же файла, из которого собирается перевод. */
+let LINES = [];
+let lineIdx = 0;
+
+async function loadLines() {
+  const btn = $('pvRandom');
+  try {
+    const r = await fetch('../review/all.tsv', { cache: 'no-store' });
+    if (!r.ok) throw new Error('нет доступа к таблице');
+    const rows = (await r.text()).replace(/\r\n/g, '\n').split('\n');
+    const head = rows.shift().split('\t');
+    const iRu = head.indexOf('ru'), iFin = head.indexOf('final');
+    const seen = new Set();
+    for (const row of rows) {
+      const c = row.split('\t');
+      // финальный вариант, если он есть: он и попадёт в игру
+      const t = ((c[iFin] || '').trim() || (c[iRu] || '')).trim();
+      if (!t) continue;
+      for (const part of t.split('\\n')) {           // перенос -- отдельная строка экрана
+        const line = part.trim();
+        if (line.length < 2 || seen.has(line)) continue;
+        seen.add(line);
+        LINES.push(line);
+      }
+    }
+    shuffle(LINES);
+    if (btn) btn.title = 'Случайная строка из игры, всего ' + LINES.length + ' (Alt+R)';
+  } catch (e) {
+    if (btn) {
+      btn.disabled = true;
+      btn.title = 'Строки не загрузились: ' + e.message
+                + '. Откройте редактор через «Редактор шрифтов.cmd».';
+    }
+  }
+}
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+}
+
+/* Идём по перемешанному списку по кругу, а не тянем случайный индекс каждый
+   раз: иначе одна и та же строка выпадает по два-три раза подряд. */
+function randomLine() {
+  if (!LINES.length) return;
+  if (lineIdx >= LINES.length) { shuffle(LINES); lineIdx = 0; }
+  $('pvText').value = LINES[lineIdx++];
+  drawPreview();
+}
+
+if ($('pvRandom')) $('pvRandom').onclick = randomLine;
+addEventListener('keydown', e => {
+  if (e.altKey && (e.code === 'KeyR')) { e.preventDefault(); randomLine(); }
+});
+loadLines();
 
 $('pvText').addEventListener('input', drawPreview);
 $('pvZoom').addEventListener('change', drawPreview);

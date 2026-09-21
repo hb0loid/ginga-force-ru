@@ -2,5 +2,6 @@
 # game files with the tools in tools/. See README "State of play".
 build/
 extracted/
+textures/original/
 __pycache__/
 *.pyc

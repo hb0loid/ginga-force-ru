@@ -1,0 +1,96 @@
+n	scene	char	keys	cue	lines	sec	expect_sec	ja	en	ru	wav	voiced	status	note	ru_draft
+1	E01	NI	E01-03-NI	E01-01-NI	1	4.55	5.2	操業停止中のセプトニウム採掘場で\n採掘メカが暴走しています	There are runaway excavation mecha\nat the shut-down septonium mines.	На закрытых шахтах септония\nвышли из-под контроля проходческие машины.	NI_Nina/E01-01-NI.wav		ok		
+2	E01	NI	E01-04-NI	E01-02-NI	1	3.27	4.2	採掘場に向かい、暴走した原因を\n突き止めてください	Head to the mines and find out\nwhat caused the mecha to go haywire.	Отправляйтесь на шахты и выясните,\nиз-за чего они взбесились.	NI_Nina/E01-02-NI.wav		ok		
+3	E01	AL	E01-06-AL	E01-04-AL	1	1.77	1.4	原因ったってなー	Find out the cause?	Выяснить причину?	AL_Alex/E01-04-AL.wav		ok		
+4	E01	AL	E01-07-AL	E01-05-AL	1	3.38	3.9	そんなんちょっと行ったところで\n分かるもんなのか？	Just go there and find it out, huh?	Просто приехать и выяснить, да?	AL_Alex/E01-05-AL.wav		ok		
+5	E01	MA	E01-08-MA	E01-06-MA	1	2.36	3.0	これも任務よ、行くだけ\n行ってみましょう	Those are the orders.\nLet’s just go and see what we can find.	Такой приказ.\nСъездим и посмотрим, что найдём.	MA_Margaret/E01-06-MA.wav		ok		
+6	E02	AL	E02-02-AL	E02-01-AL	1	2.44	1.6	さっそくお出迎えか！	They came to welcome us already!	Нас уже встречают!	AL_Alex/E02-01-AL.wav		ok		
+7	E02	MA	E02-03-MA	E02-02-MA	1	3.65	4.0	採掘施設のメカだから\nなるべく壊したくないけど	I’d like to keep the destruction of the mine’s mecha\nto a minimum, but...	Хотелось бы поменьше ломать шахтные машины,\nно...	MA_Margaret/E02-02-MA.wav		ok		
+8	E02	MA	E02-04-MA	E02-03-MA	1	1.72	2.0	これじゃしょうがないかしら	It doesn’t look like there’s much else we can do.	Похоже, выбора у нас особо нет.	MA_Margaret/E02-03-MA.wav		ok		
+9	E03	AL	E03-01-AL	E03-01-AL	1	2.61	2.1	トロッコまで暴走してるな	Even the minecarts are going mad.	Даже вагонетки взбесились.	AL_Alex/E03-01-AL.wav		ok		
+10	E03	MA	E03-02-MA	E03-02-MA	1	2.14	2.4	何か貨物を載せてるみたいね	It looks like they’re carrying something.	Похоже, они что-то везут.	MA_Margaret/E03-02-MA.wav		ok		
+11	E03	NI	E03-03-NI	E03-03-NI	1	4.36	5.6	トロッコに積載されているのは\n高純度のセプトニウム鉱石のようです	It appears the minecarts are carrying\nhigh-grade septonium ore.	Судя по всему, вагонетки везут\nруду септония высокого качества.	NI_Nina/E03-03-NI.wav		ok		
+12	E03	NI	E03-04-NI	E03-04-NI	1	3.76	4.8	価値の高いものなので\nなるべく壊さずに回収してください	It’s a very precious material so try to recover it\nwith as little damage as possible.	Материал очень ценный, постарайтесь вернуть его\nс наименьшими повреждениями.	NI_Nina/E03-04-NI.wav		ok		
+13	E03	AL	E03-05-AL	E03-05-AL	1	2.71	2.6	回収ったって\nどうすりゃいいんだよ	How are we supposed\nto go about recovering it?	И как нам его\nвозвращать?	AL_Alex/E03-05-AL.wav		ok		
+14	E03	MA	E03-06-MA	E03-06-MA	1	3.76	4.7	荷台のトロッコは壊さずに\n動力車だけ壊したらどうかしら？	Try to take down the engine at the front\nwithout damaging the cargo carts.	Попробуй сбить тягач впереди,\nне повредив грузовые вагонетки.	MA_Margaret/E03-06-MA.wav		ok		
+15	E03	NI	E03-07-NI	E03-07-NI	1	2.30	2.4	名案ですね\nそれでいきましょう	Good idea.\nLet’s proceed with that.	Хорошая мысль.\nТак и поступим.	NI_Nina/E03-07-NI.wav		ok		
+16	E03	AL	E03-08-AL	E03-08-AL	1	2.15	1.5	よっしゃ\nやってみるぜ	Roger that.\nLet’s try it out.	Принято.\nПопробуем.	AL_Alex/E03-08-AL.wav		ok		
+17	E03	NI	E03-10-NI	E03-10-NI	1	3.47	3.9	暴走メカのほかに\n何者かの生体反応があります	I’m detecting a biological signal\namong all those mecha.	Среди машин фиксирую\nбиологический сигнал.	NI_Nina/E03-10-NI.wav		ok		
+18	E03	AL	E03-11-AL	E03-11-AL	1	2.24	2.8	そいつがメカを暴走させてるのか？	Maybe it’s whoever made them\nlose control in the first place.	Может, это тот, кто их\nи свёл с ума.	AL_Alex/E03-11-AL.wav		ok		
+19	E03	NI	E03-12-NI	E03-12-NI	1	0.97	1.1	わかりません	I can’t say.	Не могу сказать.	NI_Nina/E03-12-NI.wav		ok		
+20	E04	GE	E04-02-GE	E04-01-GE	1	2.85	3.0	おまえらここで\nなにをしとるんぢゃー！	What in tarnation\nare you kids doing here?	Какого лешего\nвы тут забыли, малолетки?	GE_Genzo/E04-01-GE.wav		ok		
+21	E04	MA	E04-03-MA	E04-02-MA	1	1.13	0.6	きゃっ、なに！？	Eep, who was that?!	Ой, это ещё кто?!	MA_Margaret/E04-02-MA.wav		ok		
+22	E04	AL	E04-04-AL	E04-03-AL	1	3.40	3.3	さてはおまえが\nメカを暴走させた犯人か！？	A-ha! Are you the one who made\nthe mecha lose control?	Ага! Так это ты свёл\nмашины с ума?	AL_Alex/E04-03-AL.wav		ok		
+23	E04	GE	E04-05-GE	E04-04-GE	1	1.39	1.6	なにをいっとるんだ？	What are you going on about?	Ты о чём вообще?	GE_Genzo/E04-04-GE.wav		ok		
+24	E04	GE	E04-06-GE	E04-05-GE	1	4.55	3.9	ああ、ワシの採掘メカ達が\nこんなになってしまって……	Yeh, my excavation mecha are acting\na little out of character today...	Ну да, мои проходчики нынче\nведут себя малость не как обычно...	GE_Genzo/E04-05-GE.wav		ok		
+25	E04	MA	E04-07-MA	E04-06-MA	1	1.89	1.8	採掘場の作業員かしら？	Um, are you a miner here?	Простите, вы здешний шахтёр?	MA_Margaret/E04-06-MA.wav		ok		
+26	E04	GE	E04-08-GE	E04-07-GE	1	3.82	3.5	も、もしや、ワシの採掘場を\n荒らしているのは	Hold on a gosh darn minute, are you the ones\nmessing with my mine?	А ну-ка постой, это не вы ли\nлезете в мою шахту?	GE_Genzo/E04-07-GE.wav		ok		
+27	E04	GE	E04-09-GE	E04-08-GE	1	2.35	1.5	おまえらかぁ～～～	Are yaaa?!	Вы-ы?!	GE_Genzo/E04-08-GE.wav		ok		
+28	E04	AL	E04-10-AL	E04-09-AL	1	3.56	3.8	おいおい、こっちは\n止めに来てやったっていうのに	Whoa, wait, we only came here\nto stop the runaway mecha.	Так, погоди, мы приехали только\nостановить взбесившиеся машины.	AL_Alex/E04-09-AL.wav		ok		
+29	E04	MA	E04-11-MA	E04-10-MA	1	2.85	2.9	ちょっとアンタ！\n人の話を聞きなさいよ！	Sir!\nYou’re not listening to us!	Уважаемый!\nВы нас не слушаете!	MA_Margaret/E04-10-MA.wav		ok		
+30	E04	GE	E04-12-GE	E04-11-GE	1	3.67	2.9	うるさい、そんな攻撃が\n当たるものか？	Hush up! Ya ain’t gon’ hit with attacks like those!	Цыц! Такими ударами меня не проймёшь!	GE_Genzo/E04-11-GE.wav		ok		
+31	E05	GE	E05-01-GE	E05-01-GE	1	4.49	4.1	ワシの仕事場を荒らすやつは\nさっさと出て行け～～！	If yer here to make a mess in my mine\nthen get the hell out!	Ежели приехали ломать мою шахту —\nубирайтесь к чёрту!	GE_Genzo/E05-01-GE.wav		ok		
+32	E05	NI	E05-03-NI	E05-03-NI	1	2.48	3.1	さきほどの人物の素性が判明しました	We’ve confirmed the identity\nof the signal from before.	Мы установили, откуда\nбыл тот сигнал.	NI_Nina/E05-03-NI.wav		ok		
+33	E05	NI	E05-04-NI	E05-04-NI	1	4.49	4.8	ここ第6セプトニウム採掘場の現場主任\nシゲタ・ゲンゾウ です	His name is Genzo Shigeta.\nHe’s the chief there at Septonium Mine 6.	Его зовут Гэндзо Сигэта.\nОн начальник шестой шахты септония.	NI_Nina/E05-04-NI.wav		ok		
+34	E05	NI	E05-05-NI	E05-05-NI	1	4.93	6.3	どうやら、採掘現場への執着が強すぎて\nいろいろ問題を起こしていたようです	It seems his strong attachment to the mines\nhas caused some trouble in the past.	Похоже, его привязанность к шахтам\nуже приводила к неприятностям.	NI_Nina/E05-05-NI.wav		ok		
+35	E05	NI	E05-06-NI	E05-06-NI	1	4.22	5.3	そのため操業停止になっていましたが\n相当未練があったようですね	It’s also the reason why the mines were shut down.\nThat must be quite the attachment.	Из-за этого шахты и закрыли.\nВот такая привязанность.	NI_Nina/E05-06-NI.wav		ok		
+36	E05	MA	E05-07-MA	E05-07-MA	1	2.87	2.8	仕事熱心も度を過ぎると問題だわ	It’s good be passionate about your job\nbut this is a bit much.	Любить свою работу хорошо,\nно это уже перебор.	MA_Margaret/E05-07-MA.wav		ok		
+37	E05	AL	E05-08-AL	E05-08-AL	1	1.49	1.0	まったくだぜ	You said it!	И не говори!	AL_Alex/E05-08-AL.wav		ok		
+38	E05	AL	E05-09-AL	E05-09-AL	1	2.13	2.8	あいつまで暴走してるんじゃないか？	His mecha’s not the only thing that’s gone haywire.	Не только его машины сошли с ума.	AL_Alex/E05-09-AL.wav		ok		
+39	E05	MA	E05-10-MA	E05-10-MA	1	1.33	0.7	まさかね……	You don’t mean...	Ты хочешь сказать...	MA_Margaret/E05-10-MA.wav		ok		
+40	E05	NI	E05-11-NI	E05-11-NI	1	3.65	4.8	ひとまずこのまま、施設下部に進み\n調査を続行してください	For now, please proceed further down into the facility\nand continue the investigation.	Пока продвигайтесь вглубь объекта\nи продолжайте расследование.	NI_Nina/E05-11-NI.wav		ok		
+41	E05	AL	E05-12-AL	E05-12-AL	1	1.56	0.4	了解	Roger.	Принято.	AL_Alex/E05-12-AL.wav		проверить	длительность не сходится: 1.6 с против ожидаемых 0.4 с	
+42	E06	MA	E06-01-MA	E06-01-MA	1	2.74	2.9	下方向からロックオン反応\n注意して！	We’re being locked on to from below.\nLook out!	Нас берут на прицел снизу.\nОсторожно!	MA_Margaret/E06-01-MA.wav		ok		
+43	E06	NI	E06-02-NI	E06-02-NI	1	2.00	2.8	おそらく掘削用のレーザーです	That is likely an excavation laser.	Скорее всего, это проходческий лазер.	NI_Nina/E06-02-NI.wav		ok		
+44	E06	NI	E06-03-NI	E06-03-NI	1	2.47	2.5	もし当たったら\n溶けちゃいますよ？	If it hits you, you’re toast!	Попадёт — и от вас останутся угольки!	NI_Nina/E06-03-NI.wav		ok		
+45	E06	AL	E06-04-AL E06-05-AL	E06-04-AL	2	2.02	1.8	溶けちゃいますよ？\nじゃない！！	Toast?!\nNot funny!	Угольки?!\nНе смешно!	AL_Alex/E06-04-AL.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+46	E06	AL	E06-06-AL	E06-06-AL	1	2.00	1.8	こっちの身にもなれって	Wanna trade places?	Хочешь поменяться местами?	AL_Alex/E06-06-AL.wav		ok		
+47	E06	NI	E06-07-NI	E06-07-NI	1	2.87	2.8	冗談ですよ\n気をつけてくださいね	Just kidding!\nPlease be careful.	Шучу!\nПожалуйста, будьте осторожны.	NI_Nina/E06-07-NI.wav		ok		
+48	E07	GE	E07-01-GE	E07-01-GE	1	2.98	2.4	おまえら～～\nユルさんぞ～～	Why I oughta!\nYou’re not getting away now!	Ах вы!\nТеперь не уйдёте!	GE_Genzo/E07-01-GE.wav		ok		
+49	E07	MA	E07-02-MA	E07-02-MA	1	0.64	0.3	きゃっ！	Eeek!	Ай!	MA_Margaret/E07-02-MA.wav		ok		
+50	E07	AL	E07-03-AL	E07-03-AL	1	0.90	0.7	また出た！！	He’s back!	Он вернулся!	AL_Alex/E07-03-AL.wav		ok		
+51	E07	MA	E07-04-MA	E07-04-MA	1	1.70	1.5	油断ならないわね	Don’t let your guard down.	Не теряй бдительности.	MA_Margaret/E07-04-MA.wav		ok		
+52	E08	MA	E08-01-MA	E08-01-MA	1	2.84	2.9	またトロッコよ\nさっきより数が多いわ	The minecarts are back.\nThere’s more than before, too!	Вагонетки снова здесь.\nИ их больше, чем было!	MA_Margaret/E08-01-MA.wav		ok		
+53	E08	NI	E08-02-NI	E08-02-NI	1	3.21	3.8	数が多いからって\nやけにならないでくださいね	It may seem like a lot,\nbut try to stay cool.	Их много, но постарайтесь\nсохранять хладнокровие.	NI_Nina/E08-02-NI.wav		ok		
+54	E08	AL	E08-03-AL	E08-03-AL	1	3.81	3.5	わかってるよ\nどっかの暴走オヤジとは違うぜ	Don’t worry.\nI’m not like a certain rampaging old man.	Не волнуйся.\nЯ не как один буйный дед.	AL_Alex/E08-03-AL.wav		ok		
+55	E08	AL	E08-04-AL	E08-04-AL	1	2.09	2.9	動力車だけ破壊すればいいんだよな	If I just destroy the engines we’re all set, right?	Достаточно сбивать тягачи, верно?	AL_Alex/E08-04-AL.wav		ok		
+56	E08	MA	E08-05-MA	E08-05-MA	1	2.84	2.9	分かってるなら\nさっさと手を動かして	If you get it, do it.	Понял — так и делай.	MA_Margaret/E08-05-MA.wav		ok		
+57	E08	AL	E08-06-AL	E08-06-AL	1	2.63	1.8	へいへい、手厳しいこと	That’s a little harsh.	Это уже слишком сурово.	AL_Alex/E08-06-AL.wav		ok		
+58	E09	GE	E09-01-GE	E09-01-GE	1	3.60	4.0	おまえらまだワシのメカ達を\n苦しめるつもりか～	Are you whipper-snappers still\nbullying my poor mecha?	Всё изгаляетесь, сопляки,\nнад моими бедными машинами?	GE_Genzo/E09-01-GE.wav		ok		
+59	E09	AL	E09-02-AL	E09-02-AL	1	2.53	3.1	だから止めに来たんだって\n言ってるだろ！	We’ve been telling you this whole time,\nwe’re here to stop them!	Мы вам всё это время твердим,\nчто приехали их остановить!	AL_Alex/E09-02-AL.wav		ok		
+60	E09	GE	E09-03-GE	E09-03-GE	1	4.09	3.8	うるさい、さっさとワシの\n採掘場から出て行け～	And I’m telling you to be quiet and get outta my mine!	А я твержу: замолчи и вон из моей шахты!	GE_Genzo/E09-03-GE.wav		ok		
+61	E10	GE	E10-03-GE	E10-02-GE	1	4.45	3.3	出て行かないというのなら\nこうしてやる！！	And if ya won’t leave,\nthen take this!	А коли не уйдёте,\nто вот вам!	GE_Genzo/E10-02-GE.wav		ok		
+62	E10	MA	E10-05-MA	E10-05-MA	1	1.85	1.0	きゃっ、何て攻撃！？	Eek, what’s he doing?!	Ай, что он делает?!	MA_Margaret/E10-05-MA.wav		ok		
+63	E10	AL	E10-06-AL	E10-06-AL	1	3.77	3.8	うぉい、あれホントに\nただのシーリングマシンか？	Hey! That’s no ordinary sealing machine, is it?	Эй! Это ведь не простая проходческая машина?	AL_Alex/E10-06-AL.wav		ok		
+64	E10	MA	E10-07-MA	E10-07-MA	1	1.91	2.6	ニーナ、あのマシンのスペックは？	Nina, what are the specs on that machine?	Нина, что это за машина?	MA_Margaret/E10-07-MA.wav		ok		
+65	E10	NI	E10-08-NI	E10-08-NI	1	3.90	2.9	型式番号 EV-V05\n通称 フライングモール	Model Number: EV-V05\nCode name: Flying Mole	Модель: EV-V05\nКодовое имя: Flying Mole	NI_Nina/E10-08-NI.wav		ok		
+66	E10	NI	E10-09-NI E10-10-NI E10-11-NI	E10-09-NI	3	11.47	14.1	セプトニウムエネルギー開発の\n要として投入されたマシンですが\n掘削機としての性能が非常に高く\n戦闘用にも転用されかねないとして\n現場投入時に議論を呼んだ機体です	It was touted as the cornerstone\nof septonium energy development,\nwith supreme capabilities as an excavator.\nIt also can be utilized for combat.\nIt caused some controversy when it was first introduced,	Её преподносили как основу\nразработки энергии септония:\nпревосходные проходческие возможности.\nПригодна и для боя.\nПри появлении она вызвала споры,	NI_Nina/E10-09-NI.wav		склеено	одна запись читает 3 реплики подряд — озвучивать их надо одним файлом	
+67	E10	NI	E10-12-NI E10-13-NI	E10-12-NI	2	6.50	7.3	結局はエネルギー開発推進派の\nマグニ社幹部により\n半ば強引に現場に投入されています	but ended up being pushed through\nby the leaders of Magni Corp.,\ndriven by their desire for furthering energy development.	но её протащило\nруководство «Магни»,\nодержимое развитием энергетики.	NI_Nina/E10-12-NI.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+68	E10	AL	E10-14-AL	E10-14-AL	1	3.41	3.4	物騒なもんを物騒なヤツが\n使ってやがるぜ！	I don’t know what’s crazier,\nthe machine or the guy driving it!	Не знаю, что безумнее —\nмашина или тот, кто в ней сидит!	AL_Alex/E10-14-AL.wav		ok		
+69	E11	GE	E11-01-GE	E11-01-GE	1	2.41	2.4	どうだ、ワシに付いてこれるか？	Ho ho, think ya can keep up with me?	Хо-хо, думаете, угонитесь за мной?	GE_Genzo/E11-01-GE.wav		ok		
+70	E11	AL	E11-02-AL	E11-02-AL	1	2.75	2.3	くっ、岩石を掘り進んでやがる！	Gah, he’s digging right into the rocks!	Ох, он вгрызается прямо в породу!	AL_Alex/E11-02-AL.wav		ok		
+71	E11	MA	E11-03-MA	E11-03-MA	1	1.13	1.7	あとを付いて行ける？	Can you follow?	Сможешь пройти следом?	MA_Margaret/E11-03-MA.wav		ok		
+72	E11	AL	E11-04-AL	E11-04-AL	1	1.13	0.7	マジかよ？	You serious?!	Ты серьёзно?!	AL_Alex/E11-04-AL.wav		ok		
+73	E11	AL	E11-05-AL	E11-05-AL	1	1.87	0.9	うおぉーー！！	Waaahhh!	А-а-а!	AL_Alex/E11-05-AL.wav		ok		
+74	E12	GE	E12-01-GE	E12-01-GE	1	2.58	1.9	くっ、まだ付いてくる気か	Hmph, you still lookin’ to play, huh?	Хм, всё ещё поиграть охота?	GE_Genzo/E12-01-GE.wav		ok		
+75	E12	AL	E12-02-AL	E12-02-AL	1	2.54	2.0	ひゃー、埋まるかと思ったぜ	Whew, I thought we were going to be buried!	Уф, я думал, нас завалит!	AL_Alex/E12-02-AL.wav		ok		
+76	E12	MA	E12-03-MA	E12-03-MA	1	3.90	3.0	あらっ？キレイな光……\nセプトニウム鉱石ね	Hm? That light is so pretty...\nit must be coming from the septonium ore.	М? Какой красивый свет...\nНаверное, от руды септония.	MA_Margaret/E12-03-MA.wav		ok		
+77	E12	AL	E12-04-AL	E12-04-AL	1	4.40	5.0	そんなこと言ってる場合かよ\nどんどん攻撃が激しくなってるぞ	Now’s not the time for that!\nIt’s getting serious in here!	Не время любоваться!\nТут всё серьёзно!	AL_Alex/E12-04-AL.wav		ok		
+78	E13	MA	E13-02-MA	E12-05-MA	1	1.35	1.7	また突っ込んでくるわ	He’s burrowing in again.	Он снова уходит в породу.	MA_Margaret/E12-05-MA.wav		ok		
+79	E13	GE	E13-04-GE	E12-07-GE	1	2.95	2.9	ここの鉱石は全部\nワシのもんじゃ～～	All this ore you see here\nbelongs to me!	Вся руда, что вы тут видите,\nмоя!	GE_Genzo/E12-07-GE.wav		ok		
+80	E13	MA	E13-06-MA	E12-09-MA	1	2.01	1.7	むちゃくちゃ言ってるわね	A little off our rocker, are we?	Мы, кажется, немного не в себе?	MA_Margaret/E12-09-MA.wav		ok		
+81	E13	MA	E13-07-MA	E12-10-MA	1	1.55	1.8	早く捕まえちゃいましょう	Let’s hurry up and stop this.	Давай уже это прекратим.	MA_Margaret/E12-10-MA.wav		ok		
+82	E13	AL	E13-08-AL	E12-11-AL	1	1.43	1.1	わかってるって	I got it!	Понял!	AL_Alex/E12-11-AL.wav		ok		
+83	E14	GE	E14-03-GE		1		1.0	ひゃぁぁぁーーー	Agghhh!	А-а-а!			без озвучки	реплика есть, оригинального клипа нет	
+84	E14	AL	E14-04-AL	E13-01-AL	1	0.93	0.5	よっしゃ	Aw yeah!	Есть!	AL_Alex/E13-01-AL.wav		ok		
+85	E14	GE	E14-05-GE	E13-02-GE	1	4.93	1.8	ううぅ……\nワシの職場を返せぇ……	M-my mines...\nGive them back...	М-мои шахты...\nВерните...	GE_Genzo/E13-02-GE.wav		проверить	длительность не сходится: 4.9 с против ожидаемых 1.8 с	
+86	E14	MA	E14-06-MA	E13-03-MA	1	1.66	0.9	ご愁傷様ね	Sorry, no can do, sir.	Простите, никак нельзя.	MA_Margaret/E13-03-MA.wav		ok		
+87	E14	MA	E14-07-MA	E13-04-MA	1	2.50	2.7	ニーナ、何か暴走の原因は掴めた？	Nina, did you find out anything about\nwhy things went haywire?	Нина, удалось выяснить,\nиз-за чего всё вышло из строя?	MA_Margaret/E13-04-MA.wav		ok		
+88	E14	NI	E14-08-NI	E13-05-NI	1	3.51	4.4	やはりゲンゾウは、メカの暴走には\n関係ないようですね	Hmm, it seems Genzo didn’t have\nanything to do with the breakdown.	Хм, похоже, Гэндзо к поломке\nотношения не имеет.	NI_Nina/E13-05-NI.wav		ok		
+89	E14	NI	E14-09-NI	E13-06-NI	1	2.66	2.9	えっと、情報部から情報が来ています	I’m getting some information from MSS Intel.	Мне передают данные из разведки MSS.	NI_Nina/E13-06-NI.wav		ok		
+90	E14	NI	E14-10-NI	E13-07-NI	1	4.79	5.9	採掘場の管理システムに、何者かの\n不正アクセスを確認したとのことです	It was found that unauthorized personnel\naccessed the control system.	Установлено, что в систему управления\nбыл несанкционированный доступ.	NI_Nina/E13-07-NI.wav		ok		
+91	E14	NI	E14-11-NI E14-12-NI	E13-08-NI	2	8.60	9.3	採掘場の深層部まで来ても、物理的な\n原因は見つかりませんでしたから\n以降はMSS情報部が調査を\n行うことになります	No physical causes were found\nanywhere in the mine.\nMSS Intel will take care of further investigation.	Физических причин в шахте\nне обнаружено.\nДальнейшим расследованием займётся разведка MSS.	NI_Nina/E13-08-NI.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+92	E14	AL	E14-13-AL	E13-11-AL	1	2.89	2.5	なんだ、結局無駄足だったのかよ	So what, we’re just down here dragging our feet?	То есть мы тут просто топтались на месте?	AL_Alex/E13-11-AL.wav		ok		
+93	E14	AL	E14-14-AL	E13-12-AL	1	3.24	4.0	しかもあんな暴走オヤジと\nやり合う羽目になるし	Getting mixed up with some crazy old man?	И связались с полоумным дедом?	AL_Alex/E13-12-AL.wav		ok		
+94	E14	MA	E14-15-MA E14-16-MA	E13-13-MA	2	6.50	9.3	まああのゲンゾウっていう男は\n放っておいてもいずれ大問題を\n引き起こしていたでしょうから\n無駄じゃ無かったんじゃない？	Well, if we left old Genzo alone,\nhe might’ve brought along\nsome bigger problems\ndown the line, don’t you think?	Ну, если бы Гэндзо оставили в покое,\nон бы, чего доброго, натворил\nдел покрупнее\nсо временем, не думаешь?	MA_Margaret/E13-13-MA.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+95	E14	AL	E14-17-AL	E13-15-AL	1	2.51	2.6	まあ、そう言うことにしておくか	Yeah, I guess let’s end it there.	Да, пожалуй, на этом и закончим.	AL_Alex/E13-15-AL.wav		ok		

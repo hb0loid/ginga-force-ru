@@ -1,0 +1,573 @@
+<meta charset="utf-8">
+<title>Ginga Force — перевод и озвучка</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;
+         background:#0f1319; color:#e2e8f2; }
+  header { position:sticky; top:0; z-index:6; background:#141a23;
+            border-bottom:1px solid #253044; padding:9px 14px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  button, select, input[type=text] {
+    background:#1d2634; color:#e2e8f2; border:1px solid #33415a; border-radius:5px;
+    padding:5px 10px; font:inherit; cursor:pointer; }
+  button:hover { background:#26324a; }
+  button.primary { background:#2f855a; border-color:#48a97a; }
+  button:disabled { opacity:.4; cursor:default; }
+  input[type=text] { cursor:text; }
+  label.chk { display:inline-flex; align-items:center; gap:5px; color:#8593a8;
+              font-size:12px; cursor:pointer; user-select:none; }
+  .hint { color:#8593a8; font-size:12px; }
+  #stat { margin-left:auto; font-variant-numeric:tabular-nums; }
+  #bars { display:flex; gap:8px; margin-top:7px; }
+  .bar { flex:1; height:4px; background:#253044; border-radius:2px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; transition:width .2s; }
+  .bar.text i { background:#48a97a; }
+  .bar.voice i { background:#4a90e2; }
+  main { padding:0 14px 64px; }
+  table { border-collapse:collapse; width:100%; }
+  td { padding:6px 8px; border-bottom:1px solid #314052; vertical-align:top; }
+  td + td { border-left:1px solid #202a38; }
+  /* три состояния строки, а не одно: зелёный -- есть текст, синий -- есть
+     звук, бирюзовый -- и то и другое, то есть реплика готова целиком */
+  tr.st-text  td { background:#12211a; }
+  tr.st-audio td { background:#101d2e; }
+  tr.st-both  td { background:#0f2a2a; }
+  .legend { display:inline-flex; gap:10px; align-items:center; color:#8593a8;
+            font-size:11px; }
+  .legend i { width:9px; height:9px; border-radius:2px; display:inline-block;
+              margin-right:4px; vertical-align:-1px; }
+  .legend .l1 { background:#1e4636; } .legend .l2 { background:#1d3350; }
+  .legend .l3 { background:#17514f; }
+  tr.head td { background:#182231; color:#8fa8c8; font-weight:600; letter-spacing:.04em; }
+  tr.drop td { background:#1d3350; }
+  tr.grp td:first-child { border-left:2px solid #e0b050; }
+  tr.voice-start td { border-top:2px solid #4a5f7d; }
+  tr.voice-end td, tr.voice-single td { border-bottom:2px solid #4a5f7d; }
+  .idx { color:#59677e; font:11px ui-monospace,Consolas,monospace; white-space:nowrap; }
+  .key { color:#6f7f96; font:11px ui-monospace,Consolas,monospace; white-space:nowrap; }
+  /* Кто говорит. Код в конце ключа (A01-03-BR) сам по себе ничего не
+     подсказывает, а реплики идут вперемешку -- поэтому имя и свой цвет.
+     Цвета разведены по тону, а не по яркости: рядом стоящие реплики двух
+     персонажей должны различаться с одного взгляда. */
+  .who { display:inline-block; font-size:11px; font-weight:600; letter-spacing:.02em;
+         border-left:3px solid currentColor; padding-left:5px; margin-bottom:2px; }
+  .w-AL { color:#e8a05c } .w-MA { color:#ef8296 } .w-NI { color:#7fd18c }
+  .w-BR { color:#6fa8dc } .w-JA { color:#c09070 } .w-TI { color:#f28fd0 }
+  .w-CE { color:#b39ddb } .w-GE { color:#b9c25e } .w-FA { color:#e3c45f }
+  .w-GH { color:#ef8b6b } .w-NA { color:#5fc9c0 } .w-VI { color:#a06cd5 }
+  .w-SP { color:#67d8ef } .w-FS { color:#8aa8b8 }
+
+  .ja { color:#c9b8a0; width:20%; }
+  .en { color:#a8b6c8; width:22%; }
+  .ru { color:#7f9d8b; width:20%; font-size:13px; }
+  .rj { color:#9db38f; width:20%; font-size:13px; }
+  .fin { width:26%; }
+  /* Поле само тянется под текст. Через CSS, а не скриптом: подгонка по
+     scrollHeight у 2000 полей заставила бы браузер пересчитывать раскладку
+     на каждое, а тут это делает движок. resize оставлен -- при желании
+     можно растянуть руками, и тогда высота фиксируется. */
+  .fin textarea { width:100%; min-height:2.6em; resize:vertical;
+    field-sizing:content;
+    background:#0c1016; color:#e2e8f2; border:1px solid #2b3648; border-radius:4px;
+    padding:4px 6px; font:inherit; line-height:1.35; }
+  .fin textarea:focus { outline:none; border-color:#4a90e2; }
+  .snd { width:15%; white-space:nowrap; border-left:2px solid #3c4d65 !important; }
+  td.snd[rowspan] { vertical-align:middle; border-top:2px solid #4a5f7d;
+                    border-bottom:2px solid #4a5f7d; }
+  .snd .cue { font:10px ui-monospace,Consolas,monospace; color:#6f7f96; }
+  .snd .box { border:1px dashed #33415a; border-radius:5px; padding:5px;
+              text-align:center; color:#6f7f96; font-size:12px; margin-top:4px;
+              white-space:normal; }
+  .snd .box.has { border-style:solid; border-color:#48a97a; color:#9fd7b4; }
+  body.dragging .snd .box { border-color:#4a90e2; color:#9cc6f5; background:#16233a; }
+  .warn { color:#e0b050; font-size:11px; }
+  .nl::after { content:'↵'; color:#5b6b82; }
+  .hide { display:none; }
+  footer { position:fixed; bottom:0; left:0; right:0; background:#141a23;
+           border-top:1px solid #253044; padding:7px 14px; font-size:12px; color:#8593a8; }
+</style>
+
+<header>
+  <div class="row">
+    <button class="primary" id="save" disabled>Сохранить</button>
+    <select id="grp"><option value="">— всё —</option></select>
+    <select id="filt">
+      <option value="all">все строки</option>
+      <option value="todo">текст не вычитан</option>
+      <option value="done">текст вычитан</option>
+      <option value="novoice">есть клип, нет озвучки</option>
+      <option value="voiced">озвучено</option>
+      <option value="flag">склеенные и спорные</option>
+      <option value="notext">только звук, без субтитров</option>
+    </select>
+    <input type="text" id="q" placeholder="поиск по тексту или ключу" size="22">
+    <label class="chk">оригинал
+      <select id="orig" title="Английский в игре — сам по себе перевод с японского. Где смысл разошёлся, японский ближе к тому, что говорят актёры.">
+        <option value="ja">японский</option>
+        <option value="en" selected>английский</option>
+        <option value="both">оба</option>
+      </select>
+    </label>
+    <label class="chk">черновик
+      <select id="draft" title="«с англ.» — первый черновик, сделан по английскому тексту игры. «с яп.» — по японскому оригиналу.">
+        <option value="ru">с англ.</option>
+        <option value="ja">с яп.</option>
+        <option value="both" selected>оба</option>
+        <option value="none">скрыть</option>
+      </select>
+    </label>
+    <span class="legend">
+      <span><i class="l1"></i>только текст</span>
+      <span><i class="l2"></i>только звук</span>
+      <span><i class="l3"></i>и текст, и звук</span>
+    </span>
+    <span id="stat" class="hint">загружаю…</span>
+  </div>
+  <div id="bars">
+    <div class="bar text"><i></i></div>
+    <div class="bar voice"><i></i></div>
+  </div>
+</header>
+
+<main><table><tbody id="body"></tbody></table></main>
+
+<footer id="foot">
+  Правьте «итоговый текст». Готовый файл озвучки перетащите на ячейку справа —
+  он сам ляжет в voices_ru под именем реплики; mp3 и прочее преобразуется в PCM. Ctrl+S — сохранить,
+  Ctrl+Enter — взять черновик с английского, Alt+Enter — с японского.
+</footer>
+
+<audio id="player"></audio>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let rows = [], voice = new Map(), files = new Set(), dirty = false, cur = null;
+let vtables = new Map();           // имя таблицы главы -> её строки
+let touched = new Set();           // какие таблицы глав надо сохранить
+
+/* ---------- TSV ----------
+   Формат общий с питоновскими инструментами (tools/tsvfile.py): разделитель --
+   табуляция, кавычки не имеют особого смысла, табы и переносы экранированы.
+   Раньше питон брал поля с кавычками в кавычки, а страница этого не разбирала
+   и удваивала их при каждом сохранении. */
+function parseTSV(text) {
+  const lines = text.replace(/\r\n/g, '\n').split('\n').filter(l => l.length);
+  const head = lines.shift().split('\t');
+  return lines.map(l => {
+    const c = l.split('\t'), o = {};
+    head.forEach((h, i) => o[h] = c[i] === undefined ? '' : c[i]);
+    return o;
+  });
+}
+const get = async n => { const r = await fetch(n, { cache: 'no-store' });
+                         return r.ok ? parseTSV(await r.text()) : []; };
+
+/* ---------- загрузка ----------
+   Текст берётся из all.tsv, японский из ja.tsv по ключу, а сведения о клипах
+   из всех voices_*.tsv сразу: строка таблицы -- это реплика, и озвучка просто
+   навешивается на ту, к которой относится. */
+async function load() {
+  const [all, ja, meta] = await Promise.all([
+    get('all.tsv'), get('ja.tsv'),
+    fetch('/api/tables', { cache: 'no-store' }).then(r => r.json()).catch(() => null),
+  ]);
+  rows = all;
+  const jam = new Map(ja.map(r => [r.key, r.ja]));
+  for (const r of rows) r.ja = jam.get(r.key) || jam.get(r.key.replace(/^#/, '')) || '';
+
+  files = new Set((meta && meta.files) || []);
+  const extra = [];
+  for (const name of (meta && meta.voices) || []) {
+    const vrows = await get(name);
+    vtables.set(name, vrows);
+    for (const v of vrows) {
+      const keys = (v.keys || '').split(' ').filter(Boolean);
+      if (!keys.length) {
+        /* Клип, которому в сценарии нет реплики: боевые выкрики и заставки,
+           субтитров у них в игре нет. Озвучивать их всё равно надо, значит
+           нужна строка -- а текст для неё живёт в таблице главы, потому что в
+           игровом тексте такого ключа не существует вовсе. */
+        extra.push({ file: 'voice', key: '#' + v.cue, en: '', ru: '',
+                     ru_ja: v.ru_draft || '', final: v.ru || '', note: '',
+                     ja: v.ja || '', src: v, table: name });
+        voice.set('#' + v.cue, { cue: v.cue, wav: v.wav, sec: v.sec,
+                                 status: '', lines: 1, part: 1, keys: [v.cue] });
+        continue;
+      }
+      keys.forEach((k, i) => voice.set('#' + k, {
+        cue: v.cue, wav: v.wav, sec: v.sec, status: v.status,
+        lines: keys.length, part: i + 1, keys,
+      }));
+    }
+  }
+  rows = rows.concat(extra);
+  fillGroups();
+  restore();
+  render();
+  note('строк ' + rows.length + ' · с озвучкой ' + voice.size
+       + ' · файлов в voices_ru ' + files.size);
+}
+
+const GROUPS = {
+  ui: 'интерфейс', words: 'названия и сообщения', story: 'сюжет',
+  intro: 'интро', epilogue_easy: 'эпилог — лёгкая сложность',
+  epilogue_normal: 'эпилог — нормальная сложность',
+  epilogue_hard: 'эпилог — высокая сложность', outro: 'аутро и титры'
+};
+function groupOf(r) {
+  const v = voice.get(r.key);
+  return v ? 'глава ' + (v.cue || v.keys[0])[0] : GROUPS[r.file] || r.file;
+}
+function fillGroups() {
+  const sel = $('grp'), seen = [];
+  for (const r of rows) { const g = groupOf(r); if (!seen.includes(g)) seen.push(g); }
+  sel.innerHTML = '<option value="">— всё —</option>';
+  for (const g of seen.sort()) {
+    const o = document.createElement('option');
+    o.value = g;
+    o.textContent = g + ' (' + rows.filter(r => groupOf(r) === g).length + ')';
+    sel.appendChild(o);
+  }
+}
+
+/* Кого играет реплика: последние две буквы ключа -- внутренний код персонажа.
+   FS -- те же реплики Спесии, но из сцены, где говорит подделка. */
+const WHO = {
+  AL: 'Алекс', MA: 'Маргарет', NI: 'Нина', BR: 'Браун', JA: 'Джек',
+  TI: 'Тини', CE: 'Серам', GE: 'Гэндзо', FA: 'Фуан', GH: 'Гарна',
+  NA: 'Нацуки', VI: 'Виридиан', SP: 'Спесия', FS: 'Деспесия',
+};
+const KEYRE = /^#?[A-Z]\d{2}-\d{2}[a-z]?-([A-Z]{2})$/;
+
+function who(key) {
+  const m = KEYRE.exec(key || '');
+  if (!m || !WHO[m[1]]) return '';
+  return '<span class="who w-' + m[1] + '">' + WHO[m[1]] + '</span><br>';
+}
+
+/* ---------- что показывать ---------- */
+/* Реплике без своего клипа имя даём по ключу: озвучить её всё равно можно,
+   а сборщик банка такую просто не найдёт и не тронет. */
+const outName = v => (v.cue || v.keys[0]) + '.wav';
+const hasVoice = r => { const v = voice.get(r.key); return v && files.has(outName(v)); };
+
+function visible() {
+  const g = $('grp').value, f = $('filt').value, q = $('q').value.trim().toLowerCase();
+  return rows.filter(r => {
+    if (g && groupOf(r) !== g) return false;
+    const v = voice.get(r.key), done = (r.final || '').trim().length > 0;
+    if (f === 'todo' && done) return false;
+    if (f === 'done' && !done) return false;
+    if (f === 'novoice' && (!v || hasVoice(r))) return false;
+    if (f === 'voiced' && !hasVoice(r)) return false;
+    if (f === 'flag' && !(v && v.status && v.status !== 'ok')) return false;
+    if (f === 'notext' && !r.src) return false;
+    if (q && !((r.en + ' ' + r.ru + ' ' + r.ru_ja + ' ' + r.final + ' ' + r.ja + ' ' + r.key)
+               .toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+const show = s => (s || '').replace(/\\n/g, '<span class="nl"></span><br>');
+
+function render() {
+  const list = visible(), body = $('body');
+  body.textContent = '';
+  const frag = document.createDocumentFragment();
+  let head = null;
+  for (let i = 0; i < list.length; i++) {
+    const r = list[i];
+    const g = groupOf(r);
+    if (g !== head) {
+      head = g;
+      const h = document.createElement('tr');
+      h.className = 'head';
+      h.innerHTML = '<td colspan="6">' + g + '</td>';
+      frag.appendChild(h);
+    }
+    const v = voice.get(r.key);
+    let soundRows = 1;
+    if (v && v.lines > 1) {
+      soundRows = 1;
+      while (i + soundRows < list.length) {
+        const next = list[i + soundRows], nv = voice.get(next.key);
+        if (!nv || outName(nv) !== outName(v) || groupOf(next) !== g) break;
+        soundRows++;
+      }
+    }
+    frag.appendChild(rowEl(r, soundRows, v ? (soundRows > 1 ? 'start' : 'single') : ''));
+    for (let j = 1; j < soundRows; j++)
+      frag.appendChild(rowEl(list[i + j], 0, j === soundRows - 1 ? 'end' : ''));
+    i += soundRows - 1;
+  }
+  body.appendChild(frag);
+  applyCols();
+  stat(list.length);
+}
+
+/* Строка бывает готова наполовину: текст без озвучки и озвучка без текста --
+   разные состояния, и одним цветом их не различить. */
+function stateOf(r) {
+  const t = (r.final || '').trim().length > 0, a = hasVoice(r);
+  return t && a ? 'st-both' : t ? 'st-text' : a ? 'st-audio' : '';
+}
+
+/* Запасной вариант для браузера без field-sizing. Высоту считаем только когда
+   поле уже близко к экрану: пересчитать все 2000 сразу значило бы прогнать
+   раскладку 2000 раз, и открытие таблицы заметно бы просело. */
+const CSS_GROWS = !!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
+const growWatch = CSS_GROWS ? null : new IntersectionObserver(es => {
+  for (const e of es) {
+    if (!e.isIntersecting) continue;
+    fitBox(e.target);
+    growWatch.unobserve(e.target);
+  }
+}, { rootMargin: '400px' });
+
+function fitBox(ta) {
+  ta.style.height = 'auto';
+  ta.style.height = (ta.scrollHeight + 2) + 'px';
+}
+function grow(ta) {
+  if (CSS_GROWS) return;
+  if (ta.offsetParent !== null) fitBox(ta);
+  else growWatch.observe(ta);
+}
+function paint(tr, r) {
+  tr.classList.remove('st-text', 'st-audio', 'st-both');
+  const s = stateOf(r);
+  if (s) tr.classList.add(s);
+}
+
+function rowEl(r, soundRows = 1, voiceEdge = '') {
+  const v = voice.get(r.key), tr = document.createElement('tr');
+  paint(tr, r);
+  if (v && v.lines > 1) tr.classList.add('grp');
+  if (voiceEdge) tr.classList.add('voice-' + voiceEdge);
+  tr.innerHTML =
+    '<td class="key">' + who(r.key) + r.key.replace(/^#/, '') + '</td>' +
+    '<td class="ja">' + show(r.ja) + '</td>' +
+    '<td class="en">' + show(r.en) + '</td>' +
+    '<td class="ru">' + show(r.ru) + '</td>' +
+    '<td class="rj">' + show(r.ru_ja) + '</td>' +
+    '<td class="fin"><textarea rows="2"></textarea></td>' +
+    (soundRows ? '<td class="snd"' + (soundRows > 1 ? ' rowspan="' + soundRows + '"' : '')
+               + '></td>' : '');
+
+  const ta = tr.querySelector('textarea');
+  ta.value = (r.final || '').replace(/\\n/g, '\n');
+  grow(ta);
+  ta.addEventListener('focus', () => { cur = r; remember(); });
+  ta.addEventListener('input', () => {
+    r.final = ta.value.replace(/\n/g, '\\n');
+    if (r.src) { r.src.ru = r.final; touched.add(r.table); }   // строка без ключа
+    grow(ta);
+    paint(tr, r);
+    dirty = true; stat();
+  });
+  ta.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.altKey) && e.key === 'Enter') {
+      e.preventDefault();
+      // Ctrl -- черновик с английского, Alt -- с японского
+      const src = e.altKey ? r.ru_ja : r.ru;
+      ta.value = (src || '').replace(/\\n/g, '\n');
+      ta.dispatchEvent(new Event('input'));
+    }
+  });
+  if (v && soundRows) fillSound(tr.querySelector('.snd'), r, v, tr);
+  return tr;
+}
+
+function fillSound(td, r, v, tr) {
+  const done = files.has(outName(v));
+  td.innerHTML =
+    (v.cue ? '<button class="src">▶ оригинал</button> <span class="cue">'
+             + v.sec + ' с</span><div class="cue">' + v.cue + '</div>'
+           : '<div class="warn">оригинального клипа нет</div>') +
+    (v.lines > 1 ? '<div class="warn">одна запись на ' + v.lines
+                 + ' реплики — озвучивать их одним файлом</div>' : '') +
+    (v.status && v.status !== 'ok' && v.lines === 1
+       ? '<div class="warn">' + v.status + '</div>' : '') +
+    '<div class="box' + (done ? ' has' : '') + '">'
+      + (done ? '▶ ' + outName(v) + ' <span class="del">✕</span>' : 'перетащите файл')
+    + '</div>';
+
+  const src = td.querySelector('.src');
+  if (src) src.onclick = () => play('../extracted/voices/' + v.wav, v.wav);
+  const box = td.querySelector('.box');
+  box.onclick = e => {
+    if (e.target.classList.contains('del')) { removeVoice(v); return; }
+    if (files.has(outName(v))) play('../voices_ru/' + outName(v) + '?t=' + Date.now(),
+                                    outName(v));
+  };
+  box.addEventListener('dragover', e => { e.preventDefault(); tr.classList.add('drop'); });
+  box.addEventListener('dragleave', () => tr.classList.remove('drop'));
+  box.addEventListener('drop', async e => {
+    e.preventDefault(); tr.classList.remove('drop');
+    const f = e.dataTransfer.files[0];
+    if (f) await upload(v, f);
+  });
+}
+
+/* ---------- звук ---------- */
+function play(url, name) {
+  const p = $('player');
+  p.src = url;
+  p.play().then(() => note('играет ' + name),
+                e => note('не удалось проиграть ' + name + ': ' + e.message));
+}
+
+/* Файл уходит на сервер, а не в папку через браузер: тогда не нужны ни выбор
+   папки, ни разрешения, и имя присваивается по реплике, а не по тому, как его
+   назвал генератор. */
+async function upload(v, file) {
+  note('загружаю ' + file.name + '…');
+  const r = await fetch('/api/voice', {
+    method: 'POST',
+    headers: { 'X-Voice-Name': outName(v),
+               // расширение исходника нужно ffmpeg на той стороне, чтобы
+               // выбрать разборщик; сам файл всё равно ложится как WAV
+               'X-Source-Name': (file.name.match(/\.[A-Za-z0-9]{1,5}$/) || ['.bin'])[0],
+               'Content-Type': 'application/octet-stream' },
+    body: await file.arrayBuffer(),
+  });
+  const j = await r.json();
+  if (!j.ok) { note('не загрузилось: ' + j.error); return; }
+  files = new Set(j.files);
+  render();
+  note('сохранено ' + j.name + ' · ' + Math.round(j.size / 1024) + ' КБ'
+       + (j.converted ? ' · преобразовано из ' + file.name.split('.').pop().toUpperCase()
+                        + ' в PCM, как требует банк игры' : ''));
+}
+
+async function removeVoice(v) {
+  if (!confirm('Удалить ' + outName(v) + '?')) return;
+  const r = await fetch('/api/voice-delete', {
+    method: 'POST', headers: { 'X-Voice-Name': outName(v) },
+  });
+  const j = await r.json();
+  if (!j.ok) { note('не удалилось: ' + j.error); return; }
+  files = new Set(j.files);
+  render();
+  note('удалено ' + j.name);
+}
+
+/* ---------- сохранение ---------- */
+async function post(table, head, rows) {
+  const r = await fetch('/api/save', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ table: 'review/' + table, head, rows }),
+  });
+  return r.json();
+}
+
+async function save() {
+  const HEAD = ['file','key','en','ru','ru_ja','final','note'];
+  // строки без игрового ключа в all.tsv не пишем -- их там нет и быть не должно
+  const main = rows.filter(x => !x.src)
+                   .map(x => ({ file:x.file, key:x.key, en:x.en,
+                                ru:x.ru, ru_ja:x.ru_ja,
+                                final:x.final, note:x.note }));
+  let j = await post('all.tsv', HEAD, main);
+  if (!j.ok) { note('не сохранилось: ' + j.error); return; }
+  let extra = 0;
+  for (const name of touched) {
+    const vr = vtables.get(name);
+    const k = await post(name, Object.keys(vr[0]), vr);
+    if (!k.ok) { note('не сохранилась ' + name + ': ' + k.error); return; }
+    extra += k.rows;
+  }
+  touched.clear();
+  dirty = false; stat();
+  note('сохранено ' + new Date().toLocaleTimeString() + ' · строк ' + j.rows
+       + (extra ? ' · и ' + extra + ' в таблицах глав' : ''));
+}
+
+function stat(shown) {
+  const done = rows.filter(r => (r.final || '').trim()).length;
+  const withCue = rows.filter(r => voice.has(r.key));
+  const heard = withCue.filter(hasVoice).length;
+  const pct = rows.length ? Math.round(100 * done / rows.length) : 0;
+  const vpct = withCue.length ? Math.round(100 * heard / withCue.length) : 0;
+  $('bars').children[0].firstElementChild.style.width = pct + '%';
+  $('bars').children[1].firstElementChild.style.width = vpct + '%';
+  $('stat').textContent = 'текст ' + done + '/' + rows.length + ' (' + pct + '%)'
+    + ' · озвучка ' + heard + '/' + withCue.length + ' (' + vpct + '%)'
+    + (shown !== undefined ? ' · показано ' + shown : '')
+    + (dirty ? ' · есть несохранённое' : '');
+}
+const note = t => $('foot').textContent = t;
+
+/* ---------- страница помнит, где вы были ----------
+   Фильтры, скрытые колонки и место в списке -- в localStorage: таблица большая,
+   и возвращаться к ней приходится по многу раз за вечер. */
+const K = 'gingaApp';
+function remember() {
+  try {
+    localStorage.setItem(K, JSON.stringify({
+      grp: $('grp').value, filt: $('filt').value, q: $('q').value,
+      orig: $('orig').value, draft: $('draft').value,
+      key: cur && cur.key, y: scrollY,
+    }));
+  } catch (e) {}
+}
+function restore() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
+  if (!s) return;
+  const opts = [...$('grp').options].map(o => o.value);
+  if (opts.includes(s.grp)) $('grp').value = s.grp;
+  $('filt').value = s.filt || 'all';
+  $('q').value = s.q || '';
+  // старое состояние хранило две галочки; переносим его в переключатель
+  $('orig').value = s.orig || (s.ja && s.en ? 'both' : s.ja ? 'ja' : 'en');
+  if (s.draft) $('draft').value = s.draft;
+  if (s.y) setTimeout(() => scrollTo(0, s.y), 60);
+}
+/* Оригинал показывается один: две колонки рядом сжимают поле правки, а
+   сравнивать построчно всё равно удобнее с чем-то одним. «Оба» остаётся для
+   спорных мест, где английский разошёлся с японским. */
+function applyCols() {
+  const o = $('orig').value, d = $('draft').value;
+  const show = { ja: o === 'ja' || o === 'both', en: o === 'en' || o === 'both',
+                 ru: d === 'ru' || d === 'both', rj: d === 'ja' || d === 'both' };
+  for (const cls of ['ja', 'en', 'ru', 'rj'])
+    for (const el of document.querySelectorAll('.' + cls))
+      el.classList.toggle('hide', !show[cls]);
+}
+
+for (const id of ['grp','filt']) $(id).onchange = () => { remember(); render(); };
+for (const id of ['orig','draft']) $(id).onchange = () => { remember(); applyCols(); };
+$('save').onclick = save;
+let t = null;
+$('q').addEventListener('input', () => {
+  clearTimeout(t); t = setTimeout(() => { remember(); render(); }, 150);
+});
+addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(remember, 300); });
+addEventListener('keydown', e => {
+  if (e.ctrlKey && e.code === 'KeyS') { e.preventDefault(); save(); }
+});
+addEventListener('beforeunload', e => {
+  remember();
+  if (dirty) { e.preventDefault(); e.returnValue = ''; }
+});
+
+/* промах мимо ячейки гасим: иначе браузер откроет файл вместо страницы */
+const dragging = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+addEventListener('dragover', e => {
+  if (!dragging(e)) return;
+  e.preventDefault(); document.body.classList.add('dragging');
+});
+addEventListener('dragleave', e => {
+  if (!e.relatedTarget) document.body.classList.remove('dragging');
+});
+addEventListener('drop', e => {
+  e.preventDefault(); document.body.classList.remove('dragging');
+  if (!e.target.closest('.snd .box')) note('файл надо бросать на ячейку озвучки');
+});
+
+$('save').disabled = false;
+load().catch(e => note('не загрузилось: ' + e.message
+  + ' — страницу надо открывать через run_review.cmd, а не двойным щелчком'));
+</script>

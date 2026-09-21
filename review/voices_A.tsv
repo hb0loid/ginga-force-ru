@@ -1,0 +1,124 @@
+n	scene	char	keys	cue	lines	sec	expect_sec	ja	en	ru	wav	voiced	status	note	ru_draft
+1	A01	BR	A01-03-BR	A01-01-BR	1	2.63	3.5	初出動での機体の調子は\nどうかね、アレックス？	First time out on duty, eh?\nHow’s the ship feel, Alex?	Первый вылет, да?\nНу как машинка, Алекс?	BR_Brown/A01-01-BR.wav	A01-01-BR.wav	ok		
+2	A01	AL	A01-04-AL	A01-02-AL	1	1.68	1.6	はい、問題ありません	Pretty good, sir, no problems.	Отлично, сэр, ноль нареканий.	AL_Alex/A01-02-AL.wav	A01-02-AL.wav	ok		
+3	A01	BR	A01-05-BR	A01-03-BR	1	4.97	4.3	よし、ではすでに知っていると思うが\n改めて説明しよう	Good to hear.\nAlright then, I believe you’ve been informed\nbut just to be sure, let me go over it again.	Рад слышать.\nТебя вроде уже вводили в курс дела,\nно повторю на всякий случай.	BR_Brown/A01-03-BR.wav	A01-03-BR.wav	ok		
+4	A01	BR	A01-06-BR A01-07-BR	A01-04-BR	2	8.99	9.1	今日からアレックスには、我々の警備会社である\n「ミツルギ・セキュリティー・サービス」\n通称「MSS」の特殊部隊に所属してもらう	Starting today, you’re working at our security firm,\nMitsurugi Security Service.\nMSS, for short.\nAlex, you’ve been assigned to the Special Force.	С сегодняшнего дня ты работаешь в нашей\nохранной службе «Мицуруги».\nСокращённо MSS.\nАлекс, тебя определили в особый отряд.	BR_Brown/A01-04-BR.wav	A01-04-BR.wav	склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+5	A01	BR	A01-08-BR A01-09-BR A01-10-BR	A01-07-BR	3	12.33	10.9	言うまでもないがMSSは、親会社であり\nここ惑星セブンティアを統治している、\nマグニ社の専属警備会社だ\nつまり、警察も同様と言うことになる	It goes without saying, but MSS\nis a security firm exclusive to Magni Corp.,\nwhich is not only our parent company,\nbut also governs this planet, Seventia.\nThe same can be said of the police force.	Само собой, MSS —\nохранная фирма, работающая только на «Магни»,\nа это не просто наша головная компания,\nно и власть на этой планете, Севентии.\nТо же самое можно сказать и о полиции.	BR_Brown/A01-07-BR.wav	A01-07-BR.wav	склеено	одна запись читает 3 реплики подряд — озвучивать их надо одним файлом	
+6	A01	BR	A01-11-BR	A01-09-BR	1	2.27	2.8	その意識を常に持って行動してくれ	Keep that in mind as you carry out your orders.	Помни об этом, когда выполняешь приказы.	BR_Brown/A01-09-BR.wav	A01-09-BR.wav	ok		
+7	A01	BR	A01-13-BR	A01-10-BR	1	3.75	4.8	パートナーの副パイロットは\n君の横にいるマーガレットだ	Your co-pilot, Margaret,\nshould be right next to you.	Твоя напарница Маргарет\nдолжна быть рядом.	BR_Brown/A01-10-BR.wav	A01-10-BR.wav	ok		
+8	A01	BR	A01-14-BR	A01-11-BR	1	3.24	4.1	マーガレット、アレックスの\nアシストをよろしく頼む	Margaret, take care of Alex, will you?	Маргарет, приглядишь за Алексом?	BR_Brown/A01-11-BR.wav	A01-11-BR.wav	ok		
+9	A01	MA	A01-15-MA	A01-12-MA	1	1.81	1.8	了解です、ブラウン隊長！	Roger that, Captain Brown!	Так точно, капитан Браун!	MA_Margaret/A01-12-MA.wav	A01-12-MA.wav	ok		
+10	A01	BR	A01-17-BR	A01-13-BR	1	3.41	4.3	君のパイロットとしての腕は\n折り紙付きと聞いている	Now, word has it you’re\na very skilled pilot.	Говорят, ты\nочень способный пилот.	BR_Brown/A01-13-BR.wav	A01-13-BR.wav	ok		
+11	A01	BR	A01-18-BR	A01-14-BR	1	1.03	1.3	期待しているよ	We’re counting on it.	Мы на тебя рассчитываем.	BR_Brown/A01-14-BR.wav	A01-14-BR.wav	ok		
+12	A01	AL	A01-19-AL	A01-15-AL	1	2.80	4.2	ありがとうございます！\n期待に添えるよう頑張ります！	Thank you, sir!\nI’ll do my best to meet your expectations!	Спасибо, сэр!\nПостараюсь оправдать ожидания!	AL_Alex/A01-15-AL.wav	A01-15-AL.wav	ok		
+13	A01	NI	A01-20-NI	A01-16-NI	1	4.05	5.5	アレックス、オペレータ担当のニーナです\nよろしくおねがいしますね	Alex, this is your operator, Nina, speaking.\nAt your service!	Алекс, это твой оператор, Нина.\nК вашим услугам!	NI_Nina/A01-16-NI.wav		ok		
+14	A01	AL	A01-21-AL	A01-17-AL	1	1.07	1.6	こちらこそよろしく！	Right back atcha, Nina.	Взаимно, Нина.	AL_Alex/A01-17-AL.wav	A01-17-AL.wav	ok		
+15	A01	NI	A01-22-NI	A01-18-NI	1	4.08	4.4	早速ですが、セントラル通りにて\n強盗事件が発生中です	Sorry to cut to the chase, but\nthere’s been a theft in Central Ave.	Извините, что сразу к делу, но\nна Центральном проспекте ограбление.	NI_Nina/A01-18-NI.wav		ok		
+16	A01	NI	A01-23-NI	A01-19-NI	1	1.41	2.0	現場に急行してください	Please proceed to the scene immediately.	Немедленно проследуйте на место.	NI_Nina/A01-19-NI.wav		ok		
+17	A01	MA	A01-24-MA	A01-20-MA	1	2.04	1.8	了解、現場に向かいます	Roger that, heading to the scene now.	Принято, выдвигаемся.	MA_Margaret/A01-20-MA.wav	A01-20-MA.wav	ok		
+18	A01	AL	A01-25-AL	A01-21-AL	1	3.30	3.5	大したこと無さそうだな\n初任務は楽勝だな	Doesn’t seem like a big deal.\nFirst mission’s gonna be a cake walk, eh?	Да ерунда. \nПервое задание будет проще пареной репы, а?	AL_Alex/A01-21-AL.wav	A01-21-AL.wav	ok		
+19	A01	MA		A01-22-MA	0	6.96		昔からその性格、変わってないわね。初日でそんな余裕は、きっとないわよ。		 С детства характер не меняется. В первый день такой уверенности точно не будет.	MA_Margaret/A01-22-MA.wav		без текста	вырезанная реплика: ключа A01-26-MA нет ни в одном языке	С детства характер не меняется. В первый день такой уверенности точно не будет.
+20	A01	MA	A01-27-MA	A01-23-MA	1	3.76	4.9	パートナーが知ってる顔だからって\nいきなりくだけすぎだわ	I know we know each other,\n but aren’t you being a little too flippant?	Мы, знакомы, конечно, но не \nслишком ли ты легкомысленен?	MA_Margaret/A01-23-MA.wav	A01-23-MA.wav	ok		
+21	A01	MA	A01-28-MA	A01-24-MA	1	1.51	2.1	もっと気を引き締めなさい！	Take this a little more seriously.	Отнесись к этому серьёзнее.	MA_Margaret/A01-24-MA.wav	A01-24-MA.wav	ok		
+22	A01	AL	A01-29-AL	A01-25-AL	1	1.99	1.9	へいへい\n分かってますよ	Okay, okay,\nI got it!	Ну ладно, ладно.	AL_Alex/A01-25-AL.wav	A01-25-AL.wav	ok		
+23	A02	MA	A02-03-MA	A02-02-MA	1	2.03	1.8	それじゃあ出撃するわよ！	Well then, here we go!	Тогда поехали!	MA_Margaret/A02-02-MA.wav	A02-02-MA.wav	ok		
+24	A02	AL	A02-04-AL	A02-03-AL	1	2.31	2.1	よっしゃ！\n気合い入れていくぜ！	I’m getting pumped!\nLet’s do this!	Меня уже распирает! Вперёд!	AL_Alex/A02-03-AL.wav		ok		
+25	A02	AL	A02-06-AL	A02-04-AL	1	1.67	1.3	えーっと、武器は……	Uhh, do we have weapons?	Э-э, а оружие у нас есть?	AL_Alex/A02-04-AL.wav		ok		
+26	A02	MA	A02-07-MA A02-08-MA	A02-05-MA	2	6.37	5.4	メインウェポンとサブウェポンの\n２種類よ\nってそんなことで大丈夫なの？	Yes, there are two types:\nthe Main and Sub weapons.\nWait, are we gonna be okay?!	Да, двух видов:\nосновное и дополнительное.\nПогоди, мы точно справимся?!	MA_Margaret/A02-05-MA.wav	A02-05-MA.wav	склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+27	A02	AL	A02-09-AL	A02-06-AL	1	2.84	2.6	分かってる分かってる\n大丈夫だって！	I know, I know,\nwe’ll be fine!	Да ладно\nвсё будет нормально!	AL_Alex/A02-06-AL.wav		ok		
+28	A02	MA	A02-10-MA	A02-07-MA	1	3.31	3.8	いまのうちに操縦方法を\n確認しておきなさいよ	Do me a favor and make sure you know how to fly\nwhile there’s still time.	Сделай одолжение, разберись с управлением,\nпока есть время.	MA_Margaret/A02-07-MA.wav	A02-07-MA.wav	ok		
+29	A02	MA	A02-11-MA	A02-08-MA	1	3.34	3.8	スペシャルウェポンの使い方も\n忘れてないでしょうね？	You haven’t also forgotten how to use\nthe special weapon, have you?	Не забыл как \nспецоружие применять?	MA_Margaret/A02-08-MA.wav	A02-08-MA.wav	ok		
+30	A03	MA	A03-02-MA	A02-10-MA	1	4.38	3.0	目標を確認\nさっさと捕まえて帰るわよ！	Target acquired.\nLet’s hurry up and bring them in.	Цель обнаружена.\nДавай быстрее его брать.	MA_Margaret/A02-10-MA.wav	A02-10-MA.wav	ok		
+31	A03	AL	A03-03-AL	A02-11-AL	1	2.90	2.8	了解！\nさくっとお仕舞いにしてやるぜ！	Roger!\nWe’ll have this done in a jiffy!	Принято!\nУправимся мигом!	AL_Alex/A02-11-AL.wav		ok		
+32	A03	JA	A03-04-JA	A02-12-JA	1	2.06	2.0	ふん、俺に追いつけるかな？	Heh, you really think\nyou can keep up with me?	Ха, вы правда думаете\nза мной угнаться?	JA_Jack/A02-12-JA.wav		ok		
+33	A03	AL	A03-05-AL	A02-13-AL	1	2.69	2.5	ふざけやがって！\n挑発のつもりか？	Is this guy for real?\nIs he trying to provoke us?	Он что... решил\nна понт нас взять?	AL_Alex/A02-13-AL.wav		ok		
+34	A03	MA	A03-06-MA	A02-14-MA	1	3.21	3.2	強盗犯といっても\n相手は汎用の作業機よ	He may be a criminal, but we’re still just dealing\nwith a general operations craft.	Преступник преступником, а машина у него рабочая.	MA_Margaret/A02-14-MA.wav	A02-14-MA.wav	ok		
+35	A03	MA	A03-07-MA	A02-15-MA	1	2.23	2.7	落ち着いて対処すれば問題ないわ	We shouldn’t face any problems\nif we approach it calmly.	Если действовать спокойно,\nпроблем быть не должно.	MA_Margaret/A02-15-MA.wav	A02-15-MA.wav	ok		
+36	A03	AL	A03-08-AL	A02-16-AL	1	0.78	0.5	了解っ！	Got it!	Ага!	AL_Alex/A02-16-AL.wav		ok		
+37	A04	JA	A04-01-JA	A03-01-JA	1	3.34	2.6	ちっ、横につけられたか\n捕まるかよ！	Tch, sweeping in from the side, eh?\nYou won’t catch me!	Обойти решили? Ну нет уж!	JA_Jack/A03-01-JA.wav		ok		
+38	A05	AL	A05-01-AL	A04-01-AL	1	2.05	2.4	よし、ブースターを一丁破壊！	Boom, that’s one booster down!	Есть, один ускоритель готов!	AL_Alex/A04-01-AL.wav		ok		
+39	A05	MA	A05-02-MA	A04-02-MA	1	1.95	2.0	すこしは楽になるかしら	Might get a little easier now.	Теперь должно стать полегче.	MA_Margaret/A04-02-MA.wav	A04-02-MA.wav	ok		
+40	A05	AL	A05-03-AL	A04-04-AL	1	2.13	2.5	なんだ？\nスピードを上げやがった！	What the?!\nHe sped up!	Что за?!\nОн разогнался!	AL_Alex/A04-04-AL.wav		ok		
+41	A05	AL	A05-04-AL	A04-05-AL	1	1.67	2.2	あのブースターは飾りか？	Was that booster a fake?	Тот ускоритель был фальшивкой?	AL_Alex/A04-05-AL.wav		ok		
+42	A05	MA	A05-05-MA	A04-06-MA	1	4.63	4.0	ちょっと怒らせちゃったかもね\nほら、早く追いかけましょう	We may’ve made him a little mad.\nC’mon, let’s catch up!	Похоже, мы его разозлили.\nДавай, догоним!	MA_Margaret/A04-06-MA.wav	A04-06-MA.wav	ok		
+43	A05	NI	A05-06-NI	A04-08-NI	1	1.81	1.8	多数の小型機が接近中	You’re approaching a\nlarge number of small aircraft.	Впереди куча \nмелких машин.	NI_Nina/A04-08-NI.wav		ok		
+44	A05	AL	A05-07-AL	A04-09-AL	1	3.70	4.5	ちんまいのがうざったいな\nこれじゃスピードを上げられねぇ	These little ships are so annoying!\nWe can’t go any faster like this.	Назойливые, гады. \nТак мы никуда не уедем.	AL_Alex/A04-09-AL.wav		ok		
+45	A05	AL	A05-08-AL	A04-10-AL	1	1.83	2.6	いったいどこから出てきてるんだ？	Where the heck are they coming from?	Откуда они вообще?	AL_Alex/A04-10-AL.wav		ok		
+46	A06	AL	A06-02-AL	A05-02-AL	1	2.21	2.3	くっ！\nスピードを上げやがった！	Damn!\nHe sped up again!	Чёрт!\nОн опять разогнался!	AL_Alex/A05-02-AL.wav		ok		
+47	A06	AL	A06-03-AL	A05-03-AL	1	1.48	1.3	これじゃ離される！	We’re gonna lose him!	Мы его упустим!	AL_Alex/A05-03-AL.wav		ok		
+48	A06	MA	A06-04-MA	A05-04-MA	1	4.34	4.0	ちょっと怒らせちゃったかもね\nほら、早く追いかけなさい！	We may’ve made him a little mad.\nC’mon, let’s catch up!	Похоже, мы его разозлили.\nДавай, догоним!	MA_Margaret/A05-04-MA.wav	A05-04-MA.wav	ok		
+49	A06	NI	A06-05-NI	A05-06-NI	1	1.71	1.8	多数の小型機が接近中	You’re approaching a\nlarge number of small aircraft.	Впереди куча \nмелких машин.	NI_Nina/A05-06-NI.wav		ok		
+50	A06	AL	A06-06-AL	A05-07-AL	1	4.92		ちんまいのがうざったいな\nこれじゃスピードを上げられねぇ	These little ships are so annoying!\nWe can’t go any faster like this.	Назойливые, гады. \nТак мы никуда не уедем. 	AL_Alex/A05-07-AL.wav		ok	сверено на слух	
+51	A06	AL	A06-07-AL	A05-08-AL	1	1.99		いったいどこから出てきてるんだ？	Where the heck\nare they coming from?	Откуда они вообще?	AL_Alex/A05-08-AL.wav		ok	сверено на слух	
+52	A07	MA	A07-02-MA	A06-01-MA	1	2.88	3.5	おそらく作業用の無人機を\n改造したものよ	They’re probably modified\nunmanned manufacturing aircraft.	Похоже, это \nпеределанные беспилотники	MA_Margaret/A06-01-MA.wav	A06-01-MA.wav	ok		
+53	A07	AL	A07-01-AL	A06-03-AL	1	2.17		いくら倒してもキリがないぜ	No matter how many we\ntake down, they keep coming!	Они всё прут и прут!	AL_Alex/A06-03-AL.wav		ok	сверено на слух	
+54	A07	AL	A07-03-AL	A06-04-AL	1	1.70		いったいどれだけいるんだ？	Is he ever gonna run out?	Они у него бесконечные \nили как?	AL_Alex/A06-04-AL.wav		ok	сверено на слух	
+55	A08	MA	A08-01-MA	A07-01-MA	1	2.59	2.0	前方に一般車両\n注意して！	Commuter train, dead ahead!\nWatch out!	Электричка по курсу!\nБерегись!	MA_Margaret/A07-01-MA.wav	A07-01-MA.wav	ok		
+56	A08	AL	A08-02-AL	A07-02-AL	1	3.01	2.8	ちょっとまて\n上に砲台が乗っかってるぞ	Wait a minute,\nis that a cannon strapped to the hull?	Погоди, это что...\nПушка на корпусе?	AL_Alex/A07-02-AL.wav		ok		
+57	A08	MA	A08-03-MA	A07-03-MA	1	3.67	3.5	どういうこと？\n相手はただの強盗犯じゃないの？	But how could...?\nIsn’t this guy just some robber?	Он же вроде\nобычный грабитель...	MA_Margaret/A07-03-MA.wav	A07-03-MA.wav	ok		
+58	A08	MA	A08-05-MA	A07-05-MA	1	3.60	3.4	トンネルに入ったわ\n高速に向かうつもりね	He went into the tunnel.\nHe’s headed for the highway, isn’t he?	Полетел в тоннель. \nПохоже идёт к магистрали?	MA_Margaret/A07-05-MA.wav	A07-05-MA.wav	ok		
+59	A09	MA	A09-02-MA	A08-02-MA	1	1.68	1.7	やっと追いついたわね	We finally caught up to you!	Вот мы тебя и догнали!	MA_Margaret/A08-02-MA.wav	A08-02-MA.wav	ok		
+60	A09	JA	A09-03-JA	A08-03-JA	1	4.89	5.4	おっと、どこで遊んでたんだ？\n捕まえる気が無いならさっさと帰るんだな	Oh? Where’ve ya been all this time?\nWeren’t you trying to capture me?\nGo home.	О? Где вы прохлаждались?\nВы меня вроде ловить собирались, не?\nЛетите лесом.	JA_Jack/A08-03-JA.wav		ok		
+61	A09	AL	A09-04-AL	A08-04-AL	1	2.56	2.7	あいつ、どれだけなめてやがるんだ！	I’ve about had it with this guy.	Он меня достал уже.	AL_Alex/A08-04-AL.wav		ok		
+62	A09	MA	A09-05-MA	A08-05-MA	1	4.19	3.7	目標がアームで小型機を捕獲\nどういうつもり？！	The target is using the arm\nto grab smaller aircraft.\nWhat’s he trying to do?	Он хватает манипулятором \nдругие машины.\nЧто он задумал?	MA_Margaret/A08-05-MA.wav	A08-05-MA.wav	ok		
+63	A09	AL	A09-06-AL	A08-06-AL	1	1.72	1.8	面白くなってきやがった	I might be starting\nto have a little fun now.	Знаешь, а мне\nначинает нравиться.	AL_Alex/A08-06-AL.wav		ok		
+64	A09	MA	A09-07-MA	A08-07-MA	1	3.01	3.0	ちょっと、余裕かましてる場合じゃないわよ	This isn’t time for fun!	Нашёл время\nдля веселья!	MA_Margaret/A08-07-MA.wav	A08-07-MA.wav	ok		
+65	A10	MA	A10-01-MA	A09-01-MA	1	1.81	2.3	アーム小型機の破壊を確認	Destruction of the arm’s small aircraft confirmed.	Малая машина уничтожена!	MA_Margaret/A09-01-MA.wav		ok		
+66	A10	MA	A10-02-MA	A09-02-MA	1	2.25	2.9	少しは大人しくしてくれないかしら	Do you think\nhe’ll come quietly now?	Может, он сдастся?	MA_Margaret/A09-02-MA.wav		ok		
+67	A11	AL	A11-01-AL	A10-01-AL	1	1.61	1.8	また別のをつかんだぞ	He just grabbed another one!	Он схватил ещё одну!	AL_Alex/A10-01-AL.wav		ok		
+68	A11	MA	A11-02-MA	A10-02-MA	1	2.19	2.8	アームを破壊するしか無さそうね	It looks like we’re just\ngoing to have to destroy the arm.	Давай уничтожим манипулятор.	MA_Margaret/A10-02-MA.wav		ok		
+69	A11	AL	A11-03-AL	A10-03-AL	1	2.03	1.5	よっしゃ！やってやるぜ！	Okay! I’ve got this!	Замётано. Сейчас будет!	AL_Alex/A10-03-AL.wav		ok		
+70	A12	AL	A12-02-AL	A11-01-AL	1	0.97	0.5	やった！	Yeah!	Есть!	AL_Alex/A11-01-AL.wav		ok		
+71	A12	MA	A12-03-MA	A11-02-MA	1	1.46	1.7	アームの破壊を確認	Destruction of the arm confirmed.	Манипулятор уничтожен.	MA_Margaret/A11-02-MA.wav		ok		
+72	A13	MA	A13-01-MA	A12-01-MA	1	1.65	2.1	またスピードを上げたわ	He sped up again!	Он разгоняется!	MA_Margaret/A12-01-MA.wav		ok		
+73	A14	AL	A14-02-AL	A13-02-AL	1	2.09	2.1	なに！？\n交差点に突っ込む気か？	What?!\nIs he going to just\nbarrel into the intersection?	Он что, просто\nвломится на перекрёсток?	AL_Alex/A13-02-AL.wav		ok		
+74	A14	MA	A14-03-MA	A13-04-MA	1	1.07	1.0	ぶつかるわっ！！	We’re gonna crash!	Мы разобьёмся!	MA_Margaret/A13-04-MA.wav		ok		
+75	A14	MA	A14-05-MA A14-07-MA	A13-05-MA	2	2.00	1.5	きゃっ\n何て事するのよ！！	Ahh!\nWhat’s he thinking?!	А-а!\nО чём он только думает?!	MA_Margaret/A13-05-MA.wav		склеено	одна запись читает 2 реплики подряд — озвучивать их надо одним файлом	
+76	A15	NI	A15-01-NI	A14-01-NI	1	1.60	1.6	下方から小型機接近	Small aircraft approaching\nfrom below.	Малые машины идут снизу.	NI_Nina/A14-01-NI.wav		ok		
+77	A15	MA	A15-02-MA	A14-02-MA	1	0.92	0.9	気をつけて！	Look out!	Берегись!	MA_Margaret/A14-02-MA.wav		ok		
+78	A15	AL	A15-03-AL	A14-03-AL	1	4.50	5.4	こんなところでドンパチやりやがって！\n初日から始末書ものじゃねえか！！	Flying around guns a-blazing\nin a place like this!\nI don’t wanna have to make a formal apology on my first day!	Палить почём зря в таком месте!\nНе хочу писать объяснительную в первый же день!	AL_Alex/A14-03-AL.wav		ok		
+79	A16	MA	A16-02-MA	A15-02-MA	1	3.83	1.5	前方に再び交差点！	Another intersection ahead!	Ещё один перекрёсток!	MA_Margaret/A15-02-MA.wav		проверить	длительность не сходится: 3.8 с против ожидаемых 1.5 с	
+80	A16	AL	A16-04-AL	A15-04-AL	1	1.16	0.7	またかよ！！	Not again!	Только не опять!	AL_Alex/A15-04-AL.wav		ok		
+81	A16	AL	A16-11-AL	A15-08-AL	1	3.45	2.7	くっ、容赦ない野郎だ\nひやっとしたぜ	Gah, he’s not giving us a break.\nThat was a close one!	Ни минуты покоя. \nЧуть не задело!	AL_Alex/A15-08-AL.wav		ok		
+82	A16	MA	A16-12-MA	A15-09-MA	1	1.76	2.2	また離されるわ\n追いつける？	We’re gonna lose him again.\nCan we catch up?	Мы его опять упустим.\nДогоним?	MA_Margaret/A15-09-MA.wav		ok		
+83	A16	AL	A16-13-AL	A15-10-AL	1	1.08	1.1	やれやれだぜ！	We’ll see!	Посмотрим!	AL_Alex/A15-10-AL.wav		ok		
+84	A17	NI	A17-01-NI	A16-01-NI	1	2.38	2.4	後方から小型機が高速接近中	Small aircraft are quickly\napproaching from behind.	К вам приближаются \nмалые машины.	NI_Nina/A16-01-NI.wav		ok		
+85	A17	AL	A17-02-AL	A16-02-AL	1	3.03	2.5	休ませてはくれないみたいだな	Don’t think he’s gonna\nlet us take a breather.	Да дай дышать!	AL_Alex/A16-02-AL.wav		ok		
+86	A18	AL	A18-01-AL	A17-01-AL	1	1.66	2.7	あいつもシールドを張ってやがる	He’s got a shield, too!	И щит у него есть!	AL_Alex/A17-01-AL.wav		ok		
+87	A18	AL	A18-02-AL	A17-02-AL	1	3.37	4.2	作業用の機体をどこまで\nカスタムしてやがるんだよ	That used to be\na small manufacturing aircraft!\nJust how much did he mod it?	И это строительная машина? \nСколько же он её тюнил?	AL_Alex/A17-02-AL.wav		ok		
+88	A18	MA	A18-03-MA	A17-03-MA	1	1.77	1.8	なかなかしぶといわね	He’s tenacious,\nI’ll give him that much.	Ну... Упорства ему, \nконечно, не занимать.	MA_Margaret/A17-03-MA.wav		ok		
+89	A18	MA	A18-04-MA	A17-04-MA	1	2.17	2.6	そろそろ捕まってくれないかしら？	Is he gonna\nlet us take him in now?	Может теперь нам \nполучится его захватить?	MA_Margaret/A17-04-MA.wav		ok		
+90	A19	JA	A19-01-JA	A18-01-JA	1	2.27	2.2	くそっ、シールドが切れたか	Damn, shields are down!	Чёрт. Щиты пробиты!	JA_Jack/A18-01-JA.wav		ok		
+91	A19	MA	A19-02-MA	A18-02-MA	1	3.39	5.0	相手のシールドが解除されたわ\n今よ！ブースターを破壊して	His shields are deactivated!\nNow’s our chance!\nDestroy the booster!	У него нет щита! \nСкорее, стреляй в ускоритель!	MA_Margaret/A18-02-MA.wav		ok		
+92	A20	NI	A20-02-NI	A19-01-NI	1	1.90	2.9	ブースターの破壊を確認しました	Destruction of\nthe booster confirmed.	Уничтожение ускорителя \nподтверждено	NI_Nina/A19-01-NI.wav		ok		
+93	A21	MA	A21-02-MA	A19-03-MA	1	1.50	1.6	今度はどこに行く気？	Where do you think\nyou’re going?	Куда это он?	MA_Margaret/A19-03-MA.wav		ok		
+94	A22	NI	A22-02-NI	A21-02-NI	1	2.69	3.0	犯人は高速下の側溝へ向かっています！！	The criminal’s headed to the\nditch under the highway!	Преступник уходит в канал\nпод магистралью!	NI_Nina/A21-02-NI.wav		ok		
+95	A22	AL	A22-03-AL	A21-03-AL	1	0.47	0.4	下か？！	Did you say “under”?!	Чего?	AL_Alex/A21-03-AL.wav		ok		
+96	A22	MA	A22-04-MA	A21-04-MA	1	1.34	1.3	早く追いかけて！！	After him, quickly!	За ним, живо!	MA_Margaret/A21-04-MA.wav		ok		
+97	A22	AL	A22-05-AL	A21-05-AL	1	0.54	0.5	よっしゃ！	I’m on it!	Уже!	AL_Alex/A21-05-AL.wav		ok		
+98	A23	MA	A23-01-MA	A22-01-MA	1	2.41	2.5	え？ 今度はキャノン砲を付けてるわ	Really? This time he has cannons attached.	Серьёзно? Теперь у него пушки.	MA_Margaret/A22-01-MA.wav		ok		
+99	A23	MA	A23-02-MA	A22-02-MA	1	1.96	2.5	こんなところに隠してたなんて……	I can’t believe he was\nhiding that in a place like this.	Не верится, что он \nпрятал их тут.	MA_Margaret/A22-02-MA.wav		ok		
+100	A23	JA	A23-03-JA	A22-03-JA	1	2.80	2.9	ふん、振り切るつもりがとんだ誤算だ	Hmph, you really thought\nI was just trying to lose you guys?	Ха, вы правда думали,\nчто я тупо пытался от вас оторваться?	JA_Jack/A22-03-JA.wav		ok		
+101	A23	JA	A23-04-JA	A22-04-JA	1	1.95	1.9	これで地獄に送ってやる	This is the part\nwhere you kiss your ass goodbye.	Ну всё, теперь вам\nкрышка, ребят!	JA_Jack/A22-04-JA.wav		ok		
+102	A23	AL	A23-05-AL	A22-05-AL	1	1.77	0.8	くっ、あぶねぇ	Jeez, that was too close!	Это было близко!	AL_Alex/A22-05-AL.wav		ok		
+103	A23	AL	A23-06-AL	A22-06-AL	1	3.67	4.0	こっちは初日なんだから\nもっとお手柔らかに頼むぜ	Cut me some slack, will ya?\nThis is only my first day.	Может полегче, а?\nЭто мой первый рабочий день.	AL_Alex/A22-06-AL.wav		ok		
+104	A23	MA	A23-07-MA	A22-07-MA	1	3.13	3.5	そんなこと言っても\n犯人には通用しないわよ	I don’t think he’s listening.	Не думаю, что он слушает.	MA_Margaret/A22-07-MA.wav		ok		
+105	A24	AL	A24-01-AL	A23-01-AL	1	2.69	2.4	よし！キャノン砲一つ破壊したぜ！	Got it! That’s one less\ncannon to worry about!	Есть! Одной пушкой\nменьше!	AL_Alex/A23-01-AL.wav		ok		
+106	A24	JA	A24-02-JA	A23-02-JA	1	2.77	2.5	ちっ、片方がもってかれちまったか	Tch, took one out, did ya?	Блин, снесли \nодну значит?	JA_Jack/A23-02-JA.wav		ok		
+107	A24	JA	A24-03-JA	A23-03-JA	1	1.28	0.9	だがまだだ！	Well, I’m not even\nclose to done!	А я даже\nне начинал	JA_Jack/A23-03-JA.wav		ok		
+108	A24	MA	A24-04-MA	A23-04-MA	1	2.48	2.5	こっちに突っ込んでくるわ\nよけて！！	He’s trying to ram us!\nDon’t get hit!	Он идёт на таран!\nНе подставляйся!	MA_Margaret/A23-04-MA.wav		ok		
+109	A24	AL	A24-05-AL	A23-05-AL	1	2.31	1.7	うぉっとっと、あぶねえって！	Whoa, watch where you’re going!	Эй, смотри куда прёшь!	AL_Alex/A23-05-AL.wav		ok		
+110	A25	AL	A25-01-AL	A24-01-AL	1	3.62	3.5	キャノン砲全部破壊！\nもう諦めて捕まりやがれ！	Both cannons down!\nJust give up already!	Обе пушки сбиты!\nДа сдавайся уже!	AL_Alex/A24-01-AL.wav		ok		
+111	A25	JA	A25-02-JA	A24-02-JA	1	2.99	2.7	ちっ、これくらいで終わったと思うな	Tch, we ain’t done yet.	Мы ещё не начинали!	JA_Jack/A24-02-JA.wav		ok		
+112	A25	JA	A25-03-JA	A24-03-JA	1	1.58	1.3	これでも食らえ！	Take this!	Получи!	JA_Jack/A24-03-JA.wav		ok		
+113	A25	MA	A25-04-MA	A24-04-MA	1	1.43	1.7	また突っ込んでくるわ	He’s gonna try\nto ram us again.	Он снова идёт\nна таран.	MA_Margaret/A24-04-MA.wav		ok		
+114	A25	AL	A25-05-AL	A24-05-AL	1	1.23	0.5	は、速い！	He’s fast!	Шустрый!	AL_Alex/A24-05-AL.wav		ok		
+115	A26	JA	A26-01-JA	A25-01-JA	1	4.06	3.7	くそ、捕まるくらいなら\n一緒に地獄に送ってやる！	Dammit, I ain’t gettin’ caught.\nI don’t care if I have to\ndrag you to hell with me!	Проклятье, я не дамся.\nХоть на тот свет\nвас с собой утащу!	JA_Jack/A25-01-JA.wav		ok		
+116	A26	AL	A26-02-AL	A25-02-AL	1	2.70	1.8	諦める気、全く無しだな	He just doesn’t know\nwhen to quit, does he?	Кажется он не понимает\nкогда надо остановиться.	AL_Alex/A25-02-AL.wav		ok		
+117	A26	MA	A26-03-MA	A25-03-MA	1	2.48	2.1	もうちょっとよ\n攻撃を続けて！	We’ve almost got him!\nKeep the pressure on!	Почти готов. \nНе сбавляй!	MA_Margaret/A25-03-MA.wav		ok		
+118	A26	AL	A26-04-AL	A25-04-AL	1	1.23	0.7	了解だぜ！	Roger that!	Есть!	AL_Alex/A25-04-AL.wav		ok		
+119	A27	JA	A27-02-JA		1		0.9	うおぉーー	Aaarghhh!	А-а-а!			без озвучки	реплика есть, оригинального клипа нет	
+120	A27	NI	A27-03-NI	A26-01-NI	1	4.27	3.6	目標の沈黙を確認\n別部隊が身柄を確保します	Target neutralized.\nAnother squad will apprehend him.	Цель обезврежена.\nЗадержанием займётся другой отряд.	NI_Nina/A26-01-NI.wav		ok		
+121	A27	AL	A27-04-AL	A26-02-AL	1	0.87	0.7	よっしゃー！	We did it!	Получилось!	AL_Alex/A26-02-AL.wav		ok		
+122	A27	MA	A27-05-MA	A26-03-MA	1	3.12	3.0	ようやく任務完了ね\n長い一日だったわ	We finally completed the mission.\nIt’s been a long day.	Наконец-то задание выполнено.\nДолгий выдался день.	MA_Margaret/A26-03-MA.wav		ok		
+123	A27	NI	A27-06-NI	A26-04-NI	1	2.37	3.1	おつかれさまでした\n帰還してください	Excellent work.\nPlease return to the base now.	Хорошая работа.\nВозвращайтесь на базу.	NI_Nina/A26-04-NI.wav		ok		
