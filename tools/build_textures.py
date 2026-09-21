@@ -18,6 +18,11 @@ from pathlib import Path
 
 from PIL import Image
 
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
@@ -45,6 +50,14 @@ def main():
         if r is None:
             print('  ? %s — нет такой текстуры в манифесте, пропускаю' % p.relative_to(RU))
             continue
+        # A font project owns both its SFF metrics and atlas.  An old PNG left
+        # in the texture editor must never overwrite that atlas afterwards.
+        if r['archive'] == 'common' and r['entry'].lower().startswith('fonts\\'):
+            font = Path(r['entry']).stem.removesuffix('@3x')
+            project = ROOT / 'fonts/projects' / (font + '.json')
+            if project.exists():
+                print('  = %s — управляется редактором шрифтов, пропускаю' % key)
+                continue
         todo.setdefault(r['archive'], []).append((key, r, p))
     if not todo:
         print('в textures/ru нет правок')

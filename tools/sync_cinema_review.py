@@ -35,6 +35,14 @@ def counterpart(path, language):
     return path.with_name(path.name.replace('_en-US.lua', '_' + language + '.lua'))
 
 
+def rhythm_map(path):
+    if not path.exists():
+        return {}
+    with path.open(encoding='utf-8', newline='') as f:
+        return {row['key']: row.get('rhythm', '')
+                for row in csv.DictReader(f, delimiter='\t')}
+
+
 def main():
     old = tsvfile.read(ALL)
     old_ja = tsvfile.read(JA)
@@ -67,19 +75,22 @@ def main():
         append('intro', 'cinema.intro.J4Opening.%03d' % n, en, '',
                'J4Opening_en-US.lua · %s' % font)
 
+    opening_rhythm = rhythm_map(ROOT / 'translations/ru/opening_song_rhythm.tsv')
     with open(ROOT / 'translations/ru/opening_song_subtitles.tsv', encoding='utf-8', newline='') as f:
         for item in csv.DictReader(f, delimiter='\t'):
             append('intro_song', item['key'], item['en'], item['ja'],
-                   'Песня интро · tick %s + %s' % (item['start_tick'], item['duration_tick']))
+                   'Песня интро · tick %s + %s · J4ShopPrice · x 960 y 992 · ритм %s' %
+                   (item['start_tick'], item['duration_tick'], opening_rhythm.get(item['key'], '')))
             row = rows[-1]
             if not row.get('final'):
                 row['ru'] = item['ru']
 
+    credits_rhythm = rhythm_map(ROOT / 'translations/ru/credits_song_rhythm.tsv')
     with open(ROOT / 'translations/ru/credits_song_subtitles.tsv', encoding='utf-8', newline='') as f:
         for item in csv.DictReader(f, delimiter='\t'):
             append('outro_song', item['key'], item['en'], item['ja'],
-                   'Песня финальных титров · tick %s + %s' %
-                   (item['start_tick'], item['duration_tick']))
+                   'Песня финальных титров · tick %s + %s · J4ShopPrice · x 440 y 64/116 · ритм %s' %
+                   (item['start_tick'], item['duration_tick'], credits_rhythm.get(item['key'], '')))
             row = rows[-1]
             if not row.get('final'):
                 row['ru'] = item['ru']

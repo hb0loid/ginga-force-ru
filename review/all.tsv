@@ -1969,30 +1969,30 @@ intro	cinema.intro.J4Opening.034	Composed by	Composed by		Композитор	J
 intro	cinema.intro.J4Opening.035	Yousuke Yasui	Yousuke Yasui			J4Opening_en-US.lua · J4OpeningBody
 intro	cinema.intro.J4Opening.036	Executive Producer	Исполнительный продюсер		Исполнительный продюсер	J4Opening_en-US.lua · J4OpeningRole
 intro	cinema.intro.J4Opening.037	Takeshi Osako	Takeshi Osako			J4Opening_en-US.lua · J4OpeningBody
-intro_song	cinema.intro.song.001	The world where the rainbow's seven fell	Через семь радуг мы летим вперёд, в незримый мир — туда, где нас... ждёт земля			Песня интро · tick 23520 + 15360
-intro_song	cinema.intro.song.002	That’s the promised land at dream’s end	За пределом грёз мы найдём с тобой обещанный нам край — он там			Песня интро · tick 38880 + 15360
-intro_song	cinema.intro.song.003	No looking back, the future we sought	Не глядя назад, мы идём вперёд, к будущим дням — туда, где свет...			Песня интро · tick 54240 + 14400
-intro_song	cinema.intro.song.004	Is covered by a dark cloud of malice	Но над землёй тучи злобы вьются и гасят весь свет			Песня интро · tick 68640 + 15360
-intro_song	cinema.intro.song.005	In a soundless world, this voice resonates	В мире без звука воля наша в голос один сольёт нас			Песня интро · tick 84000 + 16320
-intro_song	cinema.intro.song.006	Like a wish upon a star	Как к звезде летит мечта моя			Песня интро · tick 100320 + 14400
-intro_song	cinema.intro.song.007	Thoughts connect and become the strength to protect	Наши чувства слились в силу, что сможет навек сберечь нас			Песня интро · tick 114720 + 16320
-intro_song	cinema.intro.song.008	And in strength, take off	Став сильней, мы летим в небо, вперёд			Песня интро · tick 131040 + 17280
-intro_song	cinema.intro.song.009	Fearless, should our bonds scatter across the galaxy	Страха нет, наши узы сквозь тьму... нас ведут через звёзды вперёд...			Песня интро · tick 151200 + 15360
-intro_song	cinema.intro.song.010	Hot blade in the darkness soaring, tomorrow comes into view	Жаркий клин в ночи вновь... режет тьму, летит вдаль... завтра нам свет вернёт новый день...			Песня интро · tick 166560 + 15360
-intro_song	cinema.intro.song.011	If there is hope beyond my grasp	За рукой надежда нас зовёт... и тогда мы возьмём этот свет...			Песня интро · tick 181920 + 14400
-intro_song	cinema.intro.song.012	I will follow it without hesitation	Нет... сомнений, я смогу идти вперёд			Песня интро · tick 196320 + 15360
-outro_song	cinema.outro.song.001	The planet I dreamed of, many light-years away	За далью световых годов — планета,\nо которой я так мечтал...			Песня финальных титров · tick 26400 + 15360
-outro_song	cinema.outro.song.002	The memory of a promise engraved in my genes	Память об обещании,\nзапечатлённая в генах			Песня финальных титров · tick 41760 + 15360
-outro_song	cinema.outro.song.003	The horizon overlaps the meadow I once saw	Горизонт слился с лугами,\nчто я видел когда-то			Песня финальных титров · tick 57120 + 14400
-outro_song	cinema.outro.song.004	A shooting star of tears pierced it	Его пронзила падающая звезда\nмоих слёз			Песня финальных титров · tick 71520 + 15360
-outro_song	cinema.outro.song.005	This will crosses the soundless world	Эта воля пересекает\nбезмолвный мир			Песня финальных титров · tick 86880 + 16320
-outro_song	cinema.outro.song.006	Like the countless stars	Не счесть её,\nсловно звёзд			Песня финальных титров · tick 103200 + 14400
-outro_song	cinema.outro.song.007	Though wounded and fallen, I will protect the planet	Даже раненый и павший,\nя поклялся защищать планету			Песня финальных титров · tick 117600 + 16320
-outro_song	cinema.outro.song.008	Bearing it, I journey far away	Несу эту клятву\nи отправляюсь вдаль			Песня финальных титров · tick 133920 + 17280
-outro_song	cinema.outro.song.009	Starlit, the guiding light illuminates my heart	Звёздный свет — путеводный огонь\nзажигает сердце			Песня финальных титров · tick 154080 + 15360
-outro_song	cinema.outro.song.010	Be it thorns or despair, I will turn it into strength	И тернии, и отчаяние\nя обращу в свою силу			Песня финальных титров · tick 169440 + 15360
-outro_song	cinema.outro.song.011	A fragment of stardust sets the flame of life ablaze	Частица звёздной пыли\nразжигает пламя жизни			Песня финальных титров · tick 184800 + 14400
-outro_song	cinema.outro.song.012	The radiance races into space	И сияние устремляется\nво Вселенную			Песня финальных титров · tick 199200 + 15360
+intro_song	cinema.intro.song.001	The world where the rainbow's seven fell	Через семь радуг мы летим вперёд, в незримый мир — туда, где нас... ждёт земля			Песня интро · tick 23520 + 15360 · J4ShopPrice · x 960 y 992 · ритм 5 5 4 2 1 1... 3
+intro_song	cinema.intro.song.002	That’s the promised land at dream’s end	За пределом грёз мы найдём с тобой обещанный нам край — он там			Песня интро · tick 38880 + 15360 · J4ShopPrice · x 960 y 992 · ритм 5 5 4 2 1 1
+intro_song	cinema.intro.song.003	No looking back, the future we sought	Не глядя назад, мы идём вперёд, к будущим дням — туда, где свет...			Песня интро · tick 54240 + 14400 · J4ShopPrice · x 960 y 992 · ритм 5 5 4 2 1 1...
+intro_song	cinema.intro.song.004	Is covered by a dark cloud of malice	Но над землёй тучи злобы вьются и гасят весь свет			Песня интро · tick 68640 + 15360 · J4ShopPrice · x 960 y 992 · ритм 4 4 2 1 2 2
+intro_song	cinema.intro.song.005	In a soundless world, this voice resonates	В мире без звука воля наша в голос один сольёт нас			Песня интро · tick 84000 + 16320 · J4ShopPrice · x 960 y 992 · ритм 4 2 2 1 2 2 2 1
+intro_song	cinema.intro.song.006	Like a wish upon a star	Как к звезде летит мечта моя			Песня интро · tick 100320 + 14400 · J4ShopPrice · x 960 y 992 · ритм 3 4 2
+intro_song	cinema.intro.song.007	Thoughts connect and become the strength to protect	Наши чувства слились в силу, что сможет навек сберечь нас			Песня интро · tick 114720 + 16320 · J4ShopPrice · x 960 y 992 · ритм 4 2 2 1 2 2 2 1
+intro_song	cinema.intro.song.008	And in strength, take off	Став сильней, мы летим в небо, вперёд			Песня интро · tick 131040 + 17280 · J4ShopPrice · x 960 y 992 · ритм 3 3 2 2
+intro_song	cinema.intro.song.009	Fearless, should our bonds scatter across the galaxy	Страха нет, наши узы сквозь тьму... нас ведут через звёзды вперёд...			Песня интро · tick 151200 + 15360 · J4ShopPrice · x 960 y 992 · ритм 3 4 2... 3 4 2...
+intro_song	cinema.intro.song.010	Hot blade in the darkness soaring, tomorrow comes into view	Жаркий клин в ночи вновь... режет тьму, летит вдаль... завтра нам свет вернёт новый день...			Песня интро · tick 166560 + 15360 · J4ShopPrice · x 960 y 992 · ритм 3 2 1... 3 2 1... 3 3 3...
+intro_song	cinema.intro.song.011	If there is hope beyond my grasp	За рукой надежда нас зовёт... и тогда мы возьмём этот свет...			Песня интро · tick 181920 + 14400 · J4ShopPrice · x 960 y 992 · ритм 3 3 3... 3 3 3...
+intro_song	cinema.intro.song.012	I will follow it without hesitation	Нет... сомнений, я смогу идти вперёд			Песня интро · tick 196320 + 15360 · J4ShopPrice · x 960 y 992 · ритм 1... 3 3 2 2
+outro_song	cinema.outro.song.001	The planet I dreamed of, many light-years away	За далью световых годов — планета,\nо которой я так мечтал...			Песня финальных титров · tick 26400 + 15360 · J4ShopPrice · x 440 y 64/116 · ритм 5 5 4 2 1 1... 3
+outro_song	cinema.outro.song.002	The memory of a promise engraved in my genes	Память об обещании,\nзапечатлённая в генах			Песня финальных титров · tick 41760 + 15360 · J4ShopPrice · x 440 y 64/116 · ритм 5 5 4 2 1 1
+outro_song	cinema.outro.song.003	The horizon overlaps the meadow I once saw	Горизонт слился с лугами,\nчто я видел когда-то			Песня финальных титров · tick 57120 + 14400 · J4ShopPrice · x 440 y 64/116 · ритм 5 5 4 2 1 1...
+outro_song	cinema.outro.song.004	A shooting star of tears pierced it	Его пронзила падающая звезда\nмоих слёз			Песня финальных титров · tick 71520 + 15360 · J4ShopPrice · x 440 y 64/116 · ритм 4 4 2 1 2 2
+outro_song	cinema.outro.song.005	This will crosses the soundless world	Эта воля пересекает\nбезмолвный мир			Песня финальных титров · tick 86880 + 16320 · J4ShopPrice · x 440 y 64/116 · ритм 4 2 2 1 2 2 2 1
+outro_song	cinema.outro.song.006	Like the countless stars	Не счесть её,\nсловно звёзд			Песня финальных титров · tick 103200 + 14400 · J4ShopPrice · x 440 y 64/116 · ритм 3 4 2
+outro_song	cinema.outro.song.007	Though wounded and fallen, I will protect the planet	Даже раненый и павший,\nя поклялся защищать планету			Песня финальных титров · tick 117600 + 16320 · J4ShopPrice · x 440 y 64/116 · ритм 4 2 2 1 2 2 2 1
+outro_song	cinema.outro.song.008	Bearing it, I journey far away	Несу эту клятву\nи отправляюсь вдаль			Песня финальных титров · tick 133920 + 17280 · J4ShopPrice · x 440 y 64/116 · ритм 3 3 2 2
+outro_song	cinema.outro.song.009	Starlit, the guiding light illuminates my heart	Звёздный свет — путеводный огонь\nзажигает сердце			Песня финальных титров · tick 154080 + 15360 · J4ShopPrice · x 440 y 64/116 · ритм 3 4 2... 3 4 2...
+outro_song	cinema.outro.song.010	Be it thorns or despair, I will turn it into strength	И тернии, и отчаяние\nя обращу в свою силу			Песня финальных титров · tick 169440 + 15360 · J4ShopPrice · x 440 y 64/116 · ритм 3 2 1... 3 2 1... 3 3 3...
+outro_song	cinema.outro.song.011	A fragment of stardust sets the flame of life ablaze	Частица звёздной пыли\nразжигает пламя жизни			Песня финальных титров · tick 184800 + 14400 · J4ShopPrice · x 440 y 64/116 · ритм 3 3 3... 3 3 3...
+outro_song	cinema.outro.song.012	The radiance races into space	И сияние устремляется\nво Вселенную			Песня финальных титров · tick 199200 + 15360 · J4ShopPrice · x 440 y 64/116 · ритм 1... 3 3 2 2
 outro	cinema.outro.J4Credits_Cast.001	CAST	РОЛИ ОЗВУЧИВАЛИ		РОЛИ ОЗВУЧИВАЛИ	J4Credits_Cast_en-US.lua
 outro	cinema.outro.J4Credits_Cast.002	Alex  	Алекс  			J4Credits_Cast_en-US.lua
 outro	cinema.outro.J4Credits_Cast.003	Daiki Abe	Daiki Abe			J4Credits_Cast_en-US.lua

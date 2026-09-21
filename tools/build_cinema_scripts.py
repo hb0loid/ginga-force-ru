@@ -18,6 +18,8 @@ MULTILINE_ADD = re.compile(
     r'^(?P<indent>[ \t]*)(?P<manual>manual_item\s*=\s*)?'
     r'addString\((?P<step>[^,\r\n]+),\s*\[\['
     r'(?P<text>(?:(?!\]\]).)*\n(?:(?!\]\]).)*)\]\]\)', re.M | re.S)
+CREDITS_SETTINGS = ('DURATION_MULTIPLIER', 'ROLE_FONT', 'CAST_ROLE_FONT',
+                    'NAME_FONT', 'PARTY_FONT')
 
 
 def reviewed():
@@ -96,6 +98,19 @@ def write(path, text, bom):
     path.write_bytes((b'\xef\xbb\xbf' if bom else b'') + data)
 
 
+def apply_lua_settings(text, template, names):
+    """Copy explicit presentation settings without changing string order."""
+    for name in names:
+        found = re.search(r'(?m)^\s*' + re.escape(name) + r'\s*=\s*(.+?)\s*$', template)
+        if not found:
+            raise SystemExit('credits template has no setting %s' % name)
+        pattern = re.compile(r'(?m)^(\s*' + re.escape(name) + r'\s*=\s*).+?$')
+        text, count = pattern.subn(lambda m: m.group(1) + found.group(1), text, count=1)
+        if count != 1:
+            raise SystemExit('credits source has no unique setting %s' % name)
+    return text
+
+
 def build_opening(rows):
     src = SOURCE / 'J4Opening/Scripts/J4/Cinema/J4Opening_en-US.lua'
     dst = OUT / 'J4Opening/Scripts/J4/Cinema' / src.name
@@ -169,14 +184,18 @@ def expand_monologue_line_breaks(text):
 
 def build_credits(rows):
     src = SOURCE / 'J4Credits/Scripts/J4/Cinema'
+    templates = ROOT / 'translations/ru/J4Credits/Scripts/J4/Cinema'
     dst = OUT / 'J4Credits/Scripts/J4/Cinema'
     total = 0
     made = 0
     for path in sorted(src.glob('*_en-US.lua')):
+        template = templates / path.name
         text, bom = read(path)
+        if template.exists():
+            template_text, _ = read(template)
+            text = apply_lua_settings(text, template_text, CREDITS_SETTINGS)
         stem = path.name.removesuffix('_en-US.lua')
         text, count = replace_add_strings(text, 'cinema.outro.' + stem, rows)
-        text = text.replace('"J4EndingCreditsRole"', '"J4EndingCreditsBody"')
         if path.name == 'J4Credits_Base_en-US.lua':
             marker = 'cinema_sequence:AddTrack(CinemaSequenceItemTypeIndex.SoundEffect)'
             if marker not in text:

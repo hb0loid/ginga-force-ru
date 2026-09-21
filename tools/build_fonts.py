@@ -16,11 +16,17 @@ import base64
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 from PIL import Image
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = Path(__file__).resolve().parent
@@ -33,6 +39,12 @@ FACTORY = Path(r'C:\Program Files (x86)\Steam\steamapps\common\GingaForce'
                r'\common.sfa.bak-20260607-171740')
 
 
+def child_env():
+    env = os.environ.copy()
+    env['PYTHONIOENCODING'] = 'utf-8'
+    return env
+
+
 def factory_fonts(cache):
     """Extract the shipped fonts once, and reuse them afterwards."""
     if cache.exists() and any(cache.glob('*.sff')):
@@ -41,7 +53,7 @@ def factory_fonts(cache):
     out = cache.parent / (cache.name + '_raw')
     subprocess.run([sys.executable, str(TOOLS / 'sfa2_extract.py'),
                     str(FACTORY), str(out), '--filter', 'fonts'],
-                   check=True, capture_output=True)
+                   check=True, capture_output=True, env=child_env())
     (out / 'fonts').replace(cache)
     return cache
 
@@ -64,7 +76,11 @@ def main():
         raise SystemExit('нет заводского архива: %s' % FACTORY)
 
     base = factory_fonts(ROOT / 'build/factory_fonts')
-    out = Path(a.out)
+    final_out = Path(a.out)
+    out = final_out
+    if not a.only:
+        out = final_out.with_name(final_out.name + '.tmp')
+        shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True, exist_ok=True)
     stage = ROOT / 'build/fonts_stage'
     stage.mkdir(parents=True, exist_ok=True)
@@ -114,7 +130,8 @@ def main():
         r = subprocess.run([sys.executable, str(TOOLS / builder),
                             '--project', str(proj), '--sff', str(sff),
                             '--dds', str(use), '--out-dir', str(out)],
-                           capture_output=True, text=True, encoding='utf-8')
+                           capture_output=True, text=True, encoding='utf-8',
+                           env=child_env())
         tail = (r.stdout or '').strip().splitlines()
         if r.returncode:
             failed.append('%s: %s' % (font, (r.stderr or r.stdout or '').strip()[:120]))
@@ -137,7 +154,12 @@ def main():
         print('НЕ СОБРАЛИСЬ:')
         for f in failed:
             print('  ' + f)
-    print('в %s' % out)
+        if not a.only:
+            shutil.rmtree(out, ignore_errors=True)
+    elif not a.only:
+        shutil.rmtree(final_out, ignore_errors=True)
+        out.replace(final_out)
+    print('в %s' % final_out)
     return 1 if failed else 0
 
 
