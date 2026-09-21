@@ -1,6 +1,7 @@
 """Build translated cinema Lua files from immutable originals and reviewed rows."""
 import re
 import sys
+import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,6 +23,33 @@ MULTILINE_ADD = re.compile(
 def reviewed():
     return {r['key']: ((r.get('final') or '').strip() or r['ru'])
             for r in tsvfile.read(ROOT / 'review/all.tsv') if r.get('key', '').startswith('cinema.')}
+
+
+def opening_song_rows(rows):
+    path = ROOT / 'translations/ru/opening_song_subtitles.tsv'
+    with path.open(encoding='utf-8', newline='') as f:
+        source = list(csv.DictReader(f, delimiter='\t'))
+    for item in source:
+        item['text'] = rows.get(item['key'], item['ru']).strip()
+    return source
+
+
+def opening_song_commands(rows):
+    blocks = []
+    for item in opening_song_rows(rows):
+        text = item['text'].replace(']]', '] ]')
+        blocks.append('''
+cinema_sequence_item = CCinemaTextCommand(1, {start}, {duration})
+cinema_sequence_item.LocalizationMode = CinemaTextLocalizationMode.Auto
+cinema_sequence_item.FontName = _T([[J4ShopPrice]])
+cinema_sequence_item.Name = _T([[{text}]])
+cinema_sequence_item.Position = Point2f(960.000000, 992.000000)
+cinema_sequence_item.Pivot = Point2f(0.500000, 0.500000)
+cinema_sequence_item.Color = Color4f(1.000000, 1.000000, 1.000000, 1.000000)
+cinema_sequence_item.BlendMode = CBrush.BC_BLEND
+cinema_sequence:Add(cinema_sequence_item)
+'''.format(start=item['start_tick'], duration=item['duration_tick'], text=text))
+    return ''.join(blocks)
 
 
 def read(path):
@@ -51,8 +79,10 @@ def build_opening(rows):
         return prefix + value + match.group(4)
 
     text = OPENING.sub(replace, text)
+    text = text.rstrip() + '\n\n-- Russian opening-song subtitles. Generated from opening_song_subtitles.tsv.\n'
+    text += opening_song_commands(rows)
     write(dst, text, bom)
-    print('J4Opening: %d reviewed text command(s)' % index)
+    print('J4Opening: %d reviewed credit command(s), 12 song subtitle command(s)' % index)
 
 
 def replace_add_strings(text, key_prefix, rows):
