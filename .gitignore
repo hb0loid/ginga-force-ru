@@ -20,3 +20,11 @@ fonts/projects/*.bak-*
 # Ранний опыт с подменой ASCII, вытеснен нормальной перерисовкой шрифтов.
 run_ginga_ascii_rusifier.cmd
 run_ginga_ascii_rusifier.ps1
+# Исходники Photoshop. Игра их не читает, сборщики тоже: шрифты собираются из
+# fonts/projects/*.json, текстуры -- из textures/ru/*.png. На диске остаются.
+*.psd
+*.psb
+# Брошенные опыты с ранними вариантами шрифтов.
+fonts/archive/
+# Внутренние заметки: разбор ошибок и план следующего проекта.
+docs/
