@@ -9,3 +9,14 @@ installer/bin/
 installer/obj/
 installer/payload/
 release/
+
+# Рабочие материалы, которые незачем выкладывать. На диске они остаются.
+# Нейроозвучка: отвергнута, голоса будут записывать живые люди.
+голоса/
+voices_ru_ai_draft/
+# Страховочные копии проектов шрифтов. История правок есть в git.
+fonts/projects/*.bak
+fonts/projects/*.bak-*
+# Ранний опыт с подменой ASCII, вытеснен нормальной перерисовкой шрифтов.
+run_ginga_ascii_rusifier.cmd
+run_ginga_ascii_rusifier.ps1
