@@ -28,3 +28,9 @@ run_ginga_ascii_rusifier.ps1
 fonts/archive/
 # Внутренние заметки: разбор ошибок и план следующего проекта.
 docs/
+# Промежуточные выгрузки атласов из игры: воспроизводятся tools/export_atlases.py.
+fonts/atlases/
+# Внутренние записки и следы расследования озвучки.
+HANDOFF.md
+review/heard.tsv
+review/orphans.tsv

@@ -33,6 +33,9 @@ import tsvfile
 
 ROOT = Path(__file__).resolve().parent.parent
 ALL = ROOT / 'review/all.tsv'
+# Запасной заголовок: только на случай, если файла ещё нет. Писать всегда
+# нужно заголовком самого файла -- иначе колонка, добавленная сбоку
+# (так пропала ship), молча исчезает при первом же сохранении.
 ALL_HEAD = ['file', 'key', 'en', 'ru', 'ru_ja', 'final', 'note']
 SAVEABLE = re.compile(r'^review/[A-Za-z0-9_]+\.tsv$')
 VOICES = ROOT / 'voices_ru'
@@ -144,7 +147,7 @@ def sync_all(edits):
             r['final'] = text
             n += 1
     if n:
-        write_tsv(ALL, ALL_HEAD, rows)
+        write_tsv(ALL, list(rows[0]) if rows else ALL_HEAD, rows)
     return n, missing
 
 
