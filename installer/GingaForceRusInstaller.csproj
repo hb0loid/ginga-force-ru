@@ -8,6 +8,10 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>GingaForce-Russian-Setup</AssemblyName>
     <Version>0.1.0</Version>
+    <!-- Внутри exe лежит среда .NET целиком: без сжатия 168 МБ, со сжатием 78.
+         Для раздачи через Google Drive это заметно: файлы больше 100 МБ Drive
+         не проверяет антивирусом и пугает скачивающего лишним предупреждением. -->
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="payload\xdelta3.exe" LogicalName="payload.xdelta3.exe" />

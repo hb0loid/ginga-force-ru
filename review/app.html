@@ -50,6 +50,13 @@
      подсказывает, а реплики идут вперемешку -- поэтому имя и свой цвет.
      Цвета разведены по тону, а не по яркости: рядом стоящие реплики двух
      персонажей должны различаться с одного взгляда. */
+  /* Чем строка заполнена в игре: вычитано вами или машинный черновик.
+     Берётся из колонки ship (её пишет tools/mark_ship.py). */
+  .ship { display:inline-block; font-size:10px; font-weight:700; letter-spacing:.03em;
+          border-radius:3px; padding:0 4px; margin-bottom:2px; }
+  .ship-m  { background:#7a2f2f; color:#ffd9d9; }
+  .ship-mj { background:#7a5a1f; color:#ffecc2; }
+  .ship-e  { background:#4a4a4a; color:#ddd; }
   .who { display:inline-block; font-size:11px; font-weight:600; letter-spacing:.02em;
          border-left:3px solid currentColor; padding-left:5px; margin-bottom:2px; }
   .w-AL { color:#e8a05c } .w-MA { color:#ef8296 } .w-NI { color:#7fd18c }
@@ -95,6 +102,8 @@
     <select id="filt">
       <option value="all">все строки</option>
       <option value="todo">текст не вычитан</option>
+      <option value="mach">машинный перевод (всё)</option>
+      <option value="machja">машинный, но есть вариант с японского</option>
       <option value="done">текст вычитан</option>
       <option value="novoice">есть клип, нет озвучки</option>
       <option value="voiced">озвучено</option>
@@ -247,6 +256,17 @@ function who(key) {
   return '<span class="who w-' + m[1] + '">' + WHO[m[1]] + '</span><br>';
 }
 
+/* Метка «чем заполнено в игре». Сборщик берёт final, иначе ru (черновик с
+   английского); ru_ja при этом остаётся в стороне -- у таких строк метка
+   своя, чтобы их было видно отдельно. */
+const SHIP = { 'машинный': ['ship-m', 'машинный'],
+               'машинный+яп': ['ship-mj', 'машинный · есть с яп.'],
+               'пусто': ['ship-e', 'пусто'] };
+function shipTag(r) {
+  const t = SHIP[r.ship];
+  return t ? '<span class="ship ' + t[0] + '">' + t[1] + '</span><br>' : '';
+}
+
 /* ---------- что показывать ---------- */
 /* Реплике без своего клипа имя даём по ключу: озвучить её всё равно можно,
    а сборщик банка такую просто не найдёт и не тронет. */
@@ -260,6 +280,8 @@ function visible() {
     const v = voice.get(r.key), done = (r.final || '').trim().length > 0;
     if (f === 'todo' && done) return false;
     if (f === 'done' && !done) return false;
+    if (f === 'mach' && !(r.ship || '').startsWith('машинный')) return false;
+    if (f === 'machja' && r.ship !== 'машинный+яп') return false;
     if (f === 'novoice' && (!v || hasVoice(r))) return false;
     if (f === 'voiced' && !hasVoice(r)) return false;
     if (f === 'flag' && !(v && v.status && v.status !== 'ok')) return false;
@@ -346,7 +368,7 @@ function rowEl(r, soundRows = 1, voiceEdge = '') {
   if (v && v.lines > 1) tr.classList.add('grp');
   if (voiceEdge) tr.classList.add('voice-' + voiceEdge);
   tr.innerHTML =
-    '<td class="key">' + who(r.key) + r.key.replace(/^#/, '') + '</td>' +
+    '<td class="key">' + shipTag(r) + who(r.key) + r.key.replace(/^#/, '') + '</td>' +
     '<td class="ja">' + show(r.ja) + '</td>' +
     '<td class="en">' + show(r.en) + '</td>' +
     '<td class="ru">' + show(r.ru) + '</td>' +

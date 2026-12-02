@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $Root = $PSScriptRoot
 $Game = 'C:\Program Files (x86)\Steam\steamapps\common\GingaForce'
 $Payload = Join-Path $Root 'installer\payload'
@@ -26,15 +26,35 @@ foreach ($item in $items) {
     if ($LASTEXITCODE) { throw "xdelta failed: $($item[2])" }
 }
 
-$creditsHash = (Get-FileHash (Join-Path $Root 'build\text_installer\J4Credits.sfa') -Algorithm SHA256).Hash
+# Контрольные суммы собранных архивов -> манифест установщика. Обновляем все:
+# установщик сверяет каждую после наложения заплатки, а audit_release.py --
+# перед сборкой exe, так что устаревшая сумма просто остановит релиз.
+$targets = [ordered]@{
+    'data.sfa'              = 'build\text_installer\data.sfa'
+    'common.sfa'            = 'build\font_installer\common.sfa'
+    'J4Credits.sfa'         = 'build\text_installer\J4Credits.sfa'
+    'J4EndingMonologue.sfa' = 'build\text_installer\J4EndingMonologue.sfa'
+    'J4Opening.sfa'         = 'build\text_installer\J4Opening.sfa'
+    'stage_b.sfa'           = 'build\textures_archives\stage_b.sfa'
+}
 $program = Join-Path $Root 'installer\Program.cs'
 $text = [IO.File]::ReadAllText($program)
-$text = [regex]::Replace($text,
-    '(new\("J4Credits\.sfa",\s*"[0-9A-F]{64}",\s*")(?:[0-9A-F]{64}|REPLACE_CREDITS_HASH)("\))',
-    ('${1}' + $creditsHash + '${2}'))
+foreach ($name in $targets.Keys) {
+    $built = Join-Path $Root $targets[$name]
+    if (-not (Test-Path -LiteralPath $built)) { throw "Нет собранного архива: $built" }
+    $hash = (Get-FileHash -LiteralPath $built -Algorithm SHA256).Hash
+    $escaped = [regex]::Escape($name)
+    $pattern = '(new\("' + $escaped + '",\s*"[0-9A-F]{64}",\s*")(?:[0-9A-F]{64}|REPLACE_[A-Z_]+_HASH)("\))'
+    $updated = [regex]::Replace($text, $pattern, ('${1}' + $hash + '${2}'))
+    if ($updated -eq $text -and $text -notmatch ($escaped + '",\s*"[0-9A-F]{64}",\s*"' + $hash)) {
+        throw "Не нашёл в installer/Program.cs строку для $name"
+    }
+    $text = $updated
+    Write-Host ("  {0,-24} {1}" -f $name, $hash.Substring(0, 12))
+}
 [IO.File]::WriteAllText($program, $text, [Text.UTF8Encoding]::new($false))
 
-python (Join-Path $Root 'tools\audit_release.py')
+& py -3.11 (Join-Path $Root 'tools\audit_release.py')
 if ($LASTEXITCODE) { throw 'Release audit failed.' }
 
 $out = Join-Path $Root 'release\publish'
